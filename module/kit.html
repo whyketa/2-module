@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Порог — материалы к сдаче</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    [hidden] { display: none !important; }
+    .kit { width: min(100% - 40px, 1170px); margin-inline: auto; padding: 45px 0 78px; }
+    .kit header, .kit section { padding-block: 36px; border-bottom: 1px solid var(--line); }
+    .kit header { padding-top: 0; }
+    .kit h1 { margin-block: 17px; font-size: clamp(2.9rem, 8vw, 6rem); }
+    .kit h2 { margin-bottom: 18px; font-size: clamp(2.5rem, 5vw, 4.65rem); }
+    .kit h3 { margin: 24px 0 9px; font: 400 clamp(1.65rem, 3vw, 2.45rem)/1.1 var(--serif); }
+    .kit p, .kit figcaption { max-width: 700px; line-height: 1.6; }
+    .kit-links, .selectors { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
+    .selectors .button { min-height: 43px; padding-inline: 16px; }
+    [aria-pressed="true"].button { background: var(--pale); color: var(--ink); }
+    .test-preview { min-height: 500px; display: grid; align-items: center; padding: clamp(22px, 6vw, 70px); margin-block: 18px; border: 1px solid var(--line); background: linear-gradient(90deg, #1a101ef8 0%, #211323ae 49%, #21132311 76%), url('../assets/porog-hero.jpg') right center / cover no-repeat; }
+    .test-preview h3 { max-width: 620px; font-size: clamp(2.65rem, 6vw, 5.75rem); margin-block: 17px; letter-spacing: -.06em; line-height: .96; }
+    .test-preview p:not(.eyebrow) { max-width: 430px; margin-bottom: 18px; }
+    .test-status { min-height: 1.875rem; margin-block: 10px 17px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 19px; margin-top: 18px; }
+    .cards figure { overflow: hidden; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: #211828; }
+    .cards img, .anti-image { display: block; width: 100%; aspect-ratio: 1.42; object-fit: cover; background: #261826; }
+    .cards img { height: auto; }
+    .cards figcaption { padding: 15px 19px 19px; }
+    .cards strong { display: block; margin-bottom: 3px; color: var(--rose); }
+    .anti-image { display: grid; place-items: center; }
+    .anti-horror { background: radial-gradient(ellipse at 50% 84%, #471b21, #110d10 60%); }
+    .anti-horror::after { content: ''; width: 32%; height: 72%; border: 3px solid #612a31; border-radius: 50% 50% 0 0; box-shadow: 0 0 34px #811e32a6; }
+    .anti-neon { background: radial-gradient(circle at 20% 22%, #6df9d8, #167f7011 35%), radial-gradient(circle at 71% 71%, #ff59d2, #8422ed 32%, transparent 57%), #150952; }
+    .anti-clinic { color: #b0f3ff; font: 700 clamp(1rem, 3vw, 2rem) 'Courier New', monospace; background: repeating-linear-gradient(0deg, #081f2a 0 19px, #0d3d4c 20px), #0a2330; }
+    .kit details { margin-top: 18px; line-height: 1.65; }
+    .kit details p { margin-top: 10px; }
+    .kit .instructions { margin-top: 22px; }
+    @media (max-width: 620px) { .test-preview { min-height: 560px; align-items: start; padding-top: 36px; background-image: linear-gradient(180deg, #1a101efa, #291a2ded 43%, #23152616 84%), url('../assets/porog-hero.jpg'); } }
+  </style>
+</head>
+<body>
+  <main class="kit">
+    <header>
+      <p class="eyebrow">Дарина Ломухина</p>
+      <h1>Порог. Материалы к сдаче</h1>
+      <div class="kit-links">
+        <a class="text-link" href="../index.html">Лендинг</a>
+        <a class="text-link" href="#variants">Первые экраны</a>
+        <a class="text-link" href="#boards">Мудборды</a>
+        <a class="text-link" href="#production">Контур ИИ</a>
+        <a class="text-link" href="Промежуточный%20проект.txt">Смысловая часть</a>
+        <a class="text-link" href="../DESIGN.md">DESIGN.md</a>
+      </div>
+    </header>
+
+    <section id="variants" aria-labelledby="variants-title">
+      <h2 id="variants-title">Три первых экрана</h2>
+      <p>Меняется заход в историю. Изображение, маркировка и целевое действие совпадают. Вариант А сейчас стоит на лендинге.</p>
+      <div class="selectors" role="group" aria-label="Вариант первого экрана">
+        <button class="button button-outline" type="button" data-variant="0" aria-pressed="true">А · Личный вопрос</button>
+        <button class="button button-outline" type="button" data-variant="1" aria-pressed="false">Б · Закон</button>
+        <button class="button button-outline" type="button" data-variant="2" aria-pressed="false">В · Семейный снимок</button>
+      </div>
+      <div class="test-preview" id="test-preview">
+        <div>
+          <p class="eyebrow">Дизайн-фикция · «Порог»</p>
+          <h3 id="variant-title">Голос<br>по ту сторону.</h3>
+          <p id="variant-intro">Какой вопрос вы так и не успели задать?</p>
+          <p>В мире «Порога» есть зеркальная комната, где можно настроить приёмник и задать один вопрос человеку, которого уже нет.</p>
+          <a class="button button-primary" href="../index.html#demo">Пройти демосеанс</a>
+        </div>
+      </div>
+      <p class="test-status" id="test-status" role="status">Выбран вариант А.</p>
+      <button class="button button-outline" id="run-test" type="button">Подготовить показ</button>
+      <div class="instructions">
+        <h3>Протокол на пять секунд</h3>
+        <p>Выбери вариант, нажми «Подготовить показ» и передай экран участнику. Покажи страницу на пять секунд. Когда изображение исчезнет, спроси, что это за вещь, зачем сюда приходят, что произойдёт по кнопке и существует ли услуга в действительности. Фиксируй первую формулировку дословно. Один участник видит один вариант. Проверка запланирована.</p>
+      </div>
+    </section>
+
+    <section id="boards" aria-labelledby="boards-title">
+      <h2 id="boards-title">Мудборд и анти-мудборд</h2>
+      <h3>Мудборд</h3>
+      <div class="cards">
+        <figure><img src="../assets/porog-room.jpg" alt="Один посетитель повторяется в зеркальных панелях"><figcaption><strong>Отражение</strong>Повтор одного силуэта предвосхищает эхо собственного вопроса.</figcaption></figure>
+        <figure><img src="../assets/porog-receiver.jpg" alt="Металлический корпус, стекло, шкала и две ручки"><figcaption><strong>Материал</strong>Стекло возвращает свет. Металл и ручки дают действию вес и масштаб.</figcaption></figure>
+        <figure><img src="../assets/porog-session.jpg" alt="Осколки отражают свет по краям тёмного кадра"><figcaption><strong>Пауза</strong>Края держат блики, середина остаётся тёмной и даёт место вопросу.</figcaption></figure>
+      </div>
+      <h3>Анти-мудборд</h3>
+      <div class="cards">
+        <figure><div class="anti-image anti-horror" aria-hidden="true"></div><figcaption><strong>Готический хоррор</strong>Красные вспышки и гробовая арка заранее диктуют страх. Здесь реакцию выбирает сам человек.</figcaption></figure>
+        <figure><div class="anti-image anti-neon" aria-hidden="true"></div><figcaption><strong>Неон без причины</strong>Если свет распределён повсюду одинаково, исчезает разница между передачей, эхом и приёмом.</figcaption></figure>
+        <figure><div class="anti-image anti-clinic" aria-hidden="true">SIGNAL VERIFIED</div><figcaption><strong>Псевдодиагностика</strong>Штамп подтверждения и показатели точности создают ложную уверенность в личности собеседника.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="production" aria-labelledby="production-title">
+      <h2 id="production-title">Как делали крупный план</h2>
+      <p>Фрагмент производственного контура в ImageGen. Задача — крупно показать тот же приёмник, который стоит на первом экране.</p>
+      <div class="cards">
+        <figure><img src="../assets/porog-hero.jpg" alt="Входной референс — приёмник с ручками по обе стороны от решётки"><figcaption><strong>Вход</strong>Общий вид из первого экрана. Две ручки расположены слева и справа от решётки.</figcaption></figure>
+        <figure><img src="receiver-first-pass.jpg" alt="Первый вариант: обе ручки оказались справа от решётки"><figcaption><strong>Первый вариант и ошибка</strong>Запрос хорошо передал стекло и свет, но обе ручки оказались справа. Крупный план показывал другой прибор.</figcaption></figure>
+        <figure><img src="../assets/porog-receiver.jpg" alt="Отобранный крупный план с ручками по разным сторонам решётки"><figcaption><strong>Правка и отбор</strong>Общий вид добавили как референс для корпуса. В кадре остались волна света, решётка в центре и две разнесённые ручки.</figcaption></figure>
+      </div>
+      <details>
+        <summary>Запросы к ImageGen</summary>
+        <p lang="en">Landscape 4:3 original editorial 3D product close-up from a slight three-quarter angle. A compact premium analog radio in brushed champagne metal and transparent smoked iridescent glass, a softly glowing elongated frequency window and exactly two prominent circular knobs, one large and one smaller, visible next to each other on the front. Same family as a design object for a dark mirrored listening room. The radio is centered and occupies the middle 65% of the image, sitting on a low reflective slab. A loose wave of fine rose-gold and lavender strands plus a few small pearl droplets passes behind it like a visible sound trail. Deep black-aubergine surroundings, pink, pale aqua, champagne and iris violet caustics. Quiet, tactile, high-end ray-traced product photography, coherent cool highlights. No readable markings, letters, logos, people, floating furniture, watermark or UI.</p>
+        <p lang="en">Edit the FIRST image, a close-up of an analog receiver, and use the SECOND image as the authoritative product-design reference. Preserve the first image's image crop, perspective, close scale, polished black-plum room, thin prismatic waveform behind it, and premium realistic macro lighting. Match the first image's actual radio chassis to the radio shown in the second image: the two knobs are near the opposite outer edges of the lower front face, ONE to the left of the central horizontal speaker grille and ONE to the right of that grille, and they are nearly the same size, with the right one a little smaller. The horizontal frequency window is above both knobs and grille. Match the smooth rounded champagne-metal face and its glass edges from the second image. Keep 4:3 landscape, no text or logo.</p>
+      </details>
+      <h3>Ручная доработка</h3>
+      <p>Для сайта заданы кадрирование и отдельное положение общего вида на широком и узком экранах, чтобы обе ручки оставались видны. Подписи, правила, шкалы и смена состояний сделаны отдельно в HTML, CSS и JavaScript.</p>
+    </section>
+  </main>
+  <script>
+    const variants = [
+      [['Голос', 'по ту сторону.'], 'Какой вопрос вы так и не успели задать?'],
+      [['Один вопрос', 'за сеанс.'], 'Приёмник вернёт ваш вопрос эхом. Закройте свой канал, чтобы открыть приём.'],
+      [['Кого нет на', 'семейном снимке?'], 'Бабушки нет ни на одном кадре. Вы хотите спросить, кто держал камеру.']
+    ];
+    const preview = document.querySelector('#test-preview');
+    const title = document.querySelector('#variant-title');
+    const intro = document.querySelector('#variant-intro');
+    const status = document.querySelector('#test-status');
+    const trigger = document.querySelector('#run-test');
+    const buttons = [...document.querySelectorAll('[data-variant]')];
+    let mode = 'preview';
+    let timer;
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        clearTimeout(timer);
+        mode = 'preview';
+        preview.hidden = false;
+        buttons.forEach((item, position) => item.setAttribute('aria-pressed', String(position === index)));
+        title.replaceChildren(variants[index][0][0], document.createElement('br'), variants[index][0][1]);
+        intro.textContent = variants[index][1];
+        status.textContent = `Выбран вариант ${['А', 'Б', 'В'][index]}.`;
+        trigger.textContent = 'Подготовить показ';
+      });
+    });
+
+    trigger.addEventListener('click', () => {
+      if (mode === 'showing') return;
+      if (mode === 'preview') {
+        mode = 'ready';
+        preview.hidden = true;
+        trigger.textContent = 'Показать на 5 секунд';
+        status.textContent = 'Экран скрыт. Передайте просмотр участнику.';
+        return;
+      }
+
+      mode = 'showing';
+      preview.hidden = false;
+      trigger.textContent = 'Идёт показ';
+      status.textContent = 'Начался пятисекундный показ.';
+      timer = setTimeout(() => {
+        mode = 'ready';
+        preview.hidden = true;
+        trigger.textContent = 'Повторить показ';
+        status.textContent = 'Пять секунд прошли. Задайте вопросы.';
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
