@@ -7,15 +7,13 @@ function createVoiceQuestion(onChange) {
   const player = document.querySelector('#echo-player');
   const supported = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   const labels = {
-    idle: 'Записать вопрос',
+    idle: 'Записать обращение',
     requesting: 'Отменить запрос',
     recording: 'Остановить запись',
     stopping: 'Подготовка записи',
-    ready: 'Перезаписать вопрос'
+    ready: 'Перезаписать обращение'
   };
-  const defaultMessage = supported
-    ? 'Можно также использовать вопрос героя.'
-    : 'В этом браузере запись недоступна. Можно передать вопрос героя.';
+  const defaultMessage = supported ? '' : 'В этом браузере запись недоступна.';
   let state = 'idle';
   let attempt = 0;
   let recorder;
@@ -82,7 +80,7 @@ function createVoiceQuestion(onChange) {
     reset();
     const request = attempt;
     let stream;
-    update('requesting', 'Разрешите браузеру доступ к микрофону.');
+    update('requesting', '');
     try {
       resumeAudioContext();
     } catch {
@@ -108,28 +106,28 @@ function createVoiceQuestion(onChange) {
         stopMeter();
         clearTimeout(timer);
         if (!chunks.length) {
-          update('idle', 'Запись получилась пустой. Попробуйте ещё раз или передайте вопрос героя.');
+          update('idle', 'Запись получилась пустой. Попробуйте ещё раз.');
           return;
         }
         recordingUrl = URL.createObjectURL(new Blob(chunks, { type: capture.mimeType || chunks[0].type }));
-        update('ready', 'Вопрос записан. Эхо прозвучит, если вызов пройдёт.');
+        update('ready', 'Обращение записано. Нажмите «Передать запись», чтобы услышать эхо.');
       }, { once: true });
       capture.addEventListener('error', () => {
         if (request !== attempt) return;
         reset();
-        update('idle', 'Запись прервалась. Можно попробовать ещё раз или передать вопрос героя.');
+        update('idle', 'Запись прервалась. Можно попробовать ещё раз.');
       }, { once: true });
       capture.start();
       startMeter(stream);
       timer = setTimeout(finishCapture, 20_000);
-      update('recording', 'Идёт запись. Задайте вопрос и остановите запись.');
+      update('recording', 'Идёт запись. Произнесите обращение и остановите запись.');
     } catch (error) {
       if (stream) stopTracks(stream);
       if (request !== attempt) return;
       reset();
       const message = error.name === 'NotAllowedError'
-        ? 'Доступ к микрофону закрыт. Можно передать вопрос героя.'
-        : 'Не удалось начать запись. Проверьте микрофон или передайте вопрос героя.';
+        ? 'Доступ к микрофону закрыт.'
+        : 'Не удалось начать запись. Проверьте микрофон.';
       update('idle', message);
     }
   }

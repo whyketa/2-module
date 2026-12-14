@@ -1,347 +1,344 @@
-const coarse = document.querySelector('#coarse');
-const fine = document.querySelector('#fine');
-const coarseValue = document.querySelector('#coarse-value');
-const fineValue = document.querySelector('#fine-value');
-const display = document.querySelector('#tuner-display');
-const status = document.querySelector('#tuner-status');
-const canvas = document.querySelector('#waveform');
-const context = canvas.getContext('2d');
-const advance = document.querySelector('#advance-demo');
-const result = document.querySelector('#demo-result');
-const hint = document.querySelector('#tuner-hint');
-const contact = document.querySelector('#demo-contact');
-const addContact = document.querySelector('#add-contact');
-const contactForm = document.querySelector('#contact-form');
-const contactName = document.querySelector('#contact-name');
-const contactStatus = document.querySelector('#contact-status');
-const question = document.querySelector('#demo-question');
-const controls = document.querySelector('#tuner-controls');
-const mirrorOptions = document.querySelector('#mirror-options');
-const contacts = {
-  family: {
-    question: '«Бабушка, а кто снимал эту фотографию?»',
-    reflection: 'В отражении вы видите, как в последний раз откладываете её звонок.',
-    frequency: [65, 35],
-    needsReflection: false,
-    reply: '«Я снимала».'
-  },
-  poet: {
-    question: '«Вы хотели, чтобы ваши стихи помнили именно так?»',
-    reflection: 'В отражении вы видите, как когда-то приписали поэту слова, которых он не говорил.',
-    frequency: [82, 27],
-    needsReflection: true,
-    reply: null
+const byId = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const tune = byId('tune');
+const advance = byId('advance');
+const mute = byId('mute');
+const hint = byId('hint');
+const voice = createVoiceQuestion(render);
+const channels = ['station', 'family', 'keys'].map(name => {
+  const clip = new Audio('assets/' + name + '.wav');
+  clip.loop = true;
+  return clip;
+});
+let phase = 'idle';
+let muted = false;
+let typing;
+let previousHint;
+let drag;
+let pauseTimer;
+const distance = () => Math.abs(tune.valueAsNumber - 63);
+
+function silence() {
+  for (const clip of channels) {
+    clip.pause();
+    clip.currentTime = 0;
   }
-};
-const historicalGroups = {
-  'Литература': [
-    'Данте Алигьери', 'Уильям Шекспир', 'Александр Пушкин', 'Николай Гоголь',
-    'Фёдор Достоевский', 'Лев Толстой', 'Антон Чехов', 'Анна Ахматова',
-    'Марина Цветаева', 'Вирджиния Вулф', 'Франц Кафка'
-  ],
-  'Наука и изобретения': [
-    'Галилео Галилей', 'Исаак Ньютон', 'Михаил Ломоносов', 'Чарльз Дарвин',
-    'Дмитрий Менделеев', 'Софья Ковалевская', 'Мария Склодовская-Кюри',
-    'Никола Тесла', 'Альберт Эйнштейн', 'Алан Тьюринг'
-  ],
-  'Искусство и музыка': [
-    'Леонардо да Винчи', 'Микеланджело Буонарроти', 'Иоганн Себастьян Бах',
-    'Вольфганг Амадей Моцарт', 'Людвиг ван Бетховен', 'Пётр Чайковский',
-    'Клод Дебюсси', 'Винсент ван Гог', 'Клод Моне', 'Фрида Кало'
-  ],
-  'История и философия': [
-    'Сократ', 'Гипатия Александрийская', 'Александр Македонский', 'Клеопатра VII',
-    'Марк Аврелий', 'Жанна д’Арк', 'Екатерина II', 'Юрий Гагарин'
-  ]
-};
-const personalContacts = new Map();
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let phase = 'mirror';
-let reflected = false;
-let ending = null;
-let personalGroup;
-let waveCoherence = null;
-let waveWidth = 0;
-let waveHeight = 0;
-let waveVisible = false;
-let frame = 0;
-const voice = createVoiceQuestion(renderEpisode);
-
-function addContactGroup(label) {
-  const group = document.createElement('optgroup');
-  group.label = label;
-  contact.append(group);
-  return group;
 }
-
-function populateHistoricalContacts() {
+function play(clip) {
+  clip.play().catch(error => {
+    if (error.name !== 'AbortError') byId('subtitle').textContent = 'Звук недоступен. Продолжайте по субтитрам.';
+  });
+}
+function mix() {
+  const clarity = Math.max(0, 1 - distance()/35);
+  channels[0].volume = (1-clarity)*(tune.valueAsNumber < 40 ? .52 : .22);
+  channels[1].volume = .12+.76*clarity;
+  channels[2].volume = (1-clarity)*(tune.valueAsNumber > 75 ? .52 : .26);
+}
+function setMuted(value) {
+  muted = value;
+  for (const clip of [...channels,byId('echo-player')]) clip.muted = value;
+  mute.textContent = value ? 'включить звук' : 'выключить звук';
+}
+function typeHint(text, animate) {
+  if (text === previousHint) return;
+  previousHint = text;
+  clearInterval(typing);
+  hint.textContent = text;
+  if (!animate || reduced.matches) return;
   let index = 0;
-  for (const [label, names] of Object.entries(historicalGroups)) {
-    const group = addContactGroup(label);
-    for (const name of names) {
-      const key = index === 0 ? 'poet' : `historical-${index}`;
-      if (key !== 'poet') {
-        contacts[key] = {
-          question: '«Что вы хотели бы, чтобы о вас помнили?»',
-          reflection: 'В зеркале — момент, когда вы решили, что знаете человека по одной истории.',
-          frequency: [44 + (index * 7) % 46, 22 + (index * 11) % 53],
-          needsReflection: false,
-          reply: null
-        };
-      }
-      group.append(new Option(name, key));
-      index += 1;
-    }
-  }
+  hint.textContent = '';
+  typing = setInterval(()=>{
+    hint.textContent = text.slice(0, ++index);
+    if (index >= text.length) clearInterval(typing);
+  },32);
 }
-
-function setContactFormOpen(open) {
-  contactForm.hidden = !open;
-  addContact.setAttribute('aria-expanded', String(open));
-}
-
-function resizeWaveform() {
-  if (!context) return;
-
-  const { width, height } = canvas.getBoundingClientRect();
-  waveWidth = width;
-  waveHeight = height;
-  const scale = window.devicePixelRatio || 1;
-  canvas.width = Math.round(width * scale);
-  canvas.height = Math.round(height * scale);
-  context.setTransform(scale, 0, 0, scale, 0, 0);
-  const spectrum = context.createLinearGradient(0, 0, width, 0);
-  spectrum.addColorStop(0, '#b8bcff');
-  spectrum.addColorStop(0.55, '#ffc1ec');
-  spectrum.addColorStop(1, '#ffe1bc');
-  context.strokeStyle = spectrum;
-  context.lineWidth = 1.4;
-  drawWave();
-}
-
-function drawWave(timestamp = performance.now()) {
-  if (!context || !waveWidth || !waveHeight) return;
-
-  const width = waveWidth;
-  const height = waveHeight;
-  const samples = reducedMotion.matches ? null : voice.getSamples();
-  const elapsed = reducedMotion.matches ? 0 : timestamp / 1000;
-  context.clearRect(0, 0, width, height);
-  context.setLineDash(ending === 'gate' ? [6, 8] : []);
-  context.beginPath();
-
-  if (waveCoherence === null && !samples) {
-    context.moveTo(0, height / 2);
-    context.lineTo(width, height / 2);
-    context.stroke();
-    return;
-  }
-
-  const points = samples ? samples.length - 1 : 190;
-  for (let point = 0; point <= points; point += 1) {
-    const time = point / points;
-    let sample;
-    if (samples) {
-      sample = Math.max(-1, Math.min(1, (samples[point] - 128) / 48));
-    } else {
-      const envelope = Math.sin(Math.PI * time) * (0.7 + 0.3 * Math.cos(time * 31));
-      const signal = Math.sin(time * 135 - elapsed * 8) * envelope;
-      const noise = Math.sin(point * 47.31 + coarse.valueAsNumber - elapsed * 5)
-        * Math.sin(point * 17.12 + fine.valueAsNumber + elapsed * 2);
-      sample = signal * waveCoherence + noise * (1 - waveCoherence);
-    }
-    const x = time * width;
-    const y = height / 2 + sample * height * 0.4;
-
-    if (point === 0) context.moveTo(x, y);
-    else context.lineTo(x, y);
-  }
-
-  context.stroke();
-}
-
-function updateWaveAnimation() {
-  const animate = waveVisible && !document.hidden && !reducedMotion.matches
-    && (phase === 'tuning' || phase === 'echo');
-  if (animate && !frame) {
-    frame = requestAnimationFrame(timestamp => {
-      frame = 0;
-      drawWave(timestamp);
-      updateWaveAnimation();
-    });
-  } else if (!animate && frame) {
-    cancelAnimationFrame(frame);
-    frame = 0;
-  }
-}
-
-function renderEpisode() {
-  const scene = contacts[contact.value];
-  const atMirror = phase === 'mirror' || phase === 'reflection';
+function render() {
+  const locked = phase === 'locked';
   const tuning = phase === 'tuning';
-  const complete = phase === 'complete';
-  const coarseDistance = Math.abs(coarse.valueAsNumber - scene.frequency[0]);
-  const fineDistance = Math.abs(fine.valueAsNumber - scene.frequency[1]);
-  const hasFrequency = coarseDistance <= 5;
-  const tuned = hasFrequency && fineDistance <= 4;
-
+  const fragment = distance()<16 ? '«Сейчас, я тоже… в кадр…»' :
+    tune.valueAsNumber<45 ? '«На второй путь…»   «…ключи…»   «Сейчас…»' : '«Ключи на полке…»   «…путь…»';
   const states = {
-    mirror: { label: 'Перед вами последнее зеркало', hint: 'Можно задержаться у отражения или пройти к столу.', wave: null },
-    reflection: { label: scene.reflection, action: 'Признать и пройти', hint: 'Это сцена героя. Здесь ничего не нужно рассказывать о себе.', wave: null },
-    tuning: {
-      label: tuned ? 'Волна найдена · можно попробовать вызов' : hasFrequency ? 'Область найдена · нужна тонкая настройка' : 'Помехи · найдите область',
-      action: 'Передать вызов',
-      hint: `Грубая настройка — ${scene.frequency[0]}. Тонкая — ${scene.frequency[1]}.`,
-      wave: Math.max(0, 0.76 - coarseDistance / 28 - fineDistance / 140)
-    },
-    echo: { label: voice.hasRecording ? 'Эхо посетителя · звучит ваш вопрос' : `Эхо посетителя · ${scene.question}`, action: 'Закрыть свой канал', hint: 'Собеседник ещё не ответил. Чтобы его услышать, перейдите на приём.', wave: 0.62 },
-    listening: { label: 'Тишина · открыт только приём', action: 'Проверить приём', hint: 'Можно задержаться здесь, продолжить или выйти.', wave: null },
-    complete: ending === 'gate'
-      ? { label: 'Граница закрыта · вызов не передан', hint: 'Демосеанс завершён. Точная настройка нашла волну, но граница осталась закрытой.', wave: null }
-      : ending === 'silence'
-        ? { label: 'Вызов передан · ответа нет', hint: 'Демосеанс завершён. Вызов прошёл. Молчание может означать, что собеседник не захотел ответить.', wave: null }
-        : { label: `Входящая реплика · ${scene.reply}`, hint: 'Демосеанс завершён. Вы прошли через зеркала и прочитали реплику из сценария.', wave: 1 }
+    idle:['Эфир','«Сейчас, я тоже встану в кадр…»','Найдите в шуме продолжение этой фразы.','Настроить приёмник'],
+    tuning:['Поиск',fragment,'Ведите по ручке вправо или влево. Чем чище голос, тем ближе вы к его частоте.',''],
+    locked:['✓ Частота найдена','«Сейчас, я тоже встану в кадр. Подожди меня!»','Запишите своё обращение. Если оно дойдёт, вы услышите его эхом.',voice.hasRecording ? 'Передать запись' : ''],
+    echo:['Эхо','Звучит ваше обращение.','Сейчас вы слышите повтор обращения. Дальше приёмник переключится на приём.','Перейти на приём'],
+    waiting:['Приём','В эфире тихо…','Собеседник сам решает, откликнуться ли на вызов.',''],
+    silent:['Приём','Ответа пока нет.','В демо личная запись возвращается только эхом.','Попробовать ещё раз']
   };
-  const state = states[phase];
-
-  question.textContent = scene.question;
-  coarseValue.value = coarse.value;
-  fineValue.value = fine.value;
-  contact.disabled = phase !== 'mirror';
-  addContact.hidden = phase !== 'mirror';
-  if (phase !== 'mirror') {
-    setContactFormOpen(false);
-    contactStatus.hidden = true;
-  }
-  controls.hidden = atMirror;
-  mirrorOptions.hidden = phase !== 'mirror';
-  coarse.disabled = !tuning;
-  fine.disabled = !tuning;
-  advance.disabled = tuning && (!tuned || voice.busy);
-  advance.hidden = !state.action;
-  if (state.action) advance.textContent = state.action;
-  result.hidden = !complete;
-  result.textContent = complete ? state.hint : '';
-  hint.hidden = complete;
-  hint.textContent = complete ? '' : state.hint;
-  display.dataset.phase = phase;
-  if (status.textContent !== state.label) status.textContent = state.label;
-  display.classList.toggle('is-clear', ending === 'reply');
-  display.classList.toggle('is-closed', ending === 'gate');
-  voice.setPhase(phase);
-  waveCoherence = state.wave;
-  drawWave();
-  updateWaveAnimation();
+  const [mode, subtitle, instruction, action] = states[phase];
+  byId('demo').dataset.state = phase;
+  byId('mode').textContent = mode;
+  if (byId('subtitle').textContent !== subtitle) byId('subtitle').textContent = subtitle;
+  typeHint(instruction, locked);
+  tune.disabled = !tuning && !locked || voice.busy || voice.hasRecording;
+  byId('frequency').textContent = phase === 'idle' ? '' : (96+tune.valueAsNumber*.03).toFixed(2).replace('.',',');
+  byId('needle').style.left = tune.value + '%';
+  tune.parentElement.style.setProperty('--angle', (tune.valueAsNumber*2.7-135)+'deg');
+  byId('exit').hidden = mute.hidden = phase === 'idle';
+  byId('record-note').hidden = !locked;
+  voice.setPhase(locked ? 'tuning' : phase);
+  advance.hidden = !action || voice.busy;
+  advance.textContent = action;
+  draw();
 }
-
-function resetEpisode() {
-  voice.reset();
-  phase = 'mirror';
-  reflected = false;
-  ending = null;
-  contact.value = 'family';
-  contactForm.reset();
-  contactName.setCustomValidity('');
-  setContactFormOpen(false);
-  contactStatus.hidden = true;
-  coarse.value = coarse.defaultValue;
-  fine.value = fine.defaultValue;
-  renderEpisode();
-}
-
-coarse.addEventListener('input', renderEpisode);
-fine.addEventListener('input', renderEpisode);
-contact.addEventListener('change', () => {
-  contactStatus.hidden = true;
-  renderEpisode();
-});
-addContact.addEventListener('click', () => {
-  const open = contactForm.hidden;
-  setContactFormOpen(open);
-  if (open) contactName.focus();
-});
-contactName.addEventListener('input', () => contactName.setCustomValidity(''));
-contactForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const name = contactName.value.trim();
-  if (!name) {
-    contactName.setCustomValidity('Введите имя или обращение.');
-    contactName.reportValidity();
-    return;
-  }
-
-  const normalized = name.toLocaleLowerCase('ru');
-  let key = personalContacts.get(normalized);
-  const alreadyAdded = Boolean(key);
-  if (!key) {
-    key = `personal-${personalContacts.size + 1}`;
-    personalContacts.set(normalized, key);
-    contacts[key] = {
-      question: '«Что вы хотели бы мне рассказать?»',
-      reflection: 'В зеркале — момент, когда у вас ещё была возможность задать этот вопрос.',
-      frequency: [65, 35],
-      needsReflection: false,
-      reply: null
-    };
-    personalGroup ??= addContactGroup('Мои собеседники');
-    personalGroup.append(new Option(name, key));
-  }
-  contact.value = key;
-  contactStatus.hidden = false;
-  contactStatus.textContent = alreadyAdded ? 'Этот собеседник уже в списке.' : 'Собеседник добавлен и выбран.';
-  contactForm.reset();
-  setContactFormOpen(false);
-  renderEpisode();
-  contact.focus();
-});
-document.querySelector('#stop-at-mirror').addEventListener('click', () => {
-  phase = 'reflection';
-  renderEpisode();
-  advance.focus();
-});
-document.querySelector('#pass-mirror').addEventListener('click', () => {
-  phase = 'tuning';
-  renderEpisode();
-  coarse.focus();
-});
-document.querySelector('#reset-demo').addEventListener('click', resetEpisode);
-document.querySelector('#exit-demo').addEventListener('click', resetEpisode);
-advance.addEventListener('click', () => {
-  if (advance.disabled || advance.hidden) return;
-  const scene = contacts[contact.value];
-  if (phase === 'reflection') {
-    reflected = true;
-    phase = 'tuning';
-  } else if (phase === 'tuning' && scene.needsReflection && !reflected) {
+function change(next) {
+  clearTimeout(pauseTimer);
+  silence();
+  phase = next;
+  if (phase === 'idle' || phase === 'tuning') {
     voice.reset();
-    ending = 'gate';
-    phase = 'complete';
-  } else if (phase === 'tuning') {
-    phase = 'echo';
-  } else if (phase === 'echo') {
-    voice.reset();
-    phase = 'listening';
-  } else if (phase === 'listening') {
-    ending = scene.reply ? 'reply' : 'silence';
-    phase = 'complete';
+    tune.value = 15;
+    setMuted(false);
   }
-  renderEpisode();
-  if (phase === 'tuning') coarse.focus();
+  if (phase === 'tuning') {
+    channels[1].loop = true;
+    mix();
+    channels.forEach(play);
+  }
   if (phase === 'echo') voice.playEcho();
-  if (phase === 'complete') result.focus();
-});
+  if (phase === 'waiting') {
+    voice.reset();
+    pauseTimer = setTimeout(()=>change('silent'),2200);
+  }
+  render();
+  if (phase === 'tuning') tune.focus({preventScroll:true});
+}
+advance.onclick = () => {
+  if (phase === 'locked') {
+    if (voice.hasRecording) change('echo');
+  }
+  else if (phase === 'echo') change('waiting');
+  else change('tuning');
+};
+mute.onclick = ()=>setMuted(!muted);
+byId('exit').onclick = ()=>change('idle');
+byId('record-question').addEventListener('click', silence, true);
+function adjust(value) {
+  if (tune.disabled) return;
+  const before = tune.valueAsNumber;
+  const crossed = (before-63)*(value-63) <= 0;
+  tune.value = Math.round(value);
+  if (drag && phase === 'tuning' && (crossed || distance() <= 4)) {
+    tune.value = 63;
+    drag = null;
+  }
+  mix();
+  if (distance()<=4 && phase === 'tuning') {
+    phase = 'locked';
+    channels[0].pause();
+    channels[2].pause();
+    channels[1].currentTime = 0;
+    channels[1].loop = false;
+    play(channels[1]);
+  } else if (distance()>4 && phase === 'locked') {
+    phase = 'tuning';
+    channels[1].loop = true;
+    channels.forEach(play);
+  }
+  render();
+}
+tune.oninput = ()=>adjust(tune.valueAsNumber);
+tune.onpointerdown = event=>{
+  if (tune.disabled) return;
+  event.preventDefault();
+  tune.focus({preventScroll:true});
+  tune.setPointerCapture(event.pointerId);
+  drag = {x:event.clientX,y:event.clientY,start:tune.valueAsNumber};
+};
+tune.onpointermove = event=>{
+  if (drag) adjust(drag.start+(event.clientX-drag.x+drag.y-event.clientY)/2);
+};
+tune.onpointerup = event=>{
+  if (!drag || Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>4) return;
+  const rect=tune.getBoundingClientRect();
+  const x=event.clientX-rect.left-rect.width/2;
+  const y=event.clientY-rect.top-rect.height/2;
+  if (Math.hypot(x,y)<rect.width*.12) return;
+  const angle=Math.atan2(x,-y)*180/Math.PI;
+  adjust((angle+135)/2.7);
+};
+tune.onlostpointercapture = ()=>{drag=null;};
+tune.onkeydown = event=>{
+  if (event.key === 'Escape') change('idle');
+};
+function drawInterference(ctx, width, height, time) {
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#19aca6b0';
+  const layers = 7;
+  const amplitude = Math.min(height * .46, width * .31);
+  for (let layer = 0; layer < layers; layer++) {
+    const offset = layer * 19 / (layers - 1);
+    ctx.beginPath();
+    for (let x = 0; x <= width; x += .5) {
+      const u = x / width;
+      const chord = .6 * Math.sin(u * 24 - time * 2 + offset * .2)
+        + .32 * Math.sin(u * 45 + time + offset * .25);
+      const envelope = Math.sin(Math.PI * u) * (.65 + .32 * Math.cos(10 * u + time));
+      const y = chord * envelope + (offset - 9.5) * .034;
+      ctx.lineTo(x, height / 2 + amplitude * y);
+    }
+    ctx.stroke();
+  }
+}
 
-new ResizeObserver(resizeWaveform).observe(canvas);
-new IntersectionObserver(([entry]) => {
-  waveVisible = entry.isIntersecting;
-  updateWaveAnimation();
-}).observe(canvas);
-document.addEventListener('visibilitychange', updateWaveAnimation);
-reducedMotion.addEventListener('change', () => {
-  drawWave();
-  updateWaveAnimation();
+const visible = new Set();
+let frame;
+function draw(time=performance.now()) {
+  cancelAnimationFrame(frame);
+  for (const canvas of visible) {
+    const ctx = canvas.getContext('2d');
+    const w=canvas.clientWidth, h=canvas.clientHeight;
+    const dpr=Math.min(devicePixelRatio,2);
+    if (!w || !h) continue;
+    if (canvas.width!==Math.round(w*dpr) || canvas.height!==Math.round(h*dpr)) {
+      canvas.width=Math.round(w*dpr);
+      canvas.height=Math.round(h*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    const multi=canvas.id==='interference';
+    const samples=multi || reduced.matches ? null : voice.getSamples();
+    const t=reduced.matches ? 0 : time/1000;
+    const noise=phase==='tuning' ? Math.min(.8,distance()/38) : .03;
+    const quiet=phase==='waiting'||phase==='silent';
+    ctx.lineJoin = 'round';
+    if (multi) {
+      drawInterference(ctx, w, h, t);
+      continue;
+    }
+    ctx.beginPath();
+    for (let x=0;x<=w;x+=2) {
+      const u=x/w;
+      const chord=.6*Math.sin(u*35-t*2)+.32*Math.sin(u*66+t);
+      let y=chord*(1-noise)+noise*Math.sin(x*12.77+t*5)*Math.cos(x*3.1-t);
+      if (samples) y=Math.max(-1,Math.min(1,(samples[Math.floor(u*(samples.length-1))]-128)/52));
+      else if (quiet) y=0;
+      ctx.lineTo(x,h*(.5+.46*y));
+    }
+    ctx.lineWidth=2;
+    ctx.strokeStyle='#40d8ce';
+    ctx.stroke();
+  }
+  if (visible.size && !reduced.matches && !document.hidden) frame=requestAnimationFrame(draw);
+}
+const observer = new IntersectionObserver(entries=>{
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target);
+    else visible.delete(entry.target);
+  }
+  draw();
 });
-window.addEventListener('pagehide', resetEpisode);
-populateHistoricalContacts();
-resizeWaveform();
-renderEpisode();
+observer.observe(byId('interference'));
+observer.observe(byId('waveform'));
+window.addEventListener('resize',()=>draw());
+reduced.addEventListener('change',()=>draw());
+document.addEventListener('visibilitychange',()=>{
+  if (document.hidden && phase!=='idle') {
+    setMuted(true);
+    if (voice.busy) {voice.reset();render();}
+  }
+  draw();
+});
+window.addEventListener('pagehide',()=>change('idle'));
+new IntersectionObserver(([entry])=>{
+  if (!entry.isIntersecting && phase!=='idle') change('idle');
+}).observe(byId('demo'));
+render();
+
+const dateField = byId('date');
+const hourField = byId('hour');
+const calendar = byId('calendar');
+const times = byId('times');
+const form = byId('request');
+const ticket = byId('ticket');
+const formatDay = date => date.toLocaleDateString('ru-RU',{dateStyle:'long'});
+let chosenDate;
+let month;
+
+function earliestDay() {
+  const today = new Date();
+  return new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);
+}
+
+function showMonth() {
+  const first = earliestDay();
+  const year = month.getFullYear();
+  const index = month.getMonth();
+  byId('month').textContent = month.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+  byId('prev').disabled = month <= first;
+  const days = byId('days');
+  days.replaceChildren();
+  const count = new Date(year,index+1,0).getDate();
+  for (let day=1;day<=count;day++) {
+    const date = new Date(year,index,day);
+    const button = document.createElement('button');
+    button.textContent = day;
+    button.disabled = date < first;
+    button.setAttribute('aria-label',formatDay(date));
+    button.setAttribute('aria-pressed',String(date.getTime() === chosenDate?.getTime()));
+    if (day === 1) button.style.gridColumnStart = (date.getDay()+6)%7+1;
+    button.onclick = ()=>{
+      chosenDate = date;
+      dateField.textContent = formatDay(date);
+      dateField.setAttribute('aria-label','Дата сеанса, '+dateField.textContent);
+      dateField.classList.add('selected');
+      calendar.close();
+    };
+    days.append(button);
+  }
+}
+dateField.onclick = ()=>{
+  const first = earliestDay();
+  const selected = chosenDate >= first ? chosenDate : first;
+  month = new Date(selected.getFullYear(),selected.getMonth(),1);
+  showMonth();
+  calendar.showModal();
+  calendar.querySelector('#days [aria-pressed=true]:enabled, #days button:enabled')?.focus();
+};
+byId('prev').onclick = ()=>{month.setMonth(month.getMonth()-1);showMonth();};
+byId('next').onclick = ()=>{month.setMonth(month.getMonth()+1);showMonth();};
+hourField.onclick = ()=>times.showModal();
+for (const slot of times.querySelectorAll('.slots button')) {
+  slot.onclick = ()=>{
+    for (const option of times.querySelectorAll('.slots button')) {
+      option.setAttribute('aria-pressed',String(option === slot));
+    }
+    hourField.value = slot.textContent;
+    hourField.textContent = slot.textContent+' МСК';
+    hourField.setAttribute('aria-label','Время сеанса, '+hourField.textContent);
+    hourField.classList.add('selected');
+    times.close();
+  };
+}
+for (const dialog of [calendar,times]) {
+  dialog.querySelector('.cancel').onclick = ()=>dialog.close();
+  dialog.onclick = event=>{
+    const rect=dialog.getBoundingClientRect();
+    if (event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) {
+      if (event.target===dialog) dialog.close();
+    }
+  };
+}
+form.onsubmit = async event=>{
+  event.preventDefault();
+  if (!chosenDate || chosenDate < earliestDay()) return dateField.click();
+  if (!hourField.value) return hourField.click();
+  const fullName = byId('name').value.trim()+' '+byId('surname').value.trim();
+  const submit = form.querySelector('[type=submit], .pill');
+  submit.disabled = true;
+  try {
+    await prepareTicket(fullName, formatDay(chosenDate), hourField.textContent);
+  } finally {
+    submit.disabled = false;
+  }
+  form.hidden=true;
+  ticket.hidden=false;
+  ticket.focus();
+};
+byId('edit').onclick=()=>{
+  clearTicket();
+  form.hidden=false;
+  ticket.hidden=true;
+  byId('name').focus();
+};
