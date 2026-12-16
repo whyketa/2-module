@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Telemortis — вариант B / центральная композиция</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#171717;background:white;font:16px/1.55 Arial,sans-serif}header,section,footer{padding:clamp(24px,5vw,72px);border-bottom:1px solid #ccc}header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:inherit}main section{min-height:65vh;display:flex;flex-direction:column;justify-content:center;gap:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5.3vw,78px);line-height:1.04;letter-spacing:-.04em}h2{font-size:clamp(30px,4vw,56px);line-height:1.1;letter-spacing:-.03em}h3{font-size:22px;line-height:1.2}p{max-width:65ch}.small,small{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}.stack{display:grid;gap:20px}.placeholder{border:1px dashed #888;background:#f5f5f5;min-height:300px;display:grid;place-items:center;padding:24px;text-align:center;color:#555}.placeholder span{max-width:35ch}.button,button{display:inline-block;width:fit-content;padding:12px 18px;font:inherit;color:#171717;background:white;border:1px solid #171717;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:default}input,select{font:inherit;padding:10px;border:1px solid #aaa;width:100%;background:white;color:inherit}input[type=range]{padding:0;accent-color:#222}label{display:grid;gap:6px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.steps article{border-top:1px solid #999;padding-top:16px;display:grid;gap:12px}.steps .placeholder{min-height:160px}.demo{border:1px solid #aaa;padding:clamp(16px,4vw,40px);display:grid;gap:18px}.readout{min-height:110px;border:1px solid #ccc;padding:18px;display:grid;gap:8px}.signal{width:100%;height:90px;display:block}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.notice{border-left:2px solid #aaa;padding-left:16px}.quiet{min-height:55vh;text-align:center;align-items:center}details{border-bottom:1px solid #ccc;padding:14px 0}summary{cursor:pointer;font-weight:bold}details p{padding:12px 0}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}[hidden]{display:none!important}:focus-visible{outline:2px solid #333;outline-offset:3px}@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}.placeholder{min-height:210px}main section{min-height:auto;padding-block:64px}nav{gap:12px}header{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Motion study: neutral stand-ins, not final art direction. */
+:root{--pad:clamp(20px,4vw,64px);--line:#c9c9c9;--gray:#dadada}body{overflow-x:clip}header{position:sticky;top:0;z-index:20;background:#fffffff0;backdrop-filter:blur(12px);padding:16px var(--pad);font-size:13px;border-bottom:1px solid var(--line)}header a{text-decoration:none}header strong{font-size:20px}nav a:last-child{border:1px solid;padding:4px 12px;border-radius:20px}nav{align-items:center}main section{scroll-margin-top:70px}main .hero,main .signal-section{display:block;min-height:0;padding:0;border:0;position:relative}.hero{height:150vh}.hero-stage{height:calc(100svh - 62px);min-height:560px;position:sticky;top:62px;background:#d7d7d7;overflow:hidden;padding:var(--pad);isolation:isolate}.hero-copy{position:absolute;left:var(--pad);top:12%;width:min(43%,650px);z-index:2;gap:14px}.hero-copy h1{font-size:clamp(30px,4.2vw,68px)}.hero-photo{position:absolute;right:var(--pad);top:12%;width:35%;height:44%;border:1px dashed #888;z-index:1}.media{background:#e2e2e2 center/cover no-repeat;display:grid;place-items:center;text-align:center;overflow:hidden;color:#555}.media span,.media-label{font-size:14px;padding:12px;max-width:28ch}.media.loaded span,.media.loaded .media-label{visibility:hidden}.hero-orbit{position:absolute;left:50%;top:51%;width:clamp(220px,32vw,460px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;pointer-events:none}.orbit{width:100%;height:100%;position:relative;animation:rotate 18s linear infinite}.orbit i{position:absolute;inset:calc(var(--n)*7%);border:1px solid #898989;border-radius:50%;transform:rotateX(40deg) rotateY(calc(var(--n)*20deg))}.orbit i:nth-child(1){--n:0}.orbit i:nth-child(2){--n:1}.orbit i:nth-child(3){--n:2}.orbit i:nth-child(4){--n:3}.orbit i:nth-child(5){--n:4}@keyframes rotate{to{transform:rotate(360deg)}}.hero-brand{font-weight:700;letter-spacing:-.085em;line-height:.83;font-size:clamp(68px,17vw,270px);position:absolute;bottom:5%;left:var(--pad);white-space:nowrap;z-index:2;pointer-events:none}.hero-scroll{position:absolute;right:var(--pad);bottom:4%;z-index:3}.signal-section{height:190vh}.signal-stage{position:sticky;top:62px;height:calc(100svh - 62px);min-height:520px;overflow:hidden;display:grid;place-items:center;background:white;isolation:isolate}.signal-core{position:relative;width:min(46%,590px);text-align:center;z-index:1}.signal-core .stack{position:relative;align-items:center;gap:12px}.signal-core h2{font-size:clamp(28px,4vw,64px)}#field{position:absolute;width:130%;height:150%;left:-15%;top:-25%;opacity:.25;pointer-events:none}.float{position:absolute;width:clamp(90px,18vw,290px);aspect-ratio:1.35;border:1px dashed #888;z-index:2;will-change:transform}.f1{left:6%;top:9%}.f2{right:7%;top:6%}.f3{left:9%;bottom:8%}.f4{right:4%;bottom:10%}.room-text{min-height:55vh;text-align:center;align-items:center}.room-text .stack{justify-items:center}.session{padding:var(--pad);gap:clamp(30px,5vw,70px)}.section-heading{text-align:center;justify-items:center}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shot{border:1px solid var(--line);background:#eee;position:relative;overflow:hidden;min-width:0}.shot-media{aspect-ratio:1.5;min-height:240px;background-color:#d6d6d6;will-change:transform;transform-origin:center}.shot:nth-child(2) .shot-media,.shot:nth-child(3) .shot-media{background-color:#c4c4c4}.shot-caption{position:relative;padding:22px;background:#f4f4f4;display:grid;gap:8px;min-height:150px}.shot-caption>span{font-size:12px}.shot-caption h3{font-size:clamp(23px,3vw,42px);letter-spacing:-.04em}.shot-caption p{font-size:15px}.session-end{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.ticker-section{padding:0!important;min-height:0!important;overflow:hidden;background:#d4d4d4}.ticker{width:max-content;display:flex;font-size:clamp(32px,7vw,100px);font-weight:bold;letter-spacing:-.06em;line-height:1.5;will-change:transform}.ticker span{white-space:nowrap}#demo{min-height:100vh}.demo{max-width:850px;width:100%;align-self:center}.quiet{min-height:85vh!important}#booking{background:linear-gradient(180deg,#fff,#bbb);min-height:80vh}.button,button{border-radius:100px}#booking input,#booking select{border-radius:0} @media(max-width:720px){header{position:relative;top:0}header nav{font-size:12px}.hero{height:auto}.hero-stage{position:relative;top:0;min-height:670px;height:90svh}.hero-copy{width:calc(100% - 2*var(--pad));top:7%}.hero-photo{top:48%;width:65%;height:28%}.hero-brand{font-size:17vw;bottom:6%}.hero-scroll{display:none}.signal-section{height:145vh}.signal-stage{top:0;height:100svh;min-height:530px}.signal-core{width:70%}.signal-core h2{font-size:32px}.signal-core p{font-size:14px}.float{width:25%;z-index:0}.gallery{grid-template-columns:1fr}.shot-media{min-height:220px}.room-text{min-height:0}.shot-caption{min-height:0}.session-end{align-items:flex-start}}@media(prefers-reduced-motion:reduce){.hero,.signal-section{height:auto}.hero-stage,.signal-stage{position:relative;top:0}.orbit{animation:none}.float,.shot-media,.ticker,.hero-copy,.hero-orbit,.hero-brand{transform:none!important}}
+
+/* Booking choreography and provisional resonance identity. */
+:root{--signal-blue:#0f6bf5} .brand-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.brand-link svg{width:37px;height:24px;color:inherit}.brand-link strong{letter-spacing:-.055em}.nav-book{font-size:13px;padding:5px 13px;background:transparent}.hero-orbit{width:clamp(210px,36vw,540px);aspect-ratio:1.55;perspective:850px;z-index:1}.resonance-rotation{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:resonance-turn 12s ease-in-out infinite;color:var(--signal-blue);filter:drop-shadow(0 15px 20px #0002)}.resonance-rotation svg{width:100%;height:100%;display:block}.resonance-depth{position:absolute;inset:0;transform:translateZ(-12px);color:#163d76}.resonance-face{position:absolute;inset:0;transform:translateZ(8px)}@keyframes resonance-turn{0%,100%{transform:rotateY(-24deg) rotateZ(-8deg)}50%{transform:rotateY(35deg) rotateZ(8deg)}}
+#booking{padding:0;display:block;min-height:0;background:#cfd3da;overflow:hidden}.booking-end{position:relative;min-height:82vh;min-height:82svh;display:flex;flex-direction:column;justify-content:center;padding:var(--pad);isolation:isolate;background:radial-gradient(ellipse at 75% 75%,#0f6bf568,transparent 58%),linear-gradient(180deg,#efefef,#b9bdc5)}.booking-end .stack{max-width:560px;z-index:2;margin-bottom:clamp(60px,10vw,170px)}.booking-end h2{font-size:clamp(40px,5.7vw,86px)}.booking-cta{background:#161616;color:white;padding:13px 22px}.booking-mark{position:absolute;width:43%;right:5%;top:12%;color:var(--signal-blue);opacity:.85;transform:rotate(-13deg);pointer-events:none}.end-wordmark{position:absolute;bottom:2%;left:var(--pad);font-size:17vw;font-weight:700;line-height:.85;letter-spacing:-.085em;white-space:nowrap;pointer-events:none}
+#booking-drawer{margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;position:fixed;inset:0;background:transparent;color:#151515;overflow:hidden}#booking-drawer::backdrop{background:rgba(40,40,44,0);backdrop-filter:blur(0px);transition:background .55s ease,backdrop-filter .55s ease}#booking-drawer.is-open::backdrop{background:rgba(80,80,87,.43);backdrop-filter:blur(17px)}.drawer-shell{height:100%;display:grid;grid-template-columns:1fr minmax(420px,46%);padding:10px;gap:10px}.drawer-left{position:relative;min-width:0;color:white;opacity:0;transition:opacity .4s ease;cursor:pointer;overflow:hidden}.is-open .drawer-left{opacity:1}.drawer-logo{position:absolute;left:var(--pad);top:22px;display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:-.04em}.drawer-logo svg{width:58px}.drawer-question{position:absolute;left:var(--pad);top:48%;max-width:400px;transform:translateY(16px);opacity:0;transition:transform .65s cubic-bezier(.2,.8,.2,1) .18s,opacity .55s ease .18s}.is-open .drawer-question{transform:translateY(0);opacity:1}.drawer-question span{font-size:11px;letter-spacing:.13em}.drawer-question p{font-size:clamp(28px,4vw,60px);font-weight:bold;line-height:.98;letter-spacing:-.055em;margin:10px 0}.drawer-question small{color:white;opacity:.85}.drawer-wordmark{position:absolute;bottom:12px;left:var(--pad);font-weight:bold;font-size:clamp(42px,8vw,130px);letter-spacing:-.085em;line-height:.9;white-space:nowrap}.drawer-panel{background:#fff;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;gap:clamp(18px,3vh,36px);transform:translateX(calc(100% + 24px));transition:transform .65s cubic-bezier(.22,1,.36,1);box-shadow:0 10px 50px #0001}.is-open .drawer-panel{transform:translateX(0)}.drawer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.drawer-index{font-size:11px;letter-spacing:.12em}.drawer-top button{border:0;background:transparent;font-size:32px;line-height:1;padding:2px 6px}.drawer-intro{display:grid;gap:14px}.drawer-intro h2{font-size:clamp(30px,3.8vw,55px)}.drawer-intro p{font-size:14px}.drawer-panel form{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px}.drawer-panel form label{font-size:13px;gap:6px}.drawer-panel form input,.drawer-panel form select{border:0;border-bottom:1px solid #999;padding:9px 0;border-radius:0;min-width:0;font-size:16px}.drawer-panel form button,.drawer-panel form #booking-result{grid-column:1/-1}.drawer-panel form button{justify-self:end;background:#181818;color:white}.drawer-note{margin-top:auto;font-size:12px;color:#666}body.drawer-lock{overflow:hidden}
+@media(max-width:720px){.hero-orbit{z-index:0;top:48%}.booking-end{min-height:65svh}.booking-mark{top:12%;width:57%;opacity:.4}.booking-end .stack{margin-bottom:70px}.drawer-shell{display:block;padding:0}.drawer-left{display:none}.drawer-panel{height:100%;height:100dvh;padding:24px;gap:24px}.drawer-panel form{grid-template-columns:1fr}.drawer-panel form button{justify-self:stretch;width:100%}.drawer-panel form input,.drawer-panel form select{min-height:40px}.drawer-note{margin-top:0}}@media(prefers-reduced-motion:reduce){.resonance-rotation{animation:none}.drawer-panel,.drawer-left,.drawer-question,#booking-drawer::backdrop{transition:none!important}}
+</style>
+<style>
+/* V4: procedural wave interference, inspired by a cymatics study. */
+.hero-stage{background:#f8f8f7}
+.hero-orbit{left:73%;top:41%;width:min(54vw,76vh,760px);aspect-ratio:1;z-index:1;perspective:none;transform:translate(-50%,-50%);pointer-events:none}
+#resonance-particles{display:block;width:100%;height:100%}
+.hero-photo:not(.loaded){display:none}
+.hero-photo.loaded{left:var(--pad);right:auto;top:auto;bottom:29%;width:18%;height:14%;z-index:1;border:0}
+.hero-copy{width:min(45%,650px);top:12%;z-index:3}
+.hero-brand{z-index:3}
+@media(max-width:720px){
+.hero-stage{min-height:780px;height:100svh}
+.hero-copy{width:calc(100% - 2*var(--pad));top:5%}
+.hero-orbit{width:min(92vw,450px);left:50%;top:63%}
+.hero-photo.loaded{bottom:17%;width:26%;height:11%}
+.hero-brand{bottom:4%}
+}
+@media(prefers-reduced-motion:reduce){.hero-orbit{transform:translate(-50%,-50%)!important}}
+</style>
+<style>/* V5 — the hero itself becomes the signal field. */
+.hero{height:205vh}
+.hero-stage{background:#f8f8f7;--hero-fade:1;--hero-rise:0px;--dust:0;isolation:isolate}
+.hero-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 86% 76%,rgba(15,107,245,.25),transparent 58%),radial-gradient(ellipse at 100% 105%,rgba(65,107,237,.25),transparent 65%);opacity:calc(.72 + var(--dust)*.28)}
+.hero-orbit{inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none!important;z-index:1}
+#resonance-particles{width:100%;height:100%;display:block}
+.hero-copy{top:14%;width:min(44%,650px);gap:22px}
+.hero-copy,.hero-brand,.hero-photo,.resonance-caption,.hero-scroll{opacity:var(--hero-fade);transform:translateY(var(--hero-rise));}
+.hero-explanation{font-size:clamp(16px,1.35vw,22px);line-height:1.45;max-width:35ch}
+.resonance-caption{position:absolute;z-index:3;top:76%;left:73%;transform:translate(-50%,var(--hero-rise));white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.015em;color:#303945}
+.caption-dot{width:7px;height:7px;background:#0f6bf5;border-radius:50%;display:inline-block}
+.caption-divider{opacity:.45}
+.signal-stage{background:radial-gradient(ellipse at 70% 0%,#e9f1ff 0%,#fff 54%);}
+@media(max-width:720px){
+.hero{height:170vh}.hero-stage{position:sticky;top:0;height:100svh;min-height:670px}
+.hero-copy{top:6%;width:calc(100% - 2*var(--pad));gap:13px}
+.hero-copy h1{font-size:clamp(29px,7vw,48px)}
+.hero-explanation{font-size:15px;max-width:40ch}
+.resonance-caption{left:50%;top:79%;font-size:10px}
+.hero-brand{bottom:4%}
+}
+@media(prefers-reduced-motion:reduce){.hero{height:auto}.hero-stage{position:relative;top:0}.hero-orbit{transform:none!important}}
+</style>
+<style>
+/* V6: one uninterrupted pinned stage, dust behind the incoming cards. */
+.hero{height:255vh}
+.hero-stage{--hero-fade:1;--hero-rise:0px;--dust:0;--cards:0;--c1:0;--c2:0;--c3:0;--c4:0;--c5:0}
+.hero-intro{position:absolute;inset:0;z-index:1;isolation:isolate}
+.hero-orbit{z-index:1}
+.hero-copy,.hero-brand{z-index:3}
+.principle-anchor.signal-section{position:absolute;top:auto;bottom:calc(100svh - 62px);height:1px;width:1px;scroll-margin-top:62px;pointer-events:none}
+.hero-stage .signal-stage{position:absolute;inset:0;height:100%;min-height:0;background:transparent;z-index:4;pointer-events:none;isolation:auto;overflow:visible;opacity:var(--cards)}
+.hero-stage .signal-stage .float,.hero-stage .signal-core{border:0;background:#f8f9fb;box-shadow:0 12px 50px #122c5220;opacity:var(--item);transform:translateY(calc((1 - var(--item))*220px));will-change:transform,opacity;pointer-events:none}
+.hero-stage .signal-core{--item:var(--c1);width:min(43%,650px);padding:clamp(24px,3.8vw,60px);text-align:left;z-index:4}
+.hero-stage .signal-core .stack{justify-items:start;gap:20px}
+.hero-stage .signal-core h2{font-size:clamp(30px,3.7vw,62px)}
+.hero-stage #field{display:none}
+.hero-stage .float{width:clamp(100px,19vw,300px);aspect-ratio:1.45;z-index:3}
+.hero-stage .float.loaded{background-color:#eceef1}
+.hero-stage .f1{--item:var(--c2);left:5%;top:10%}
+.hero-stage .f2{--item:var(--c3);right:5%;top:7%}
+.hero-stage .f3{--item:var(--c4);left:7%;bottom:8%}
+.hero-stage .f4{--item:var(--c5);right:4%;bottom:10%}
+.hero-stage .float span{align-self:end;justify-self:start;margin:8px;background:#fff;padding:6px 10px;color:#222;text-align:left}
+.hero-stage .float.loaded span{visibility:visible}
+@media(max-width:720px){
+.hero{height:250vh}
+.hero-stage{height:100svh;min-height:650px}
+.principle-anchor.signal-section{bottom:100svh;scroll-margin-top:0}
+.hero-stage .signal-core{width:calc(100% - 2*var(--pad));align-self:start;margin-top:8%;padding:20px}
+.hero-stage .signal-core .stack{gap:12px}
+.hero-stage .signal-core h2{font-size:clamp(27px,6.2vw,40px)}
+.hero-stage .signal-core p{font-size:14px}
+.hero-stage .float{width:40%;aspect-ratio:1.65}
+.hero-stage .f1{left:8%;top:49%}.hero-stage .f2{right:8%;top:49%}
+.hero-stage .f3{left:8%;bottom:5%}.hero-stage .f4{right:8%;bottom:5%}
+}
+@media(prefers-reduced-motion:reduce){
+.hero{height:auto}.hero-stage{height:auto;min-height:0;overflow:visible;position:relative;top:0}
+.hero-intro{position:relative;height:100svh;min-height:650px}
+.principle-anchor.signal-section{top:100svh;bottom:auto}
+.hero-stage .signal-stage{position:relative;inset:auto;height:auto;min-height:720px;opacity:1;overflow:hidden}
+.hero-stage .signal-stage .float,.hero-stage .signal-core{opacity:1;transform:none!important}
+}
+</style>
+<style>
+/* Hero composition: center the copy vertically on the 1440 × 900 reference viewport. */
+@media(min-width:721px){
+  .hero-copy{top:48%;transform:translateY(calc(-50% + var(--hero-rise, 0px)));}
+}
+@media(min-width:721px) and (prefers-reduced-motion:reduce){
+  .hero-copy{transform:translateY(-50%)!important;}
+}
+</style>
+<style>
+/* Cursor-responsive light field. Only the gradient layer moves. */
+.hero-stage::before{
+  inset:-12%;
+  background:radial-gradient(ellipse at 79% 71%,rgba(15,107,245,.25),transparent 51%),radial-gradient(ellipse at 90% 94%,rgba(65,107,237,.25),transparent 57%);
+  transform:translate3d(var(--light-x,0px),var(--light-y,0px),0);
+}
+.booking-end{background:linear-gradient(180deg,#efefef,#b9bdc5);overflow:hidden}
+.booking-end::before{
+  content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 70% 70%,#0f6bf568,transparent 51%);
+  transform:translate3d(var(--light-x,0px),var(--light-y,0px),0);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero-stage::before,.booking-end::before{will-change:transform}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-stage::before,.booking-end::before{transform:none}
+}
+</style>
+<style>
+/* Alternate hero composition B. Only this page uses these overrides. */
+.hero-stage::before{
+  background:radial-gradient(ellipse at 79% 71%,rgba(15,107,245,.25),transparent 51%),
+  radial-gradient(ellipse at 90% 94%,rgba(65,107,237,.25),transparent 57%),
+  radial-gradient(ellipse at 16% 12%,rgba(15,107,245,.19),transparent 38%);
+}
+.hero-side{position:absolute;z-index:3;right:var(--pad);top:48%;width:21%;max-width:290px;font-size:clamp(16px,1.35vw,21px);line-height:1.28;font-weight:600;letter-spacing:-.02em;opacity:var(--hero-fade);transform:translateY(calc(-50% + var(--hero-rise,0px)))}
+@media(min-width:721px){
+  .hero-copy{top:48%;width:24%;max-width:360px;transform:translateY(calc(-50% + var(--hero-rise,0px)))}
+  .hero-copy h1{font-size:clamp(25px,2.65vw,42px);line-height:1.05;letter-spacing:-.045em}
+  .hero-side{padding-left:clamp(8px,2vw,30px)}
+  .hero-brand{font-size:clamp(68px,14vw,230px)}
+}
+@media(max-width:720px){
+  .hero-copy{top:8%;width:calc(100% - 2*var(--pad))}
+  .hero-copy h1{font-size:clamp(28px,6.6vw,42px)}
+  .hero-side{top:76%;left:var(--pad);right:auto;width:calc(100% - 2*var(--pad));max-width:none;transform:translateY(calc(-50% + var(--hero-rise,0px)));font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.hero-side{transform:translateY(-50%)!important}}
+</style>
+</head>
+<body>
+<header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Как проходит сеанс</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться ↗</button></nav></header>
+<main>
+<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для связи<br>с теми, кто ушёл<br>из жизни</h1></div><p class="hero-side">Качественная связь<br>с потусторонним миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage"><div class="float f1 media" data-src="assets/receiver.webp"><span>Приёмник</span></div><div class="float f2 media" data-src="assets/gateway.webp"><span>Зеркальный шлюз</span></div><div class="float f3 media" data-src="assets/hand.webp"><span>Настройка</span></div><div class="float f4 media" data-src="assets/listening.webp"><span>Сеанс</span></div><div class="signal-core"><canvas aria-hidden="true" id="field"></canvas><div class="stack"><p class="small">01 / Принцип работы</p><h2>Почему именно резонанс?</h2><p>В мире Telemortis все голоса звучат одновременно, накладываясь друг на друга. Приёмник помогает настроиться на колебания одного человека: когда частоты совпадают, сигнал становится сильнее и знакомый голос выделяется из общего шума.</p></div></div></div></div></section>
+<section class="room-text" id="room"><div class="stack"><p class="small">02 / Подготовка к связи</p><h2>Чтобы услышать другого,<br/>приглушите собственный шум.</h2><p>Перед сеансом посетитель проходит через зеркальный шлюз. В нём он сосредотачивается на близком человеке, чтобы настроиться на связь.</p></div></section>
+<section class="session" id="session"><div class="section-heading stack"><p class="small">03 / Порядок действий</p><h2>Как проходит сеанс</h2><p>От входа в комнату до момента, когда вы остаётесь наедине с голосом.</p></div><div class="gallery">
+<article class="shot"><div class="shot-media media" data-src="assets/gateway.webp"><span>01 / Общий план<br/>Человек входит в зеркальный шлюз</span></div><div class="shot-caption"><span>01</span><h3>Пройдите через шлюз</h3><p>Сосредоточьтесь на человеке, которого хотите услышать.</p></div></article>
+<article class="shot"><div class="shot-media media" data-src="assets/room.webp"><span>02 / Общий план<br/>Кабина, стол, кресло и приёмник</span></div><div class="shot-caption"><span>02</span><h3>Займите место</h3><p>Сядьте перед приёмником. Прибор найдёт подходящий диапазон.</p></div></article>
+<article class="shot"><div class="shot-media media" data-src="assets/hand.webp"><span>03 / Крупный план<br/>Рука поворачивает регулятор частоты</span></div><div class="shot-caption"><span>03</span><h3>Настройте частоту</h3><p>Поворачивайте ручку, пока из нескольких голосов не выделится знакомый.</p></div></article>
+<article class="shot"><div class="shot-media media" data-src="assets/listening.webp"><span>04 / Средний план<br/>Посетитель говорит и слушает</span></div><div class="shot-caption"><span>04</span><h3>Обратитесь к близкому</h3><p>Произнесите вопрос. Приёмник вернёт его эхом и переключится на приём. Ответ может не прозвучать.</p></div></article>
+</div><div class="session-end"><p class="notice">Резонанс не гарантирован. Сеанс можно остановить в любой момент.</p><a class="button" href="#demo">Попробовать настройку ↓</a></div></section>
+<section aria-label="Переход к настройке" class="ticker-section"><div class="ticker"><span>ШУМ　·　ПОИСК　·　РЕЗОНАНС　·　ПРИЁМ　·　</span><span aria-hidden="true">ШУМ　·　ПОИСК　·　РЕЗОНАНС　·　ПРИЁМ　·　</span></div></section><section id="demo"><p class="small">04 / Интерактивная демонстрация</p><h2>Найдите знакомый голос</h2><p>Перемещайте регулятор частоты: из нескольких фрагментов постепенно выделится одна фраза. Затем можно отправить пример обращения и увидеть, как приёмник возвращает его эхом. В этом черновике демонстрация текстовая, без звука и микрофона.</p><div class="demo"><div class="row"><strong id="mode">Приёмник выключен</strong><small id="frequency"></small></div><svg aria-hidden="true" class="signal" preserveaspectratio="none" viewbox="0 0 600 90"><path d="M0 45 H600" fill="none" id="wave" stroke="#555" stroke-width="1.5"></path></svg><div class="readout"><small>Сообщение</small><p aria-live="polite" id="subtitle">Запустите демонстрацию.</p></div><label>Частота<input disabled="" id="tune" max="100" min="0" type="range" value="15"/></label><p class="small" id="hint">После запуска найдите частоту с наиболее чистым сигналом.</p><div class="stack" hidden="" id="question"><label>Обращение (пример, можно изменить)<input id="message" maxlength="120" value="Ты меня слышишь?"/></label></div><div class="row"><button id="advance" type="button">Начать настройку</button><button hidden="" id="exit" type="button">Завершить демонстрацию</button></div><small>Постановочная демонстрация вымышленного устройства, не реальная связь с умершими.</small></div></section>
+<section class="quiet" id="visit"><p class="small">05 / После сеанса</p><h2>Теперь можно помолчать</h2><p>После сеанса можно остаться в тишине или сразу выйти. Дверь открыта с первого шага.</p></section>
+<section id="faq"><h2>Вопросы о сеансе</h2><div><details><summary>Что, если не получается выделить голос?</summary><p>Можно пройти шлюз ещё раз или завершить сеанс.</p></details><details><summary>Почему после эха бывает тихо?</summary><p>По правилам вымышленного мира эхо подтверждает передачу обращения, но ответ не гарантирован.</p></details><details><summary>Можно ли прервать сеанс?</summary><p>Да, в любой момент. Если вам станет тяжело, можно отложить встречу.</p></details><details><summary>Это реальная технология?</summary><p>Нет. Telemortis — учебный проект дизайн-фикции. Демонстрация и запись на сеанс не являются реальными услугами.</p></details></div></section>
+<section id="booking"><div class="booking-end"><div class="stack"><p class="small">06 / Следующий шаг</p><h2>С кем вы хотели бы поговорить?</h2><p>Выберите удобное время для демонстрационного сеанса.</p><button class="button booking-cta" data-book="" type="button">Записаться на сеанс ↗</button></div><div class="booking-mark"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg></div><div class="end-wordmark">Telemortis</div></div></section>
+</main><footer><a class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis ↑</strong></a><small>Telemortis — учебный проект дизайн-фикции Дарины Ломухиной</small></footer>
+
+<dialog aria-labelledby="drawer-title" id="booking-drawer"><div class="drawer-shell"><div class="drawer-left" data-dismiss=""><div class="drawer-logo"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><span>Telemortis</span></div><div class="drawer-question"><span>01 / ПРИЁМ СИГНАЛА</span><p>С кем вы хотели бы поговорить?</p><small>Ответ можно оставить при себе.</small></div><div class="drawer-wordmark">Telemortis</div></div><div class="drawer-panel"><div class="drawer-top"><div class="drawer-index">TELEMORTIS / 01</div><button aria-label="Закрыть форму" id="drawer-close" type="button">×</button></div><div class="drawer-intro"><h2 id="drawer-title">Когда вам удобно<br/>прийти на сеанс?</h2><p>Выберите дату и время. Вопрос, который хотите задать, останется при вас.</p></div><form class="stack" id="booking-form"><label>Имя<input autocomplete="given-name" maxlength="45" name="name" required=""/></label><label>Фамилия<input autocomplete="family-name" maxlength="60" name="surname" required=""/></label><label>Дата сеанса<input id="date" name="date" required="" type="date"/></label><label>Время (МСК)<select name="time" required=""><option value="">Выберите время</option><option>10:00</option><option>13:00</option><option>16:00</option><option>19:00</option></select></label><button type="submit">Получить демоталон</button><p hidden="" id="booking-result" role="status"></p></form><p class="drawer-note">Учебный проект дизайн-фикции. Это демоформа: данные не отправляются, реального бронирования не происходит.</p></div></div></dialog>
+<script>
+const $=id=>document.getElementById(id);let state='idle';const tune=$('tune');
+function draw(clarity,quiet=false){let d='';for(let x=0;x<=600;x+=2){const y=quiet?45:45+(1-clarity)*(13*Math.sin(x*1.17)+12*Math.cos(x*.41))+clarity*26*Math.sin(x*.045);d+=(x?' L':'M')+x+' '+y.toFixed(2)}$('wave').setAttribute('d',d)}
+function reset(){state='idle';tune.value=15;tune.disabled=true;$('mode').textContent='Приёмник выключен';$('frequency').textContent='';$('subtitle').textContent='Запустите демонстрацию.';$('hint').textContent='После запуска найдите частоту с наиболее чистым сигналом.';$('question').hidden=true;$('advance').hidden=false;$('advance').textContent='Начать настройку';$('exit').hidden=true;draw(0,true)}
+function adjust(){if(state!=='tuning'&&state!=='locked')return;const v=+tune.value;const dist=Math.abs(v-63);const clarity=Math.max(0,1-dist/40);const locked=dist<=4;state=locked?'locked':'tuning';$('frequency').textContent=(96+v*.03).toFixed(2).replace('.',',');$('mode').textContent=locked?'Частота найдена':'Поиск';$('subtitle').textContent=locked?'«Сейчас, я тоже встану в кадр. Подожди меня!»':dist<16?'«Сейчас… я тоже… в кадр…»':v<45?'«На второй путь…»   «…ключи…»   «Сейчас…»':'«Ключи на полке…»   «…путь…»';$('hint').textContent=locked?'Голос выделен. Теперь попробуйте отправить обращение.':dist<16?'Сигнал становится чище.':'Ведите регулятор, пока фраза не станет читаемой.';$('question').hidden=!locked;$('advance').hidden=!locked;$('advance').textContent='Передать обращение';draw(clarity)}
+$('advance').onclick=()=>{if(state==='idle'||state==='waiting'){state='tuning';tune.disabled=false;tune.value=15;$('exit').hidden=false;adjust();tune.focus({preventScroll:true})}else if(state==='locked'){const text=$('message').value.trim();if(!text){$('message').focus();return}state='echo';tune.disabled=true;$('question').hidden=true;$('mode').textContent='Эхо';$('subtitle').textContent='«'+text+'» — ваше обращение';$('hint').textContent='Приёмник вернул пример обращения. Это эхо, а не ответ.';$('advance').textContent='Перейти на приём';draw(.9)}else if(state==='echo'){state='waiting';$('mode').textContent='Приём';$('subtitle').textContent='В эфире тихо…';$('hint').textContent='Ответа пока нет. Можно завершить демонстрацию или попробовать снова.';$('advance').textContent='Попробовать ещё раз';draw(0,true)}};tune.addEventListener('input',adjust);$('exit').onclick=reset;reset();
+const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);$('date').min=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('-');$('booking-form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const r=$('booking-result');r.textContent='Демоталон: '+f.get('name')+' '+f.get('surname')+' · '+new Date(f.get('date')+'T12:00:00').toLocaleDateString('ru-RU')+' · '+f.get('time')+' МСК. Бронирование не произведено.';r.hidden=false};
+
+// Scroll choreography, no dependencies.
+const motionOff=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function progress(el){const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight));}
+const hero=document.querySelector('.hero'), principle=document.querySelector('.signal-section'), floats=[...document.querySelectorAll('.float')], shots=[...document.querySelectorAll('.shot')];
+const field=document.getElementById('field'),ctx=field.getContext('2d');
+function paint(p){const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio,2);if(field.width!==Math.round(w*d)||field.height!==Math.round(h*d)){field.width=Math.round(w*d);field.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);for(let n=0;n<12;n++){ctx.beginPath();ctx.strokeStyle=`rgba(0,0,0,${0.25+(n===5?0.4:0)*(p)})`;for(let x=0;x<=w;x+=3){const u=x/w;const y=h/2+Math.sin(u*19+n*(1-p)*.6)*h*.16+(1-p)*h*.08*Math.sin(u*91+n*4)+(n-5)*3*(1-p);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}}
+let pending=false;function frame(){pending=false;if(!motionOff.matches){shots.forEach(s=>{const r=s.getBoundingClientRect(),t=clamp((innerHeight-r.top)/(innerHeight+r.height));s.querySelector('.shot-media').style.transform=`scale(${1.12-.10*t}) translateY(${(t-.5)*8}px)`});const t=document.querySelector('.ticker');const r=t.getBoundingClientRect();t.style.transform=`translateX(${-clamp((innerHeight-r.top)/(innerHeight+r.height))*t.offsetWidth*.30}px)`}}function requestFrame(){if(!pending){pending=true;requestAnimationFrame(frame)}}addEventListener('scroll',requestFrame,{passive:true});addEventListener('resize',requestFrame);motionOff.addEventListener('change',requestFrame);requestFrame();
+// The gallery accepts consistent renders by file name. Missing files leave a visible placeholder.
+for(const el of document.querySelectorAll('[data-src]')){const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${el.dataset.src}")`;el.classList.add('loaded')};im.src=el.dataset.src}
+
+// Native modal: focus isolation, Escape, scroll lock, animated closing.
+const drawer=$('booking-drawer'),drawerPanel=drawer.querySelector('.drawer-panel');let opener=null,closing=false,closeTimer;
+function openBooking(button){if(drawer.open)return;opener=button;closing=false;drawer.showModal();document.body.classList.add('drawer-lock');drawerPanel.scrollTop=0;void drawer.offsetWidth;requestAnimationFrame(()=>{if(drawer.open&&!closing)drawer.classList.add('is-open')});$('drawer-close').focus({preventScroll:true})}
+function finishClose(){clearTimeout(closeTimer);drawer.close();closing=false;document.body.classList.remove('drawer-lock');opener?.focus({preventScroll:true})}
+function closeBooking(){if(!drawer.open||closing)return;closing=true;drawer.classList.remove('is-open');if(motionOff.matches){finishClose();return}closeTimer=setTimeout(finishClose,690)}
+document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener('click',()=>openBooking(button)));$('drawer-close').onclick=closeBooking;drawer.querySelector('[data-dismiss]').onclick=closeBooking;drawer.addEventListener('cancel',e=>{e.preventDefault();closeBooking()});drawer.addEventListener('close',()=>{document.body.classList.remove('drawer-lock');drawer.classList.remove('is-open')});
+</script>
+<script>
+/* V6: vibrating grains, discrete resonant modes and scroll-driven dispersion.
+   A procedural interpretation of a circular cymatics plate, not a physical simulation. */
+(() => {
+  const canvas=document.getElementById('resonance-particles');
+  const g=canvas.getContext('2d',{alpha:true});if(!g)return;
+  const section=canvas.closest('.hero'),stage=canvas.closest('.hero-stage'),cards=stage.querySelector('.signal-stage');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const TAU=Math.PI*2;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u)};
+  const mix=(a,b,t)=>a+(b-a)*t;
+  let seed=127941;
+  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  const normal=()=>Math.sqrt(-2*Math.log(Math.max(.000001,rand())))*Math.cos(TAU*rand());
+  const N=innerWidth<720?7500:20000;
+  const noise=new Float32Array(N*2),phase=new Float32Array(N),motion=new Float32Array(N),dust=new Float32Array(N*2),size=new Float32Array(N);
+  for(let i=0;i<N;i++){
+    const a=rand()*TAU,r=Math.sqrt(rand());
+    noise[2*i]=Math.cos(a)*r;noise[2*i+1]=Math.sin(a)*r;
+    phase[i]=rand()*TAU;motion[i]=.45+rand()*.9;size[i]=.62+rand()*.92;
+    dust[2*i]=rand();dust[2*i+1]=rand();
+  }
+  // The first mode: a dense central ring, five curved petals and a broken
+  // outer ring. Higher modes add more nodes and smaller concentric lobes.
+  // A continuous family of standing-wave interference fields.
+  // Scatter particles over the disk, sampling the field's intensity.
+  const modes=[];
+  const frequencies=Array.from({length:25},(_,i)=>6+i*1.25);
+  for(const k of frequencies){
+    const out=new Float32Array(N*2);
+    // Keep sample identities consistent across frequencies using a fixed seed.
+    seed=913773;
+    for(let i=0;i<N;i++){
+      const a=rand()*TAU,r=Math.sqrt(rand())*.96;
+      const theta=a+.065*Math.sin(3*a+1.1)*r;
+      let x=Math.cos(theta)*r,y=Math.sin(theta)*r;
+      // Standing waves from three directions, plus a circular wave.
+      // Move grains toward local interference ridges, not predefined shapes.
+      const strength=.15+.85*rand();
+      for(let j=0;j<12;j++){
+        const rr=Math.max(.035,Math.hypot(x,y));
+        const u=k*x+.45*Math.sin(k*y*.32);
+        const v=k*(-.5*x+.8660254*y)+.35;
+        const z=k*(-.5*x-.8660254*y)-.42;
+        const radial=k*rr*1.12+.55;
+        const f=Math.cos(u)+Math.cos(v)+Math.cos(z)+1.55*Math.cos(radial);
+        const gx=-Math.sin(u)+.5*(Math.sin(v)+Math.sin(z))-1.736*Math.sin(radial)*x/rr;
+        const gy=.8660254*(Math.sin(z)-Math.sin(v))-1.736*Math.sin(radial)*y/rr;
+        const step=.065/k*strength*Math.tanh(f*1.3);
+        x+=gx*step;y+=gy*step;
+        const len=Math.hypot(x,y);if(len>.98){x*=.98/len;y*=.98/len;}
+      }
+      const spread=.009+.018*(1-strength);
+      out[2*i]=x+normal()*spread;out[2*i+1]=y+normal()*spread;
+    }
+    modes.push(out);
+  }
+  let visible=true,raf=0,previous=0,time=0,scroll=0;
+  let oldW=0,oldH=0,oldD=0;
+  function draw(now){
+    raf=0;if(!visible||document.hidden)return;
+    const dt=previous?Math.min((now-previous)/1000,.05):0;previous=now;
+    const still=reduced.matches;
+    if(!still)time+=dt;
+    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+    const dpr=Math.min(devicePixelRatio||1,1.65);
+    if(w!==oldW||h!==oldH||dpr!==oldD){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);oldW=w;oldH=h;oldD=dpr}
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const rect=section.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
+    const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
+    const raw=clamp((stickyTop-rect.top)/Math.max(1,rect.height-stageRect.height));
+    scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*17):1);
+    const expand=smooth(.02,.66,scroll),disperse=smooth(.23,.76,scroll);
+    const fade=1-smooth(.10,.43,scroll);
+    stage.style.setProperty('--hero-fade',fade.toFixed(3));
+    stage.style.setProperty('--hero-rise',(-32*expand).toFixed(2)+'px');
+    stage.style.setProperty('--dust',disperse.toFixed(3));
+    const reveal=still?1:smooth(.48,.66,scroll);
+    stage.style.setProperty('--cards',reveal.toFixed(3));
+    for(let i=1;i<=5;i++){const a=.48+(i-1)*.055;stage.style.setProperty('--c'+i,(still?1:smooth(a,a+.24,scroll)).toFixed(3))}
+    // Visibility for reading order and no clickable invisible elements.
+    cards.style.visibility=reveal>0?'visible':'hidden';
+    const mobile=w<=720;
+    const base=mobile?Math.min(w*.42,h*.235):Math.min(w*.205,h*.315);
+    // Composition B: one centered interference field, expanding in place.
+    const cx=w*.50,cy=h*(mobile?.49:.48);
+    const radius=mix(base,Math.hypot(w,h)*.63,expand);
+    const t=still?2:time;
+    const cycle=t%32;
+    const rise=cycle<27?cycle/27:1-(cycle-27)/5;
+    const position=still?5:rise*(modes.length-1);
+    const index=Math.min(modes.length-2,Math.floor(position));
+    const A=modes[index],B=modes[index+1];
+    const change=position-index;
+    const pulse=.2+.8*Math.abs(Math.sin(t*2.7));
+    const assembly=still?1:smooth(.05,1.25,t);
+    const low=Math.sin(t*7.5), high=Math.sin(t*19), highC=Math.cos(t*19);
+    const angleT=t*8;
+    const unit=Math.max(.85,Math.min(1.25,base/260));
+    for(let band=0;band<3;band++){
+      g.fillStyle=['#12191e','#1b252c','#23364a'][band];
+      g.globalAlpha=[.70,.47,.29][band]*mix(1,.70,disperse);
+      for(let i=band;i<N;i+=3){
+        const a=phase[i],m=motion[i];
+        let x=mix(noise[2*i],mix(A[2*i],B[2*i],change),assembly);
+        let y=mix(noise[2*i+1],mix(A[2*i+1],B[2*i+1],change),assembly);
+        const r2=x*x+y*y, radial=still?0:(.030*Math.sin(30*r2-angleT)+.015*low+.020*pulse)*m;
+        const vibration=still?0:(.009+.014*pulse)*m;
+        // A radial wave and fast local jitter: individual grains visibly
+        // oscillate around the standing-wave nodes even when the mode holds.
+        x=x*(1+radial)+vibration*(Math.sin(a)*highC+Math.cos(a)*high);
+        y=y*(1+radial)+vibration*Math.cos(a+t*16+m);
+        // Disperse around the fixed central anchor.
+        const freeX=cx+(dust[2*i]-.5)*w*1.95+Math.sin(a+t*.8*m)*8;
+        const freeY=cy+(dust[2*i+1]-.5)*h*1.95+Math.cos(a+t*.65*m)*8;
+        const px=mix(cx+x*radius,freeX,disperse),py=mix(cy+y*radius,freeY,disperse);
+        const s=unit*size[i]*mix(1,.68,disperse);
+        g.fillRect(px,py,s,s);
+      }
+    }
+    g.globalAlpha=1;
+    if(!still)raf=requestAnimationFrame(draw);
+  }
+  function wake(){if(!raf&&visible&&!document.hidden){previous=0;raf=requestAnimationFrame(draw)}}
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}}).observe(section);
+  addEventListener('resize',wake,{passive:true});addEventListener('scroll',wake,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else wake()});
+  reduced.addEventListener('change',wake);wake();
+})();
+</script>
+<script>
+/* Soft, inertial pointer parallax for the first and final light fields. */
+(() => {
+  const enabled=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  for(const el of document.querySelectorAll('.hero-stage,.booking-end')){
+    let x=0,y=0,tx=0,ty=0,raf=0,last=0;
+    function frame(now){
+      raf=0;
+      const dt=last?Math.min(now-last,50):16.7;
+      last=now;
+      const ease=1-Math.exp(-dt/190);
+      x+=(tx-x)*ease;y+=(ty-y)*ease;
+      if(Math.abs(tx-x)+Math.abs(ty-y)<.15){x=tx;y=ty;last=0;}
+      el.style.setProperty('--light-x',x.toFixed(2)+'px');
+      el.style.setProperty('--light-y',y.toFixed(2)+'px');
+      if(last)raf=requestAnimationFrame(frame);
+    }
+    function wake(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+    function reset(){tx=ty=0;wake()}
+    el.addEventListener('pointermove',event=>{
+      if(!enabled.matches||event.pointerType==='touch')return;
+      const r=el.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      const nx=Math.max(-1,Math.min(1,2*(event.clientX-r.left)/r.width-1));
+      const ny=Math.max(-1,Math.min(1,2*(event.clientY-r.top)/r.height-1));
+      tx=nx*Math.min(140,r.width*.105);
+      ty=ny*Math.min(95,r.height*.105);
+      wake();
+    },{passive:true});
+    el.addEventListener('pointerleave',reset,{passive:true});
+    enabled.addEventListener('change',()=>{
+      if(!enabled.matches){cancelAnimationFrame(raf);raf=0;last=0;x=y=tx=ty=0;el.style.removeProperty('--light-x');el.style.removeProperty('--light-y');}
+    });
+    new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)reset()}).observe(el);
+  }
+})();
+</script>
+</body>
+</html>
