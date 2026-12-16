@@ -165,7 +165,7 @@ main #top{scroll-margin-top:0}
 </style>
 <style>
 /* Principle and image sequence: one continuous particle field. */
-.hero{height:640vh}
+.hero{height:740vh}
 .hero-stage{--principle-title:0;--principle-left:0;--principle-right:0;--memory:0}
 .hero-orbit{opacity:1}
 .principle-anchor.signal-section{top:132vh;bottom:auto}
@@ -177,21 +177,23 @@ main #top{scroll-margin-top:0}
 .principle-right{--item:var(--principle-right);right:var(--pad);text-align:right}
 .memory-stage{position:absolute;inset:0;z-index:3;opacity:var(--memory);pointer-events:none}
 .memory-frame{--appear:0;--clear:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--ratio,1);opacity:var(--appear);transform:translate(-50%,-50%) scale(var(--zoom,.4));overflow:hidden;will-change:transform,opacity;isolation:isolate}
-.memory-photo{position:absolute;inset:0;filter:blur(calc((1 - var(--clear))*13px));background-color:#dbe0e6}
+.memory-photo{position:absolute;inset:0;filter:blur(calc((1 - var(--clear))*14px));background-color:#dbe0e6}
 .memory-photo span{font-size:12px}
 .memory-grain{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.89' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.06 0 0 0 0 0.1 0 0 0 0 0.16 0 0 0 3 -1.35'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");background-size:120px 120px;opacity:calc((1 - var(--clear))*.92)}
-.memory-1{--x:14%;--y:42%;--w:12%;--ratio:.72}
-.memory-2{--x:27%;--y:15%;--w:10%}
-.memory-3{--x:38%;--y:31%;--w:9%}
-.memory-4{--x:65%;--y:19%;--w:11%}
-.memory-5{--x:84%;--y:37%;--w:13%;--ratio:1.15}
-.memory-6{--x:72%;--y:70%;--w:12%;--ratio:.88}
-.memory-7{--x:34%;--y:81%;--w:11%}
-.memory-8{--x:91%;--y:87%;--w:8%}
-.memory-words{position:absolute;left:50%;top:50%;width:39%;transform:translate(-50%,-50%);text-align:center;z-index:4;font-size:clamp(30px,4.2vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
+.memory-1{--x:13%;--y:42%;--w:13%;--ratio:.72}
+.memory-2{--x:23%;--y:12%;--w:12%}
+.memory-3{--x:36%;--y:23%;--w:10%}
+.memory-4{--x:68%;--y:16%;--w:12%}
+.memory-5{--x:88%;--y:48%;--w:13%;--ratio:1.15}
+.memory-6{--x:77%;--y:76%;--w:13%;--ratio:.88}
+.memory-7{--x:32%;--y:83%;--w:12%}
+.memory-8{--x:94%;--y:91%;--w:10%}
+.memory-9{--x:9%;--y:80%;--w:13%;--ratio:1.3}
+.memory-10{--x:89%;--y:12%;--w:12%;--ratio:.8}
+.memory-words{position:absolute;left:50%;top:50%;width:39%;transform:translate(-50%,-50%);text-align:center;z-index:150;font-size:clamp(30px,4.2vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
 .memory-words span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;filter:blur(0px)}
 @media(max-width:720px){
-  .hero{height:540vh}
+  .hero{height:630vh}
   .principle-anchor.signal-section{top:115vh}
   .principle-title{top:28%;width:calc(100% - 2*var(--pad));font-size:clamp(42px,10vw,64px)}
   .principle-copy{width:calc(100% - 2*var(--pad));max-width:390px;font-size:clamp(15px,4vw,18px);line-height:1.4}
@@ -199,7 +201,7 @@ main #top{scroll-margin-top:0}
   .memory-frame{width:calc(var(--w)*1.65)}
   .memory-words{width:76%;font-size:clamp(29px,7vw,48px)}
   .memory-1{--x:14%;--y:34%}.memory-2{--x:30%;--y:15%}.memory-3{--x:65%;--y:24%}.memory-4{--x:86%;--y:15%}
-  .memory-5{--x:84%;--y:68%}.memory-6{--x:64%;--y:85%}.memory-7{--x:26%;--y:72%}.memory-8{--x:11%;--y:91%}
+  .memory-5{--x:84%;--y:68%}.memory-6{--x:64%;--y:85%}.memory-7{--x:26%;--y:72%}.memory-8{--x:11%;--y:91%}.memory-9{--x:5%;--y:58%}.memory-10{--x:94%;--y:40%}
 }
 @media(prefers-reduced-motion:reduce){
   .hero{height:auto}.principle-anchor.signal-section{top:100svh}
@@ -232,7 +234,9 @@ main #top{scroll-margin-top:0}
 <div class="memory-frame memory-6" aria-label="Посетитель"><div class="memory-photo media" data-src="assets/listening.webp" role="img" aria-label="Посетитель"><span>Посетитель</span></div><div class="memory-grain" aria-hidden="true"></div></div>
 <div class="memory-frame memory-7" aria-label="Детали прибора"><div class="memory-photo media" data-src="assets/detail.webp" role="img" aria-label="Детали прибора"><span>Детали прибора</span></div><div class="memory-grain" aria-hidden="true"></div></div>
 <div class="memory-frame memory-8" aria-label="Пространство после сеанса"><div class="memory-photo media" data-src="assets/silence.webp" role="img" aria-label="Пространство после сеанса"><span>Пространство после сеанса</span></div><div class="memory-grain" aria-hidden="true"></div></div>
-<div class="memory-words"><span>Очищаем от шума</span><span>Настраиваем резонанс</span><span>Улавливаем волну</span><span>Связываемся</span></div>
+<div class="memory-frame memory-9" aria-label="Вход в пространство"><div class="memory-photo media" data-src="assets/entrance.webp" role="img" aria-label="Вход в пространство"><span>Вход в пространство</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-frame memory-10" aria-label="Деталь зеркального шлюза"><div class="memory-photo media" data-src="assets/mirror-detail.webp" role="img" aria-label="Деталь зеркального шлюза"><span>Деталь зеркального шлюза</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-words"><span>Очищаем от шума</span><span>Настраиваем резонанс</span><span>Улавливаем волну</span><span>Начинаем диалог</span></div>
 </div>
 </div></div></section>
 <section class="room-text" id="room"><div class="stack"><p class="small">02 / Подготовка к связи</p><h2>Чтобы услышать другого,<br/>приглушите собственный шум.</h2><p>Перед сеансом посетитель проходит через зеркальный шлюз. В нём он сосредотачивается на близком человеке, чтобы настроиться на связь.</p></div></section>
@@ -334,6 +338,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   let visible=true,raf=0,previous=0,time=0,scroll=0;
   let oldW=0,oldH=0,oldD=0;
   // Sample the actual rendered glyphs, so scattered grains can assemble into type.
+  const galleryFrames=[...cards.querySelectorAll('.memory-frame')];
+  const galleryWords=[...cards.querySelectorAll('.memory-words span')];
+  let galleryKey='',galleryLayout=[];
   const textNodes=[...cards.querySelectorAll('.principle-title,.principle-copy')];
   let glyphKey='',glyphs=[[],[],[]];
   const glyphCanvas=document.createElement('canvas'),gg=glyphCanvas.getContext('2d',{willReadFrequently:true});
@@ -381,48 +388,51 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--hero-rise',(-32*expand).toFixed(2)+'px');
     stage.style.setProperty('--dust',disperse.toFixed(3));
     const dissolveText=still?0:smooth(.49,.61,scroll);
-    const reveals=[still?1:smooth(.26,.34,scroll),still?1:smooth(.34,.41,scroll),still?1:smooth(.38,.45,scroll)];
-    const textOpacity=reveals.map(v=>v*(1-dissolveText));
+    // Grain assembly begins earlier than the readable type. Solid letters
+    // are a late crossfade, not a simultaneous entrance.
+    const windows=[[.215,.365],[.29,.43],[.33,.47]];
+    const reveals=windows.map(([a,b])=>still?1:smooth(a,b,scroll));
+    const textOpacity=windows.map(([a,b])=>still?1:smooth(a+(b-a)*.64,b+.015,scroll)*(1-dissolveText));
     stage.style.setProperty('--principle-title',textOpacity[0].toFixed(3));
     stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
-    const memory=still?1:smooth(.65,.72,scroll);
+    const memory=still?1:smooth(.65,.705,scroll);
     stage.style.setProperty('--memory',memory.toFixed(3));
-    cards.style.visibility=still||scroll>.24?'visible':'hidden';
-    const frames=[...cards.querySelectorAll('.memory-frame')];
-    const words=[...cards.querySelectorAll('.memory-words span')];
-    const order=[1,4,0,6,3,5,2,7];
+    cards.style.visibility=still||scroll>.20?'visible':'hidden';
+    const q=clamp((scroll-.705)/.295);
     const arrivals=[];
-    for(let i=0;i<frames.length;i++){
-      const rank=order.indexOf(i),start=.675+rank*.035;
-      const life=clamp((scroll-start)/.155);
-      const appear=still?1:smooth(0,.27,life);
-      const clear=still?1:smooth(.10,.48,life);
-      const leave=still?0:smooth(.79,1,life);
-      // Continuous perspective flight: from near the center, through the
-      // reference composition, then past the outer edge of the viewport.
-      const distance=still?1:mix(.43,3.8,Math.pow(life,1.42));
-      const zoom=still?1:mix(.32,2.7,Math.pow(life,1.15));
-      const el=frames[i];
-      if(still){el.style.removeProperty('left');el.style.removeProperty('top')}
-      else{
+    if(galleryKey!==w+'x'+h){
+      galleryKey=w+'x'+h;
+      galleryLayout=galleryFrames.map(el=>{
         const css=getComputedStyle(el);
-        const x=parseFloat(css.getPropertyValue('--x'))/100;
-        const y=parseFloat(css.getPropertyValue('--y'))/100;
-        el.style.left=(50+(x*100-50)*distance)+'%';
-        el.style.top=(50+(y*100-50)*distance)+'%';
-      }
+        return {x:parseFloat(css.getPropertyValue('--x'))/100,y:parseFloat(css.getPropertyValue('--y'))/100,w:el.offsetWidth,h:el.offsetHeight};
+      });
+    }
+    // A continuous depth field. Four near images, four distant blurred
+    // images, and two initially hidden images share the same camera motion.
+    const initialDepth=[.56,.23,.19,.51,.59,.26,.49,.16,-.14,-.27];
+    for(let i=0;i<galleryFrames.length;i++){
+      const depth=initialDepth[i]+q*.88;
+      const appear=still?1:smooth(-.065,.16,depth);
+      const clear=still?1:smooth(.23,.48,depth);
+      const leave=still?0:smooth(1.02,1.30,depth);
+      const distance=still?1:.50+.86*Math.max(0,depth)+1.55*Math.max(0,depth-.55);
+      const zoom=still?1:.57+.83*Math.max(0,depth)+1.3*Math.max(0,depth-.55);
+      const el=galleryFrames[i],layout=galleryLayout[i];
+      const x=.5+(layout.x-.5)*distance,y=.5+(layout.y-.5)*distance;
+      if(still){el.style.removeProperty('left');el.style.removeProperty('top')}
+      else{el.style.left=(x*100)+'%';el.style.top=(y*100)+'%'}
+      el.style.zIndex=String(1+Math.round(Math.max(0,depth)*100));
       el.style.setProperty('--appear',(appear*(1-leave)).toFixed(3));
       el.style.setProperty('--clear',clear.toFixed(3));
       el.style.setProperty('--zoom',zoom.toFixed(3));
-      arrivals.push({appear,clear,leave,life});
+      arrivals.push({appear,clear,leave,depth,x:x*w,y:y*h,width:layout.w*zoom,height:layout.h*zoom});
     }
-    for(let i=0;i<frames.length;i++)arrivals[i].rect=frames[i].getBoundingClientRect();
-    for(let i=0;i<words.length;i++){
-      const start=.69+i*.078,end=start+.078;
-      const alpha=still?(i===0?1:0):smooth(start,start+.022,scroll)*(i===words.length-1?1:1-smooth(end-.022,end,scroll));
-      words[i].style.opacity=alpha.toFixed(3);
-      words[i].style.filter='blur('+((1-alpha)*5).toFixed(2)+'px)';
+    for(let i=0;i<galleryWords.length;i++){
+      const start=.675+i*.083,end=start+.103;
+      const alpha=still?(i===0?1:0):smooth(start,start+.025,scroll)*(i===galleryWords.length-1?1:1-smooth(end-.026,end,scroll));
+      galleryWords[i].style.opacity=alpha.toFixed(3);
+      galleryWords[i].style.filter='blur('+((1-alpha)*4).toFixed(2)+'px)';
     }
     const mobile=w<=720;
     const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
@@ -432,67 +442,71 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const upperX=w*.17-76,upperY=h*.10;
     const lowerRadius=mix(base,Math.hypot(w,h)*.63,expand);
     const upperRadius=mix(upperBase,Math.hypot(w,h)*.63,expand);
-    if(!still&&scroll>.235&&scroll<.66)sampleGlyphs(w,h,stageRect);
+    if(!still&&scroll>.20&&scroll<.68)sampleGlyphs(w,h,stageRect);
     const cloudTime=time;
     function place(i,px,py,s,alpha){
       if(still){g.globalAlpha=alpha;g.fillRect(px,py,s,s);return;}
-      if(scroll>.235){
-        // Keep a substantial moving dust layer across the entire viewport.
-        // Each grain gets its own travel delay; the field never collapses in unison.
+      if(scroll>.20){
         const bgX=w*(dust[2*i]*1.12-.06)+Math.sin(phase[i]+cloudTime*.75)*10;
         const bgY=h*(dust[2*i+1]*1.12-.06)+Math.cos(phase[i]+cloudTime*.65)*10;
-        const uniform=smooth(.235,.34,scroll);
+        const uniform=smooth(.20,.29,scroll);
         px=mix(px,bgX,uniform);py=mix(py,bgY,uniform);
-        if(i%5<2){
-          alpha=Math.max(alpha,.28*uniform);
-        }else{
-          const group=i%3,points=glyphs[group];
-          const reveal=reveals[group];
-          const amount=reveal*(1-smooth(.50,.64,scroll));
-          if(points.length&&amount>0){
-            const q=points[Math.floor(dust[2*i]*points.length)%points.length];
-            const jitter=(1-reveal)*18+1.6+7*dissolveText;
-            px=mix(px,q[0]+Math.sin(phase[i]+cloudTime*3)*jitter,amount);
-            py=mix(py,q[1]+Math.cos(phase[i]+cloudTime*3)*jitter,amount);
-            alpha*=mix(1,.34,reveal*(1-dissolveText));
+        alpha=Math.max(alpha,.29*uniform);
+        const group=i%3,points=glyphs[group];
+        // Some grains stay in the background while the words are legible.
+        // All of them join the central field in the following scene.
+        if(i%5>=2&&points.length){
+          const [start,end]=windows[group];
+          const delay=dust[2*i+1]*.030;
+          const arrival=smooth(start+delay,end+delay*.35,scroll);
+          const release=smooth(.535+delay,.65+delay,scroll);
+          const amount=arrival*(1-release);
+          if(amount>0){
+            const target=points[Math.floor(dust[2*i]*points.length)%points.length];
+            const jitter=(1-arrival)*24+1.5+10*dissolveText;
+            const arc=arrival*(1-arrival)*Math.min(w,h)*.07*Math.sin(phase[i]);
+            px=mix(px,target[0]+Math.sin(phase[i]+cloudTime*3)*jitter,amount)+arc;
+            py=mix(py,target[1]+Math.cos(phase[i]+cloudTime*3)*jitter,amount)-arc*.6;
+            // Keep grain letters dark before the solid text appears.
+            alpha=mix(alpha,.72,amount);
+            alpha*=mix(1,.17,textOpacity[group]*amount);
           }
-          // Re-form the very same interference field used by the cover, with
-          // frayed sectors, radial vibration and the original grain size.
-          const delay=dust[2*i]*.085;
-          const pull=smooth(.49+delay,.675+delay,scroll);
-          if(pull>0){
-            let x=mix(A[2*i],B[2*i],change),y=mix(A[2*i+1],B[2*i+1],change);
-            const theta=Math.atan2(y,x),r2=x*x+y*y,edge=smooth(.48,.98,Math.sqrt(r2));
-            const scallop=.12*Math.sin(theta*3+cloudTime*.31)+.075*Math.sin(theta*7-cloudTime*.54)+.038*Math.cos(theta*11+cloudTime*.42);
-            const fray=smooth(.28,.85,.5+.5*Math.sin(theta*4+cloudTime*.42+.6*Math.cos(theta*3)));
-            const scatter=edge*fray*(.04+.43*dust[2*i]);
-            const wobble=edge*scallop;
-            x+=Math.cos(theta)*(wobble+scatter)+edge*fray*.11*Math.sin(phase[i]+cloudTime*.8);
-            y+=Math.sin(theta)*(wobble+scatter)+edge*fray*.11*Math.cos(phase[i]+cloudTime*.75);
-            const radial=(.030*Math.sin(30*r2-angleT)+.015*low+.020*pulse)*motion[i];
-            const vibration=(.009+.014*pulse)*motion[i];
-            x=x*(1+radial)+vibration*Math.sin(phase[i]+cloudTime*19);
-            y=y*(1+radial)+vibration*Math.cos(phase[i]+cloudTime*16+motion[i]);
-            const radius=Math.min(w*.28,h*.43);
-            const targetX=w*.5+x*radius,targetY=h*.50+y*radius;
-            const arc=(1-pull)*pull*Math.min(w,h)*.20*Math.sin(phase[i]);
-            px=mix(px,targetX,pull)+arc;
-            py=mix(py,targetY,pull)+arc*.45;
-            alpha*=mix(1,1-edge*(.12+.55*fray),pull);
-          }
-          // Each photo inherits only a small packet of the central field.
-          // Particles follow it during arrival and drift free as it clears.
-          const ar=arrivals[i%arrivals.length],rect=ar.rect;
-          if(ar.appear>0){
-            const p=ar.appear*(1-ar.leave);
-            const spread=1.1+.45*(1-ar.clear);
-            const tx=rect.left-stageRect.left+rect.width*(.5+(dust[2*i]-.5)*spread);
-            const ty=rect.top-stageRect.top+rect.height*(.5+(dust[2*i+1]-.5)*spread);
-            const imagePull=p*(1-ar.clear*.40);
-            px=mix(px,tx,imagePull);py=mix(py,ty,imagePull);
-            const release=ar.clear*.70+ar.leave*.30;
-            px=mix(px,bgX,release);py=mix(py,bgY,release);
-            alpha*=mix(1,.62,ar.clear);
+        }
+        // Every grain has its own delay and curved route from the viewport
+        // towards the same living, irregular interference field.
+        const delay=dust[2*i]*.095;
+        const pull=smooth(.505+delay,.663+delay*.55,scroll);
+        if(pull>0){
+          let x=mix(A[2*i],B[2*i],change),y=mix(A[2*i+1],B[2*i+1],change);
+          const theta=Math.atan2(y,x),r2=x*x+y*y,edge=smooth(.48,.98,Math.sqrt(r2));
+          const scallop=.12*Math.sin(theta*3+cloudTime*.31)+.075*Math.sin(theta*7-cloudTime*.54)+.038*Math.cos(theta*11+cloudTime*.42);
+          const fray=smooth(.28,.85,.5+.5*Math.sin(theta*4+cloudTime*.42+.6*Math.cos(theta*3)));
+          const scatter=edge*fray*(.04+.43*dust[2*i]);
+          x+=Math.cos(theta)*(edge*scallop+scatter)+edge*fray*.11*Math.sin(phase[i]+cloudTime*.8);
+          y+=Math.sin(theta)*(edge*scallop+scatter)+edge*fray*.11*Math.cos(phase[i]+cloudTime*.75);
+          const radial=(.030*Math.sin(30*r2-angleT)+.015*low+.020*pulse)*motion[i];
+          const vibration=(.009+.014*pulse)*motion[i];
+          x=x*(1+radial)+vibration*Math.sin(phase[i]+cloudTime*19);
+          y=y*(1+radial)+vibration*Math.cos(phase[i]+cloudTime*16+motion[i]);
+          const radius=Math.min(w*.26,h*.39);
+          const halo=i%7===0?1.19:1;
+          const targetX=w*.5+x*radius*halo,targetY=h*.50+y*radius*halo;
+          const arc=(1-pull)*pull*Math.min(w,h)*.30*Math.sin(phase[i]);
+          px=mix(px,targetX,pull)+arc;
+          py=mix(py,targetY,pull)+arc*.45;
+          alpha=mix(alpha,.38*(1-edge*(.12+.55*fray)),pull);
+        }
+        // Only a few grains leave the center to develop each passing image;
+        // the others stay in the resonance. No static dust at the edges.
+        if(scroll>.64&&i%4===0){
+          const ar=arrivals[Math.floor(i/4)%arrivals.length];
+          const active=ar.appear*(1-ar.clear)*(1-ar.leave)*memory;
+          if(active>0){
+            const spread=1.0+.35*(1-ar.clear);
+            const tx=ar.x+ar.width*(dust[2*i]-.5)*spread;
+            const ty=ar.y+ar.height*(dust[2*i+1]-.5)*spread;
+            px=mix(px,tx,active);py=mix(py,ty,active);
+            alpha*=1-.28*active;
           }
         }
       }
