@@ -189,7 +189,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   let seed=127941;
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   const normal=()=>Math.sqrt(-2*Math.log(Math.max(.000001,rand())))*Math.cos(TAU*rand());
-  const N=innerWidth<720?7500:15000;
+  const N=innerWidth<720?7500:20000;
   const noise=new Float32Array(N*2),phase=new Float32Array(N),motion=new Float32Array(N),dust=new Float32Array(N*2),size=new Float32Array(N);
   for(let i=0;i<N;i++){
     const a=rand()*TAU,r=Math.sqrt(rand());
@@ -247,7 +247,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
     const raw=clamp((stickyTop-rect.top)/Math.max(1,rect.height-stageRect.height));
     scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*17):1);
-    const expand=smooth(.03,.61,scroll),disperse=smooth(.23,.72,scroll);
+    const expand=smooth(.02,.66,scroll),disperse=smooth(.23,.76,scroll);
     const fade=1-smooth(.10,.43,scroll);
     stage.style.setProperty('--hero-fade',fade.toFixed(3));
     stage.style.setProperty('--hero-rise',(-32*expand).toFixed(2)+'px');
@@ -258,9 +258,13 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     // Visibility for reading order and no clickable invisible elements.
     cards.style.visibility=reveal>0?'visible':'hidden';
     const mobile=w<=720;
-    const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.255,h*.365);
-    const cx=mix(w*(mobile?.50:.73),w*.5,expand),cy=mix(h*(mobile?.58:.42),h*.5,expand);
-    const radius=mix(base,Math.hypot(w,h)*.54,expand);
+    const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
+    const upperBase=Math.min(w*.19,h*.31);
+    // Fixed anchors: the two fields expand in place, never travel to the center.
+    const lowerX=w*(mobile?.50:.82),lowerY=h*(mobile?.58:.91);
+    const upperX=w*.17,upperY=h*.10;
+    const lowerRadius=mix(base,Math.hypot(w,h)*.63,expand);
+    const upperRadius=mix(upperBase,Math.hypot(w,h)*.63,expand);
     const t=still?2:time;
     const cycle=t%32;
     const rise=cycle<27?cycle/27:1-(cycle-27)/5;
@@ -278,6 +282,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       g.globalAlpha=[.70,.47,.29][band]*mix(1,.70,disperse);
       for(let i=band;i<N;i+=3){
         const a=phase[i],m=motion[i];
+        const upper=!mobile&&i%2===0;
+        const cx=upper?upperX:lowerX,cy=upper?upperY:lowerY;
+        const radius=upper?upperRadius:lowerRadius;
         let x=mix(noise[2*i],mix(A[2*i],B[2*i],change),assembly);
         let y=mix(noise[2*i+1],mix(A[2*i+1],B[2*i+1],change),assembly);
         const r2=x*x+y*y, radial=still?0:(.030*Math.sin(30*r2-angleT)+.015*low+.020*pulse)*m;
@@ -286,10 +293,11 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         // oscillate around the standing-wave nodes even when the mode holds.
         x=x*(1+radial)+vibration*(Math.sin(a)*highC+Math.cos(a)*high);
         y=y*(1+radial)+vibration*Math.cos(a+t*16+m);
-        const freeX=w*(dust[2*i]*1.12-.06)+Math.sin(a+t*.8*m)*8;
-        const freeY=h*(dust[2*i+1]*1.12-.06)+Math.cos(a+t*.65*m)*8;
+        // Disperse around the original anchor, rather than pulling either field inward.
+        const freeX=cx+(dust[2*i]-.5)*w*1.95+Math.sin(a+t*.8*m)*8;
+        const freeY=cy+(dust[2*i+1]-.5)*h*1.95+Math.cos(a+t*.65*m)*8;
         const px=mix(cx+x*radius,freeX,disperse),py=mix(cy+y*radius,freeY,disperse);
-        const s=unit*size[i]*mix(1,.68,disperse);
+        const s=unit*size[i]*(upper?.87:1)*mix(1,.68,disperse);
         g.fillRect(px,py,s,s);
       }
     }
