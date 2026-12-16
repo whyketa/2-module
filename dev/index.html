@@ -237,6 +237,56 @@ main #top{scroll-margin-top:0}
 }
 @media(max-width:720px){.terms-grid{grid-template-columns:1fr}.visit-terms{min-height:0;padding-block:64px}}
 </style>
+<style>
+/* Reference viewport: 1440 x 900. One viewport per ordinary content zone;
+   the established pinned intro remains a continuous multi-screen sequence. */
+main .service-scene,main .session-scene,main .visit-terms,main #faq{min-height:100svh}
+main #booking .booking-end{min-height:100svh}
+main .service-scene{padding:calc(var(--nav-height) + 12px) var(--pad) 24px;display:grid;place-items:center;gap:0;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#e0eaff 0%,transparent 55%),#f8f8f7}
+.service-sphere{--service-reveal:1;--service-progress:1;position:relative;width:min(78svh,85vw,760px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;isolation:isolate;overflow:hidden;color:#f8f8fa;background:radial-gradient(ellipse at 35% 20%,#345da5 0%,#1b345f 25%,#101927 57%,#111722 76%);box-shadow:0 12px 85px #0f6bf519}
+.service-sphere::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 80%,#2066eb66,transparent 58%);opacity:calc(.35 + .65 * var(--service-progress))}
+.service-index{position:absolute;top:11%;left:0;right:0;text-align:center;max-width:none;font-size:15px;opacity:.72}
+.service-statement{width:78%;display:grid;justify-items:center;gap:clamp(16px,2.4vh,24px);text-align:center;opacity:var(--service-reveal);filter:blur(calc((1 - var(--service-reveal))*8px));transform:translateY(calc((1 - var(--service-reveal))*20px))}
+.service-statement h2{font-size:clamp(32px,4.2vw,68px);line-height:1.04;letter-spacing:-.04em}
+.service-statement p{font-size:clamp(15px,1.4vw,21px);line-height:1.35;max-width:37ch}
+.service-statement .service-audience{opacity:.72;font-size:clamp(14px,1.1vw,17px)}
+.service-progress{position:absolute;bottom:10%;left:36%;width:28%;height:2px;background:#ffffff30;overflow:hidden}
+.service-progress i{display:block;width:100%;height:100%;background:#fff;transform:scaleX(var(--service-progress));transform-origin:left}
+main .session-scene{padding:calc(var(--nav-height) + 18px) var(--pad) 24px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(16px,2.3vh,26px);background:#f8f8f7}
+.session-heading{display:grid;gap:6px}
+.session-heading h2{font-size:clamp(32px,4vw,56px)}
+.session-visual{position:relative;min-height:360px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 53% 54%,#769bea,#d9e7ff 42%,#edf0f5 76%)}
+.session-panel{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s;pointer-events:none}
+.session-panel.is-active{opacity:1;visibility:visible}
+.session-picture{position:absolute;inset:0;background-color:transparent;background-position:center;background-size:cover}
+.session-picture:not(.loaded) span{position:absolute;top:37%;left:50%;transform:translate(-50%,-50%);color:#35496a;font-size:14px}
+.session-panel-copy{position:absolute;bottom:0;left:0;right:0;padding:clamp(20px,3vw,42px);display:grid;gap:10px;background:linear-gradient(transparent,#101d36b8);color:#fff}
+.session-panel-copy h3{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.04em}
+.session-panel-copy p{font-size:clamp(15px,1.35vw,20px)}
+.session-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,30px)}
+.session-tab{border:0;border-radius:0;background:none;color:#777;width:100%;padding:0;text-align:left;display:grid;gap:8px;transition:color .25s ease;cursor:default}
+.session-tab .session-number{font-size:15px;line-height:1}
+.session-rule{display:block;height:2px;background:#c7cbd0;position:relative;overflow:hidden}
+.session-rule::before{content:"";position:absolute;inset:0;background:#0f6bf5;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.session-tab-title{font-size:clamp(14px,1.35vw,20px);line-height:1.15;font-weight:600;transition:color .25s ease}
+.session-tab.is-active,.session-tab:hover,.session-tab:focus-visible{color:#0f6bf5}
+.session-tab.is-active .session-rule::before,.session-tab:hover .session-rule::before,.session-tab:focus-visible .session-rule::before{transform:scaleX(1)}
+@media(max-width:720px){
+  main .service-scene{min-height:100svh;padding-block:calc(var(--nav-height) + 16px) 24px}
+  .service-sphere{width:min(94vw,560px);aspect-ratio:1/1.12}
+  .service-statement{width:82%;gap:12px}
+  .service-statement h2{font-size:clamp(25px,7vw,40px)}
+  .service-statement p{font-size:clamp(13px,3.4vw,17px)}
+  .service-statement .service-audience{font-size:clamp(12px,3vw,15px)}
+  .service-index{font-size:12px;top:10%}
+  main .session-scene{min-height:100svh;grid-template-rows:auto minmax(320px,1fr) auto}
+  .session-timeline{gap:7px}
+  .session-tab-title{font-size:11px;overflow-wrap:anywhere}
+  .session-panel-copy{padding:20px}
+  .session-visual{min-height:320px}
+}
+@media(prefers-reduced-motion:reduce){.service-statement{opacity:1;filter:none;transform:none}.service-progress i{transform:none}.session-panel,.session-rule::before{transition:none}}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Как проходит сеанс</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -259,13 +309,32 @@ main #top{scroll-margin-top:0}
 <div class="memory-words"><span>Очищаем от шума</span><span>Настраиваем резонанс</span><span>Улавливаем волну</span><span>Начинаем диалог</span></div>
 </div>
 </div></div></section>
-<section class="room-text" id="room"><div class="stack"><p class="small">03 / Для кого</p><h2>Возможность продолжить диалог</h2><p>Для тех, кто хотел бы снова услышать близкого человека, задать важный вопрос или сказать то, что не успел.</p><p>Telemortis предлагает индивидуальный сеанс связи: вы приходите в специально оборудованное пространство, проходите через зеркальный шлюз, очищаетесь от лишнего шума и настраиваете приёмник.</p></div></section>
-<section class="session" id="session"><div class="section-heading stack"><p class="small">04 / Порядок действий</p><h2>Как проходит сеанс</h2><p>От очищения от лишнего шума до передачи обращения.</p></div><div class="gallery">
-<article class="shot"><div class="shot-media media" data-src="assets/gateway.webp"><span>01 / Общий план<br/>Человек входит в зеркальный шлюз</span></div><div class="shot-caption"><span>01</span><h3>Очищаемся от шума</h3><p>Пройдите через зеркальный шлюз, сосредоточившись на человеке, которого хотите услышать.</p></div></article>
-<article class="shot"><div class="shot-media media" data-src="assets/room.webp"><span>02 / Общий план<br/>Кабина, стол, кресло и приёмник</span></div><div class="shot-caption"><span>02</span><h3>Настраиваем резонанс</h3><p>Займите место перед приёмником. Прибор найдёт подходящий диапазон.</p></div></article>
-<article class="shot"><div class="shot-media media" data-src="assets/hand.webp"><span>03 / Крупный план<br/>Рука поворачивает регулятор частоты</span></div><div class="shot-caption"><span>03</span><h3>Улавливаем волну</h3><p>Поворачивайте ручку, пока из нескольких голосов не выделится знакомый.</p></div></article>
-<article class="shot"><div class="shot-media media" data-src="assets/listening.webp"><span>04 / Средний план<br/>Посетитель говорит и слушает</span></div><div class="shot-caption"><span>04</span><h3>Начинаем диалог</h3><p>Произнесите вопрос. Приёмник вернёт его эхом и переключится на приём. Ответ может не прозвучать.</p></div></article>
-</div><div class="session-end"><p class="notice">Резонанс не гарантирован. Сеанс можно остановить в любой момент.</p><a class="button" href="#demo">Попробовать настройку</a></div></section>
+<section class="room-text service-scene" id="room" aria-labelledby="service-title">
+  <div class="service-sphere">
+    <p class="service-index">03 / Для кого</p>
+    <div class="service-statement">
+      <h2 id="service-title">Индивидуальный<br>сеанс связи</h2>
+      <p class="service-lead">Сеанс проходит в нашем специально оборудованном пространстве.</p>
+      <p class="service-audience">Для тех, кто хотел бы снова услышать близкого человека, задать важный вопрос или сказать то, что не успел.</p>
+    </div>
+    <div class="service-progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+<section class="session session-scene" id="session" aria-labelledby="session-title">
+  <div class="session-heading"><p class="small">04 / Порядок действий</p><h2 id="session-title">Как проходит сеанс</h2></div>
+  <div class="session-visual">
+    <article id="session-panel-1" class="session-panel is-active" aria-hidden="false"><div class="session-picture media" data-src="assets/gateway.webp" role="img" aria-label="Зеркальный шлюз"><span>Зеркальный шлюз</span></div><div class="session-panel-copy"><h3>Очищаемся от шума</h3><p>Пройдите через зеркальный шлюз, сосредоточившись на человеке, которого хотите услышать.</p></div></article>
+<article id="session-panel-2" class="session-panel" aria-hidden="true"><div class="session-picture media" data-src="assets/room.webp" role="img" aria-label="Комната сеанса"><span>Комната сеанса</span></div><div class="session-panel-copy"><h3>Настраиваем резонанс</h3><p>Займите место перед приёмником. Прибор найдёт подходящий диапазон.</p></div></article>
+<article id="session-panel-3" class="session-panel" aria-hidden="true"><div class="session-picture media" data-src="assets/hand.webp" role="img" aria-label="Настройка частоты"><span>Настройка частоты</span></div><div class="session-panel-copy"><h3>Улавливаем волну</h3><p>Поворачивайте ручку, пока из нескольких голосов не выделится знакомый.</p></div></article>
+<article id="session-panel-4" class="session-panel" aria-hidden="true"><div class="session-picture media" data-src="assets/listening.webp" role="img" aria-label="Посетитель перед приёмником"><span>Посетитель перед приёмником</span></div><div class="session-panel-copy"><h3>Начинаем диалог</h3><p>Произнесите вопрос. Приёмник вернёт его эхом и переключится на приём.</p></div></article>
+  </div>
+  <div class="session-timeline" role="group" aria-label="Этапы сеанса">
+    <button class="session-tab is-active" type="button" aria-controls="session-panel-1" aria-pressed="true"><span class="session-number">1</span><span class="session-rule" aria-hidden="true"></span><span class="session-tab-title">Очищаемся от шума</span></button>
+<button class="session-tab" type="button" aria-controls="session-panel-2" aria-pressed="false"><span class="session-number">2</span><span class="session-rule" aria-hidden="true"></span><span class="session-tab-title">Настраиваем резонанс</span></button>
+<button class="session-tab" type="button" aria-controls="session-panel-3" aria-pressed="false"><span class="session-number">3</span><span class="session-rule" aria-hidden="true"></span><span class="session-tab-title">Улавливаем волну</span></button>
+<button class="session-tab" type="button" aria-controls="session-panel-4" aria-pressed="false"><span class="session-number">4</span><span class="session-rule" aria-hidden="true"></span><span class="session-tab-title">Начинаем диалог</span></button>
+  </div>
+</section>
 <section aria-label="Переход к настройке" class="ticker-section"><div class="ticker"><span>ШУМ　·　ПОИСК　·　РЕЗОНАНС　·　ПРИЁМ　·　</span><span aria-hidden="true">ШУМ　·　ПОИСК　·　РЕЗОНАНС　·　ПРИЁМ　·　</span></div></section><section id="demo"><p class="small">05 / Интерактивная демонстрация</p><h2>Найдите знакомый голос</h2><p>Перемещайте регулятор частоты: из нескольких фрагментов постепенно выделится одна фраза. Затем можно отправить пример обращения и увидеть, как приёмник возвращает его эхом. Демонстрация работает в текстовом режиме, без звука и микрофона.</p><div class="demo"><div class="row"><strong id="mode">Приёмник выключен</strong><small id="frequency"></small></div><svg aria-hidden="true" class="signal" preserveaspectratio="none" viewbox="0 0 600 90"><path d="M0 45 H600" fill="none" id="wave" stroke="#555" stroke-width="1.5"></path></svg><div class="readout"><small>Сообщение</small><p aria-live="polite" id="subtitle">Запустите демонстрацию.</p></div><label>Частота<input disabled="" id="tune" max="100" min="0" type="range" value="15"/></label><p class="small" id="hint">После запуска найдите частоту с наиболее чистым сигналом.</p><div class="stack" hidden="" id="question"><label>Обращение (пример, можно изменить)<input id="message" maxlength="120" value="Ты меня слышишь?"/></label></div><div class="row"><button id="advance" type="button">Начать настройку</button><button hidden="" id="exit" type="button">Завершить демонстрацию</button></div><small>Постановочная демонстрация вымышленного устройства, не реальная связь с умершими.</small></div></section>
 <section class="visit-terms" id="visit"><p class="small">06 / Условия посещения</p><h2>Условия и стоимость</h2><div class="terms-grid"><div class="terms-main"><dl><div><dt>Стоимость сеанса</dt><dd>Уточняется</dd></div><div><dt>Продолжительность</dt><dd>Уточняется</dd></div><div><dt>Возрастные ограничения</dt><dd>Уточняются</dd></div><div><dt>Формат</dt><dd>Индивидуальный сеанс</dd></div></dl><p>В сеанс входит подготовка в зеркальном шлюзе, настройка приёмника и попытка установления связи.</p></div><div class="terms-notes stack"><h3>Что важно знать</h3><p>Ответ собеседника не гарантирован. Иногда для настройки необходимо больше одного сеанса.</p><p>В кабине вы остаётесь наедине с приёмником. Знакомый голос может усилить тоску — сеанс можно прервать в любой момент.</p><p>После сеанса можно остаться в тишине или сразу выйти.</p></div></div></section>
 <section id="faq"><p class="small">07 / Частые вопросы</p><h2>Вопросы о сеансе</h2><div><details><summary>Что, если не получается выделить голос?</summary><p>Можно пройти шлюз ещё раз или завершить сеанс.</p></details><details><summary>Почему после эха бывает тихо?</summary><p>По правилам вымышленного мира эхо подтверждает передачу обращения, но ответ не гарантирован.</p></details><details><summary>Можно ли прервать сеанс?</summary><p>Да, в любой момент. Если вам станет тяжело, можно отложить встречу.</p></details><details><summary>Это реальная технология?</summary><p>Нет. Telemortis — учебный проект дизайн-фикции. Демонстрация и запись на сеанс не являются реальными услугами.</p></details></div></section>
@@ -419,8 +488,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       arrivals.push({appear,clear,leave,depth,x:x*w,y:y*h,width:layout.w*zoom,height:layout.h*zoom});
     }
     for(let i=0;i<galleryWords.length;i++){
-      const start=.675+i*.083,end=start+.103;
-      const alpha=still?(i===0?1:0):smooth(start,start+.025,scroll)*(i===galleryWords.length-1?1:1-smooth(end-.026,end,scroll));
+      const start=.669+i*.083,end=start+.115;
+      const alpha=still?(i===0?1:0):smooth(start,start+.033,scroll)*(i===galleryWords.length-1?1:1-smooth(end-.034,end,scroll));
       galleryWords[i].style.opacity=alpha.toFixed(3);
       galleryWords[i].style.filter='blur('+((1-alpha)*4).toFixed(2)+'px)';
     }
@@ -651,6 +720,36 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   if('ResizeObserver' in window)new ResizeObserver(measure).observe(header);
   else addEventListener('resize',measure,{passive:true});
   paint();measure();
+})();
+</script>
+<script>
+(() => {
+  const section=document.getElementById('room'),sphere=section.querySelector('.service-sphere');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  let raf=0;
+  function paint(){
+    raf=0;
+    const rect=section.getBoundingClientRect();
+    const p=reduced.matches?1:clamp((innerHeight-rect.top)/(innerHeight*.87));
+    sphere.style.setProperty('--service-progress',smooth(p).toFixed(3));
+    sphere.style.setProperty('--service-reveal',smooth((p-.12)/.75).toFixed(3));
+  }
+  function queue(){if(!raf)raf=requestAnimationFrame(paint)}
+  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);reduced.addEventListener('change',queue);paint();
+  const tabs=[...document.querySelectorAll('.session-tab')],panels=[...document.querySelectorAll('.session-panel')];
+  let active=0;
+  function show(i){
+    if(i===active)return;
+    active=i;
+    tabs.forEach((tab,j)=>{tab.classList.toggle('is-active',j===i);tab.setAttribute('aria-pressed',String(j===i));panels[j].classList.toggle('is-active',j===i);panels[j].setAttribute('aria-hidden',String(j!==i))});
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show(i)});
+    tab.addEventListener('focus',()=>show(i));
+    tab.addEventListener('click',()=>show(i)); // touch and keyboard fallback
+  });
 })();
 </script>
 </body>
