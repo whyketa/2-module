@@ -164,32 +164,55 @@ main #top{scroll-margin-top:0}
 }
 </style>
 <style>
-/* Principle scene: editorial typography directly on the same field of dust. */
-.hero{height:300vh}
-.hero-stage{--principle-title:0;--principle-left:0;--principle-right:0;--principle-mark:0;--dust-opacity:1}
-.hero-orbit{opacity:var(--dust-opacity)}
-.hero-stage .principle-stage{display:block;position:absolute;inset:0;opacity:var(--cards);overflow:hidden}
-.principle-mark{position:absolute;left:50%;top:50%;width:min(68vw,1000px);height:auto;color:#0f6bf5;opacity:calc(var(--principle-mark)*.105);transform:translate(-50%,-50%) scale(calc(.9 + var(--principle-mark)*.1));pointer-events:none}
-.principle-title,.principle-copy{position:absolute;z-index:2;margin:0;color:#171717;opacity:var(--item);filter:blur(calc((1 - var(--item))*12px));will-change:transform,opacity}
-.principle-title{--item:var(--principle-title);left:50%;top:50%;width:44%;font-size:clamp(43px,6.6vw,112px);font-weight:700;letter-spacing:-.065em;line-height:.96;text-align:center;transform:translate(-50%,calc(-50% + (1 - var(--item))*100px))}
-.principle-copy{top:50%;width:22%;max-width:330px;font-size:clamp(15px,1.40vw,22px);line-height:1.48;letter-spacing:-.014em}
-.principle-left{--item:var(--principle-left);left:var(--pad);text-align:left;transform:translate(calc((1 - var(--item))*-65px),calc(-50% + (1 - var(--item))*70px))}
-.principle-right{--item:var(--principle-right);right:var(--pad);text-align:right;transform:translate(calc((1 - var(--item))*65px),calc(-50% + (1 - var(--item))*70px))}
+/* Principle and image sequence: one continuous particle field. */
+.hero{height:540vh}
+.hero-stage{--principle-title:0;--principle-left:0;--principle-right:0;--memory:0}
+.hero-orbit{opacity:1}
+.principle-anchor.signal-section{top:132vh;bottom:auto}
+.hero-stage .principle-stage{display:block;position:absolute;inset:0;opacity:1;overflow:hidden}
+.principle-title,.principle-copy{position:absolute;z-index:2;margin:0;color:#171717;opacity:var(--item);filter:blur(calc((1 - var(--item))*1.6px));will-change:opacity}
+.principle-title{--item:var(--principle-title);left:50%;top:50%;width:40%;font-family:inherit;font-size:clamp(30px,4.2vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.04;text-align:center;transform:translate(-50%,-50%)}
+.principle-copy{top:50%;width:23%;max-width:345px;font-size:clamp(15px,1.4vw,22px);line-height:1.48;letter-spacing:-.014em;transform:translateY(-50%)}
+.principle-left{--item:var(--principle-left);left:var(--pad);text-align:left}
+.principle-right{--item:var(--principle-right);right:var(--pad);text-align:right}
+.memory-stage{position:absolute;inset:0;z-index:3;opacity:var(--memory);pointer-events:none}
+.memory-frame{--appear:0;--clear:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--ratio,1);opacity:var(--appear);transform:translate(-50%,-50%) scale(calc(.55 + .45 * var(--clear)));overflow:hidden;will-change:transform,opacity;isolation:isolate}
+.memory-photo{position:absolute;inset:0;filter:blur(calc((1 - var(--clear))*12px));background-color:#dbe0e6}
+.memory-photo span{font-size:12px}
+.memory-grain{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.89' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.06 0 0 0 0 0.1 0 0 0 0 0.16 0 0 0 3 -1.35'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");background-size:120px 120px;opacity:calc((1 - var(--clear))*.92)}
+.memory-1{--x:14%;--y:42%;--w:12%;--ratio:.72}
+.memory-2{--x:27%;--y:15%;--w:10%}
+.memory-3{--x:38%;--y:31%;--w:9%}
+.memory-4{--x:65%;--y:19%;--w:11%}
+.memory-5{--x:84%;--y:37%;--w:13%;--ratio:1.15}
+.memory-6{--x:72%;--y:70%;--w:12%;--ratio:.88}
+.memory-7{--x:34%;--y:81%;--w:11%}
+.memory-8{--x:91%;--y:87%;--w:8%}
+.memory-words{position:absolute;left:50%;top:50%;width:39%;transform:translate(-50%,-50%);text-align:center;z-index:4;font-size:clamp(30px,4.2vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
+.memory-words span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;filter:blur(0px)}
 @media(max-width:720px){
-  .hero{height:280vh}
-  .principle-title{top:30%;width:calc(100% - 2*var(--pad));font-size:clamp(42px,10vw,64px)}
-  .principle-mark{width:100%;top:47%}
+  .hero{height:480vh}
+  .principle-anchor.signal-section{top:115vh}
+  .principle-title{top:28%;width:calc(100% - 2*var(--pad));font-size:clamp(29px,7vw,48px)}
   .principle-copy{width:calc(100% - 2*var(--pad));max-width:390px;font-size:clamp(15px,4vw,18px);line-height:1.4}
-  .principle-left{top:53%;transform:translate(calc((1 - var(--item))*-35px),calc(-50% + (1 - var(--item))*40px))}
-  .principle-right{top:77%;transform:translate(calc((1 - var(--item))*35px),calc(-50% + (1 - var(--item))*40px))}
+  .principle-left{top:49%}.principle-right{top:74%}
+  .memory-frame{width:calc(var(--w)*1.65)}
+  .memory-words{width:76%;font-size:clamp(29px,7vw,48px)}
+  .memory-1{--x:14%;--y:34%}.memory-2{--x:30%;--y:15%}.memory-3{--x:65%;--y:24%}.memory-4{--x:86%;--y:15%}
+  .memory-5{--x:84%;--y:68%}.memory-6{--x:64%;--y:85%}.memory-7{--x:26%;--y:72%}.memory-8{--x:11%;--y:91%}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero{height:auto}
-  .hero-stage .principle-stage{position:relative;inset:auto;min-height:670px;opacity:1}
+  .hero{height:auto}.principle-anchor.signal-section{top:100svh}
+  .hero-stage .principle-stage{position:relative;inset:auto;min-height:1300px;opacity:1;overflow:hidden}
   .principle-title,.principle-copy{opacity:1;filter:none}
-  .principle-title{transform:translate(-50%,-50%)}
-  .principle-copy{transform:translateY(-50%)}
-  .principle-mark{opacity:.105;transform:translate(-50%,-50%)}
+  .principle-title{top:18%}.principle-copy{top:18%}
+  .memory-stage{top:45%;opacity:1}
+  .memory-frame{opacity:1;transform:translate(-50%,-50%)}
+  .memory-photo{filter:none}.memory-grain{opacity:0}
+  .memory-words span:first-child{opacity:1}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+  .principle-title{top:10%}.principle-left{top:20%}.principle-right{top:34%}
 }
 </style>
 </head>
@@ -197,10 +220,20 @@ main #top{scroll-margin-top:0}
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Как проходит сеанс</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
 <main>
 <section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для связи<br>с теми, кто ушёл из жизни</h1></div><p class="hero-side">Качественная связь<br>с потусторонним миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
-<svg class="principle-mark" aria-hidden="true" fill="none" viewBox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg>
 <h2 id="principle-title" class="principle-title">Как это<br>работает?</h2>
-<p class="principle-copy principle-left">Резонанс возникает, когда частота внешнего воздействия близка к собственной частоте системы. При этом колебания усиливаются.</p>
-<p class="principle-copy principle-right">На этом принципе основана концепция приёмника: настройка на индивидуальную частоту позволяет выделить знакомый голос из общего шума.</p>
+<p class="principle-copy principle-left">Голоса в потустороннем мире никогда не прекращают своё звучание и звучат в вечность, сливаясь в унисон.</p>
+<p class="principle-copy principle-right">Чтобы выстроить диалог, нужно очистить свою ауру от лишнего шума, чтобы иметь возможность слышать нужные волны и смочь резонировать с ними.</p>
+<div class="memory-stage" aria-label="Этапы связи">
+<div class="memory-frame memory-1" aria-label="Зеркальный шлюз"><div class="memory-photo media" data-src="assets/gateway.webp" role="img" aria-label="Зеркальный шлюз"><span>Зеркальный шлюз</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-frame memory-2" aria-label="Приёмник"><div class="memory-photo media" data-src="assets/receiver.webp" role="img" aria-label="Приёмник"><span>Приёмник</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-frame memory-3" aria-label="Отражения"><div class="memory-photo media" data-src="assets/reflection.webp" role="img" aria-label="Отражения"><span>Отражения</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-frame memory-4" aria-label="Комната сеанса"><div class="memory-photo media" data-src="assets/room.webp" role="img" aria-label="Комната сеанса"><span>Комната сеанса</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-frame memory-5" aria-label="Настройка частоты"><div class="memory-photo media" data-src="assets/hand.webp" role="img" aria-label="Настройка частоты"><span>Настройка частоты</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-frame memory-6" aria-label="Посетитель"><div class="memory-photo media" data-src="assets/listening.webp" role="img" aria-label="Посетитель"><span>Посетитель</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-frame memory-7" aria-label="Детали прибора"><div class="memory-photo media" data-src="assets/detail.webp" role="img" aria-label="Детали прибора"><span>Детали прибора</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-frame memory-8" aria-label="Пространство после сеанса"><div class="memory-photo media" data-src="assets/silence.webp" role="img" aria-label="Пространство после сеанса"><span>Пространство после сеанса</span></div><div class="memory-grain" aria-hidden="true"></div></div>
+<div class="memory-words"><span>Очищаем от шума</span><span>Настраиваем резонанс</span><span>Улавливаем волну</span><span>Связываемся</span></div>
+</div>
 </div></div></section>
 <section class="room-text" id="room"><div class="stack"><p class="small">02 / Подготовка к связи</p><h2>Чтобы услышать другого,<br/>приглушите собственный шум.</h2><p>Перед сеансом посетитель проходит через зеркальный шлюз. В нём он сосредотачивается на близком человеке, чтобы настроиться на связь.</p></div></section>
 <section class="session" id="session"><div class="section-heading stack"><p class="small">03 / Порядок действий</p><h2>Как проходит сеанс</h2><p>От входа в комнату до момента, когда вы остаётесь наедине с голосом.</p></div><div class="gallery">
@@ -300,6 +333,35 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   }
   let visible=true,raf=0,previous=0,time=0,scroll=0;
   let oldW=0,oldH=0,oldD=0;
+  // Sample the actual rendered glyphs, so scattered grains can assemble into type.
+  const textNodes=[...cards.querySelectorAll('.principle-title,.principle-copy')];
+  let glyphKey='',glyphs=[[],[],[]];
+  const glyphCanvas=document.createElement('canvas'),gg=glyphCanvas.getContext('2d',{willReadFrequently:true});
+  function sampleGlyphs(w,h,stageRect){
+    const key=w+'x'+h;if(key===glyphKey)return;glyphKey=key;
+    glyphCanvas.width=w;glyphCanvas.height=h;
+    glyphs=textNodes.map(el=>{
+      gg.clearRect(0,0,w,h);
+      const style=getComputedStyle(el);
+      gg.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+      gg.fillStyle='#000';gg.textBaseline='alphabetic';
+      const metric=gg.measureText('Hg');
+      const asc=metric.fontBoundingBoxAscent||parseFloat(style.fontSize)*.82;
+      const range=document.createRange(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+      let node;
+      while(node=walker.nextNode()){
+        for(let i=0;i<node.length;i++){
+          const ch=node.textContent[i];if(!ch.trim())continue;
+          range.setStart(node,i);range.setEnd(node,i+1);
+          const box=range.getBoundingClientRect();
+          gg.fillText(ch,box.left-stageRect.left,box.top-stageRect.top+asc);
+        }
+      }
+      const pixels=gg.getImageData(0,0,w,h).data,points=[];
+      for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)if(pixels[(y*w+x)*4+3]>100)points.push([x,y]);
+      return points;
+    });
+  }
   function draw(now){
     raf=0;if(!visible||document.hidden)return;
     const dt=previous?Math.min((now-previous)/1000,.05):0;previous=now;
@@ -313,19 +375,38 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
     const raw=clamp((stickyTop-rect.top)/Math.max(1,rect.height-stageRect.height));
     scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*17):1);
-    const expand=smooth(.02,.66,scroll),disperse=smooth(.23,.76,scroll);
-    const fade=1-smooth(.10,.43,scroll);
+    const expand=smooth(.02,.25,scroll),disperse=smooth(.10,.31,scroll);
+    const fade=1-smooth(.08,.26,scroll);
     stage.style.setProperty('--hero-fade',fade.toFixed(3));
     stage.style.setProperty('--hero-rise',(-32*expand).toFixed(2)+'px');
     stage.style.setProperty('--dust',disperse.toFixed(3));
-    const reveal=still?1:smooth(.42,.54,scroll);
-    stage.style.setProperty('--cards',reveal.toFixed(3));
-    stage.style.setProperty('--principle-title',(still?1:smooth(.44,.62,scroll)).toFixed(3));
-    stage.style.setProperty('--principle-left',(still?1:smooth(.64,.80,scroll)).toFixed(3));
-    stage.style.setProperty('--principle-right',(still?1:smooth(.71,.89,scroll)).toFixed(3));
-    stage.style.setProperty('--principle-mark',(still?1:smooth(.50,.75,scroll)).toFixed(3));
-    stage.style.setProperty('--dust-opacity',(1-.77*smooth(.42,.78,scroll)).toFixed(3));
-    cards.style.visibility=reveal>0?'visible':'hidden';
+    const dissolveText=still?0:smooth(.57,.68,scroll);
+    const reveals=[still?1:smooth(.30,.39,scroll),still?1:smooth(.39,.48,scroll),still?1:smooth(.43,.52,scroll)];
+    const textOpacity=reveals.map(v=>v*(1-dissolveText));
+    stage.style.setProperty('--principle-title',textOpacity[0].toFixed(3));
+    stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
+    stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
+    const memory=still?1:smooth(.69,.75,scroll);
+    stage.style.setProperty('--memory',memory.toFixed(3));
+    cards.style.visibility=still||scroll>.275?'visible':'hidden';
+    const frames=[...cards.querySelectorAll('.memory-frame')];
+    const words=[...cards.querySelectorAll('.memory-words span')];
+    const order=[1,4,0,6,3,5,2,7];
+    const arrivals=[];
+    for(let i=0;i<frames.length;i++){
+      const rank=order.indexOf(i),start=.695+rank*.027;
+      const appear=still?1:smooth(start,start+.085,scroll);
+      const clear=still?1:smooth(start+.025,start+.115,scroll);
+      frames[i].style.setProperty('--appear',appear.toFixed(3));
+      frames[i].style.setProperty('--clear',clear.toFixed(3));
+      arrivals.push({appear,clear,rect:frames[i].getBoundingClientRect()});
+    }
+    for(let i=0;i<words.length;i++){
+      const start=.72+i*.065,end=start+.065;
+      const alpha=still?(i===0?1:0):smooth(start,start+.018,scroll)*(i===words.length-1?1:1-smooth(end-.019,end,scroll));
+      words[i].style.opacity=alpha.toFixed(3);
+      words[i].style.filter='blur('+((1-alpha)*5).toFixed(2)+'px)';
+    }
     const mobile=w<=720;
     const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
     const upperBase=base;
@@ -334,6 +415,44 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const upperX=w*.17-76,upperY=h*.10;
     const lowerRadius=mix(base,Math.hypot(w,h)*.63,expand);
     const upperRadius=mix(upperBase,Math.hypot(w,h)*.63,expand);
+    if(!still&&scroll>.26&&scroll<.72)sampleGlyphs(w,h,stageRect);
+    const gather=still?0:smooth(.61,.71,scroll);
+    const scatterImages=still?0:smooth(.71,.91,scroll);
+    const cloudTime=time;
+    function place(i,px,py,s,alpha){
+      // A portion of the background stays visible throughout.
+      if(still){g.globalAlpha=alpha;g.fillRect(px,py,s,s);return;}
+      if(scroll>.26 && i%4!==0){
+        const group=i%3,points=glyphs[group];
+        const assembly=reveals[group];
+        const amount=assembly*(1-smooth(.59,.71,scroll));
+        if(points.length&&amount>0){
+          const q=points[Math.floor(dust[2*i]*points.length)%points.length];
+          const jitter=(1-assembly)*18+1.6+7*dissolveText;
+          px=mix(px,q[0]+Math.sin(phase[i]+cloudTime*3)*jitter,amount);
+          py=mix(py,q[1]+Math.cos(phase[i]+cloudTime*3)*jitter,amount);
+          alpha*=mix(1,.24,assembly*(1-dissolveText));
+          alpha*=1+.55*dissolveText;
+        }
+        const cx=w*.5,cy=h*.50;
+        const rad=Math.min(w,h)*.15*Math.sqrt(dust[2*i]);
+        const ang=phase[i]+cloudTime*.22;
+        px=mix(px,cx+Math.cos(ang)*rad,gather);
+        py=mix(py,cy+Math.sin(ang)*rad,gather);
+        if(scatterImages>0){
+          const j=i%arrivals.length,ar=arrivals[j],rect=ar.rect;
+          const amount=ar.appear;
+          const spread=1.1+.4*(1-ar.clear);
+          const tx=rect.left-stageRect.left+rect.width*(.5+(dust[2*i]-.5)*spread);
+          const ty=rect.top-stageRect.top+rect.height*(.5+(dust[2*i+1]-.5)*spread);
+          px=mix(px,tx,amount);py=mix(py,ty,amount);
+          alpha*=mix(1,.30,ar.clear);
+          px=mix(px,w*dust[2*i],ar.clear*.42);py=mix(py,h*dust[2*i+1],ar.clear*.42);
+        }
+      }
+      g.globalAlpha=Math.min(1,alpha);
+      g.fillRect(px,py,s,s);
+    }
     const t=still?2:time;
     const cycle=t%32;
     const rise=cycle<27?cycle/27:1-(cycle-27)/5;
@@ -384,7 +503,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
           const py=mix(by+ny*offset,h*(dust[2*i+1]*1.12-.06),disperse);
           g.globalAlpha=bandAlpha*mix((.24+.76*envelope)*presence*(.24+.76*edge)*.95,.48,disperse);
           const s=unit*size[i]*.96;
-          g.fillRect(px,py,s,s);
+          place(i,px,py,s,g.globalAlpha);
           continue;
         }
         // Keep the interior interference; let different sectors lose their edge.
@@ -410,7 +529,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         const freeY=cy+(dust[2*i+1]-.5)*h*1.95+Math.cos(a+t*.65*m)*8;
         const px=mix(cx+x*radius,freeX,disperse),py=mix(cy+y*radius,freeY,disperse);
         const s=unit*size[i]*mix(1,.68,disperse);
-        g.fillRect(px,py,s,s);
+        place(i,px,py,s,g.globalAlpha);
       }
     }
     g.globalAlpha=1;
