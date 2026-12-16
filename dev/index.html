@@ -259,10 +259,10 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     cards.style.visibility=reveal>0?'visible':'hidden';
     const mobile=w<=720;
     const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
-    const upperBase=Math.min(w*.19,h*.31);
+    const upperBase=base;
     // Fixed anchors: the two fields expand in place, never travel to the center.
     const lowerX=w*(mobile?.50:.82),lowerY=h*(mobile?.58:.91);
-    const upperX=w*.17,upperY=h*.10;
+    const upperX=w*.17-76,upperY=h*.10;
     const lowerRadius=mix(base,Math.hypot(w,h)*.63,expand);
     const upperRadius=mix(upperBase,Math.hypot(w,h)*.63,expand);
     const t=still?2:time;
@@ -297,7 +297,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         const freeX=cx+(dust[2*i]-.5)*w*1.95+Math.sin(a+t*.8*m)*8;
         const freeY=cy+(dust[2*i+1]-.5)*h*1.95+Math.cos(a+t*.65*m)*8;
         const px=mix(cx+x*radius,freeX,disperse),py=mix(cy+y*radius,freeY,disperse);
-        const s=unit*size[i]*(upper?.87:1)*mix(1,.68,disperse);
+        const s=unit*size[i]*mix(1,.68,disperse);
         g.fillRect(px,py,s,s);
       }
     }
