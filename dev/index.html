@@ -165,19 +165,19 @@ main #top{scroll-margin-top:0}
 </style>
 <style>
 /* Principle and image sequence: one continuous particle field. */
-.hero{height:540vh}
+.hero{height:640vh}
 .hero-stage{--principle-title:0;--principle-left:0;--principle-right:0;--memory:0}
 .hero-orbit{opacity:1}
 .principle-anchor.signal-section{top:132vh;bottom:auto}
 .hero-stage .principle-stage{display:block;position:absolute;inset:0;opacity:1;overflow:hidden}
 .principle-title,.principle-copy{position:absolute;z-index:2;margin:0;color:#171717;opacity:var(--item);filter:blur(calc((1 - var(--item))*1.6px));will-change:opacity}
-.principle-title{--item:var(--principle-title);left:50%;top:50%;width:40%;font-family:inherit;font-size:clamp(30px,4.2vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.04;text-align:center;transform:translate(-50%,-50%)}
+.principle-title{--item:var(--principle-title);left:50%;top:50%;width:44%;font-family:inherit;font-size:clamp(43px,6.6vw,112px);font-weight:700;letter-spacing:-.065em;line-height:.96;text-align:center;transform:translate(-50%,-50%)}
 .principle-copy{top:50%;width:23%;max-width:345px;font-size:clamp(15px,1.4vw,22px);line-height:1.48;letter-spacing:-.014em;transform:translateY(-50%)}
 .principle-left{--item:var(--principle-left);left:var(--pad);text-align:left}
 .principle-right{--item:var(--principle-right);right:var(--pad);text-align:right}
 .memory-stage{position:absolute;inset:0;z-index:3;opacity:var(--memory);pointer-events:none}
-.memory-frame{--appear:0;--clear:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--ratio,1);opacity:var(--appear);transform:translate(-50%,-50%) scale(calc(.55 + .45 * var(--clear)));overflow:hidden;will-change:transform,opacity;isolation:isolate}
-.memory-photo{position:absolute;inset:0;filter:blur(calc((1 - var(--clear))*12px));background-color:#dbe0e6}
+.memory-frame{--appear:0;--clear:0;position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--ratio,1);opacity:var(--appear);transform:translate(-50%,-50%) scale(var(--zoom,.4));overflow:hidden;will-change:transform,opacity;isolation:isolate}
+.memory-photo{position:absolute;inset:0;filter:blur(calc((1 - var(--clear))*13px));background-color:#dbe0e6}
 .memory-photo span{font-size:12px}
 .memory-grain{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.89' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.06 0 0 0 0 0.1 0 0 0 0 0.16 0 0 0 3 -1.35'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");background-size:120px 120px;opacity:calc((1 - var(--clear))*.92)}
 .memory-1{--x:14%;--y:42%;--w:12%;--ratio:.72}
@@ -191,9 +191,9 @@ main #top{scroll-margin-top:0}
 .memory-words{position:absolute;left:50%;top:50%;width:39%;transform:translate(-50%,-50%);text-align:center;z-index:4;font-size:clamp(30px,4.2vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
 .memory-words span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;filter:blur(0px)}
 @media(max-width:720px){
-  .hero{height:480vh}
+  .hero{height:540vh}
   .principle-anchor.signal-section{top:115vh}
-  .principle-title{top:28%;width:calc(100% - 2*var(--pad));font-size:clamp(29px,7vw,48px)}
+  .principle-title{top:28%;width:calc(100% - 2*var(--pad));font-size:clamp(42px,10vw,64px)}
   .principle-copy{width:calc(100% - 2*var(--pad));max-width:390px;font-size:clamp(15px,4vw,18px);line-height:1.4}
   .principle-left{top:49%}.principle-right{top:74%}
   .memory-frame{width:calc(var(--w)*1.65)}
@@ -375,35 +375,52 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
     const raw=clamp((stickyTop-rect.top)/Math.max(1,rect.height-stageRect.height));
     scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*17):1);
-    const expand=smooth(.02,.25,scroll),disperse=smooth(.10,.31,scroll);
-    const fade=1-smooth(.08,.26,scroll);
+    const expand=smooth(.02,.20,scroll),disperse=smooth(.08,.27,scroll);
+    const fade=1-smooth(.07,.22,scroll);
     stage.style.setProperty('--hero-fade',fade.toFixed(3));
     stage.style.setProperty('--hero-rise',(-32*expand).toFixed(2)+'px');
     stage.style.setProperty('--dust',disperse.toFixed(3));
-    const dissolveText=still?0:smooth(.57,.68,scroll);
-    const reveals=[still?1:smooth(.30,.39,scroll),still?1:smooth(.39,.48,scroll),still?1:smooth(.43,.52,scroll)];
+    const dissolveText=still?0:smooth(.49,.61,scroll);
+    const reveals=[still?1:smooth(.26,.34,scroll),still?1:smooth(.34,.41,scroll),still?1:smooth(.38,.45,scroll)];
     const textOpacity=reveals.map(v=>v*(1-dissolveText));
     stage.style.setProperty('--principle-title',textOpacity[0].toFixed(3));
     stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
-    const memory=still?1:smooth(.69,.75,scroll);
+    const memory=still?1:smooth(.65,.72,scroll);
     stage.style.setProperty('--memory',memory.toFixed(3));
-    cards.style.visibility=still||scroll>.275?'visible':'hidden';
+    cards.style.visibility=still||scroll>.24?'visible':'hidden';
     const frames=[...cards.querySelectorAll('.memory-frame')];
     const words=[...cards.querySelectorAll('.memory-words span')];
     const order=[1,4,0,6,3,5,2,7];
     const arrivals=[];
     for(let i=0;i<frames.length;i++){
-      const rank=order.indexOf(i),start=.695+rank*.027;
-      const appear=still?1:smooth(start,start+.085,scroll);
-      const clear=still?1:smooth(start+.025,start+.115,scroll);
-      frames[i].style.setProperty('--appear',appear.toFixed(3));
-      frames[i].style.setProperty('--clear',clear.toFixed(3));
-      arrivals.push({appear,clear,rect:frames[i].getBoundingClientRect()});
+      const rank=order.indexOf(i),start=.675+rank*.035;
+      const life=clamp((scroll-start)/.155);
+      const appear=still?1:smooth(0,.27,life);
+      const clear=still?1:smooth(.10,.48,life);
+      const leave=still?0:smooth(.79,1,life);
+      // Continuous perspective flight: from near the center, through the
+      // reference composition, then past the outer edge of the viewport.
+      const distance=still?1:mix(.43,3.8,Math.pow(life,1.42));
+      const zoom=still?1:mix(.32,2.7,Math.pow(life,1.15));
+      const el=frames[i];
+      if(still){el.style.removeProperty('left');el.style.removeProperty('top')}
+      else{
+        const css=getComputedStyle(el);
+        const x=parseFloat(css.getPropertyValue('--x'))/100;
+        const y=parseFloat(css.getPropertyValue('--y'))/100;
+        el.style.left=(50+(x*100-50)*distance)+'%';
+        el.style.top=(50+(y*100-50)*distance)+'%';
+      }
+      el.style.setProperty('--appear',(appear*(1-leave)).toFixed(3));
+      el.style.setProperty('--clear',clear.toFixed(3));
+      el.style.setProperty('--zoom',zoom.toFixed(3));
+      arrivals.push({appear,clear,leave,life});
     }
+    for(let i=0;i<frames.length;i++)arrivals[i].rect=frames[i].getBoundingClientRect();
     for(let i=0;i<words.length;i++){
-      const start=.72+i*.065,end=start+.065;
-      const alpha=still?(i===0?1:0):smooth(start,start+.018,scroll)*(i===words.length-1?1:1-smooth(end-.019,end,scroll));
+      const start=.69+i*.078,end=start+.078;
+      const alpha=still?(i===0?1:0):smooth(start,start+.022,scroll)*(i===words.length-1?1:1-smooth(end-.022,end,scroll));
       words[i].style.opacity=alpha.toFixed(3);
       words[i].style.filter='blur('+((1-alpha)*5).toFixed(2)+'px)';
     }
@@ -415,39 +432,68 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const upperX=w*.17-76,upperY=h*.10;
     const lowerRadius=mix(base,Math.hypot(w,h)*.63,expand);
     const upperRadius=mix(upperBase,Math.hypot(w,h)*.63,expand);
-    if(!still&&scroll>.26&&scroll<.72)sampleGlyphs(w,h,stageRect);
-    const gather=still?0:smooth(.61,.71,scroll);
-    const scatterImages=still?0:smooth(.71,.91,scroll);
+    if(!still&&scroll>.235&&scroll<.66)sampleGlyphs(w,h,stageRect);
     const cloudTime=time;
     function place(i,px,py,s,alpha){
-      // A portion of the background stays visible throughout.
       if(still){g.globalAlpha=alpha;g.fillRect(px,py,s,s);return;}
-      if(scroll>.26 && i%4!==0){
-        const group=i%3,points=glyphs[group];
-        const assembly=reveals[group];
-        const amount=assembly*(1-smooth(.59,.71,scroll));
-        if(points.length&&amount>0){
-          const q=points[Math.floor(dust[2*i]*points.length)%points.length];
-          const jitter=(1-assembly)*18+1.6+7*dissolveText;
-          px=mix(px,q[0]+Math.sin(phase[i]+cloudTime*3)*jitter,amount);
-          py=mix(py,q[1]+Math.cos(phase[i]+cloudTime*3)*jitter,amount);
-          alpha*=mix(1,.24,assembly*(1-dissolveText));
-          alpha*=1+.55*dissolveText;
-        }
-        const cx=w*.5,cy=h*.50;
-        const rad=Math.min(w,h)*.15*Math.sqrt(dust[2*i]);
-        const ang=phase[i]+cloudTime*.22;
-        px=mix(px,cx+Math.cos(ang)*rad,gather);
-        py=mix(py,cy+Math.sin(ang)*rad,gather);
-        if(scatterImages>0){
-          const j=i%arrivals.length,ar=arrivals[j],rect=ar.rect;
-          const amount=ar.appear;
-          const spread=1.1+.4*(1-ar.clear);
-          const tx=rect.left-stageRect.left+rect.width*(.5+(dust[2*i]-.5)*spread);
-          const ty=rect.top-stageRect.top+rect.height*(.5+(dust[2*i+1]-.5)*spread);
-          px=mix(px,tx,amount);py=mix(py,ty,amount);
-          alpha*=mix(1,.30,ar.clear);
-          px=mix(px,w*dust[2*i],ar.clear*.42);py=mix(py,h*dust[2*i+1],ar.clear*.42);
+      if(scroll>.235){
+        // Keep a substantial moving dust layer across the entire viewport.
+        // Each grain gets its own travel delay; the field never collapses in unison.
+        const bgX=w*(dust[2*i]*1.12-.06)+Math.sin(phase[i]+cloudTime*.75)*10;
+        const bgY=h*(dust[2*i+1]*1.12-.06)+Math.cos(phase[i]+cloudTime*.65)*10;
+        const uniform=smooth(.235,.34,scroll);
+        px=mix(px,bgX,uniform);py=mix(py,bgY,uniform);
+        if(i%5<2){
+          alpha=Math.max(alpha,.28*uniform);
+        }else{
+          const group=i%3,points=glyphs[group];
+          const reveal=reveals[group];
+          const amount=reveal*(1-smooth(.50,.64,scroll));
+          if(points.length&&amount>0){
+            const q=points[Math.floor(dust[2*i]*points.length)%points.length];
+            const jitter=(1-reveal)*18+1.6+7*dissolveText;
+            px=mix(px,q[0]+Math.sin(phase[i]+cloudTime*3)*jitter,amount);
+            py=mix(py,q[1]+Math.cos(phase[i]+cloudTime*3)*jitter,amount);
+            alpha*=mix(1,.34,reveal*(1-dissolveText));
+          }
+          // Re-form the very same interference field used by the cover, with
+          // frayed sectors, radial vibration and the original grain size.
+          const delay=dust[2*i]*.085;
+          const pull=smooth(.49+delay,.675+delay,scroll);
+          if(pull>0){
+            let x=mix(A[2*i],B[2*i],change),y=mix(A[2*i+1],B[2*i+1],change);
+            const theta=Math.atan2(y,x),r2=x*x+y*y,edge=smooth(.48,.98,Math.sqrt(r2));
+            const scallop=.12*Math.sin(theta*3+cloudTime*.31)+.075*Math.sin(theta*7-cloudTime*.54)+.038*Math.cos(theta*11+cloudTime*.42);
+            const fray=smooth(.28,.85,.5+.5*Math.sin(theta*4+cloudTime*.42+.6*Math.cos(theta*3)));
+            const scatter=edge*fray*(.04+.43*dust[2*i]);
+            const wobble=edge*scallop;
+            x+=Math.cos(theta)*(wobble+scatter)+edge*fray*.11*Math.sin(phase[i]+cloudTime*.8);
+            y+=Math.sin(theta)*(wobble+scatter)+edge*fray*.11*Math.cos(phase[i]+cloudTime*.75);
+            const radial=(.030*Math.sin(30*r2-angleT)+.015*low+.020*pulse)*motion[i];
+            const vibration=(.009+.014*pulse)*motion[i];
+            x=x*(1+radial)+vibration*Math.sin(phase[i]+cloudTime*19);
+            y=y*(1+radial)+vibration*Math.cos(phase[i]+cloudTime*16+motion[i]);
+            const radius=Math.min(w*.28,h*.43);
+            const targetX=w*.5+x*radius,targetY=h*.50+y*radius;
+            const arc=(1-pull)*pull*Math.min(w,h)*.20*Math.sin(phase[i]);
+            px=mix(px,targetX,pull)+arc;
+            py=mix(py,targetY,pull)+arc*.45;
+            alpha*=mix(1,1-edge*(.12+.55*fray),pull);
+          }
+          // Each photo inherits only a small packet of the central field.
+          // Particles follow it during arrival and drift free as it clears.
+          const ar=arrivals[i%arrivals.length],rect=ar.rect;
+          if(ar.appear>0){
+            const p=ar.appear*(1-ar.leave);
+            const spread=1.1+.45*(1-ar.clear);
+            const tx=rect.left-stageRect.left+rect.width*(.5+(dust[2*i]-.5)*spread);
+            const ty=rect.top-stageRect.top+rect.height*(.5+(dust[2*i+1]-.5)*spread);
+            const imagePull=p*(1-ar.clear*.40);
+            px=mix(px,tx,imagePull);py=mix(py,ty,imagePull);
+            const release=ar.clear*.70+ar.leave*.30;
+            px=mix(px,bgX,release);py=mix(py,bgY,release);
+            alpha*=mix(1,.62,ar.clear);
+          }
         }
       }
       g.globalAlpha=Math.min(1,alpha);
@@ -502,7 +548,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
           const px=mix(bx+nx*offset,w*(dust[2*i]*1.12-.06),disperse);
           const py=mix(by+ny*offset,h*(dust[2*i+1]*1.12-.06),disperse);
           g.globalAlpha=bandAlpha*mix((.24+.76*envelope)*presence*(.24+.76*edge)*.95,.48,disperse);
-          const s=unit*size[i]*.96;
+          const s=unit*size[i];
           place(i,px,py,s,g.globalAlpha);
           continue;
         }
@@ -528,7 +574,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         const freeX=cx+(dust[2*i]-.5)*w*1.95+Math.sin(a+t*.8*m)*8;
         const freeY=cy+(dust[2*i+1]-.5)*h*1.95+Math.cos(a+t*.65*m)*8;
         const px=mix(cx+x*radius,freeX,disperse),py=mix(cy+y*radius,freeY,disperse);
-        const s=unit*size[i]*mix(1,.68,disperse);
+        const s=unit*size[i];
         place(i,px,py,s,g.globalAlpha);
       }
     }
