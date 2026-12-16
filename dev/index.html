@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Telemortis — прототип 06 / резонанс и переход</title>
+<title>Telemortis — прототип 06.1 / рассеянный резонанс</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#171717;background:white;font:16px/1.55 Arial,sans-serif}header,section,footer{padding:clamp(24px,5vw,72px);border-bottom:1px solid #ccc}header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:inherit}main section{min-height:65vh;display:flex;flex-direction:column;justify-content:center;gap:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5.3vw,78px);line-height:1.04;letter-spacing:-.04em}h2{font-size:clamp(30px,4vw,56px);line-height:1.1;letter-spacing:-.03em}h3{font-size:22px;line-height:1.2}p{max-width:65ch}.small,small{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}.stack{display:grid;gap:20px}.placeholder{border:1px dashed #888;background:#f5f5f5;min-height:300px;display:grid;place-items:center;padding:24px;text-align:center;color:#555}.placeholder span{max-width:35ch}.button,button{display:inline-block;width:fit-content;padding:12px 18px;font:inherit;color:#171717;background:white;border:1px solid #171717;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:default}input,select{font:inherit;padding:10px;border:1px solid #aaa;width:100%;background:white;color:inherit}input[type=range]{padding:0;accent-color:#222}label{display:grid;gap:6px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.steps article{border-top:1px solid #999;padding-top:16px;display:grid;gap:12px}.steps .placeholder{min-height:160px}.demo{border:1px solid #aaa;padding:clamp(16px,4vw,40px);display:grid;gap:18px}.readout{min-height:110px;border:1px solid #ccc;padding:18px;display:grid;gap:8px}.signal{width:100%;height:90px;display:block}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.notice{border-left:2px solid #aaa;padding-left:16px}.quiet{min-height:55vh;text-align:center;align-items:center}details{border-bottom:1px solid #ccc;padding:14px 0}summary{cursor:pointer;font-weight:bold}details p{padding:12px 0}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}[hidden]{display:none!important}:focus-visible{outline:2px solid #333;outline-offset:3px}@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}.placeholder{min-height:210px}main section{min-height:auto;padding-block:64px}nav{gap:12px}header{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -170,34 +170,26 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   }
   // The first mode: a dense central ring, five curved petals and a broken
   // outer ring. Higher modes add more nodes and smaller concentric lobes.
+  // Broad, irregular interference bands. The flower is an emergent density,
+  // not a collection of separate, sharply outlined petals.
   function makeMode(order,rings){
     const out=new Float32Array(N*2);
+    const gauss=(x,s)=>Math.exp(-.5*(x/s)**2);
+    const offset=.4+rand()*.65;
     for(let i=0;i<N;i++){
       let a,r;
-      const group=rand();
-      if(group<.11){
-        a=rand()*TAU;r=Math.max(0,.075+normal()*.042);
-      }else if(group<.64){
-        const ring=Math.min(rings-1,Math.floor(rand()*rings));
-        const count=order+ring*3;
-        const lobe=Math.floor(rand()*count);
-        const mid=TAU*lobe/count+ring*.24;
-        const u=(rand()-.5)*2;
-        const stretch=TAU/count*.30;
-        a=mid+stretch*u+normal()*.019;
-        const center=rings===1?.43:.29+ring*.37/Math.max(1,rings-1);
-        r=center+.070*Math.cos(u*Math.PI*.72)+normal()*(rings===1?.034:.024);
-      }else if(group<.80){
-        const n=order+2;
-        a=rand()*TAU;
-        const gate=.45+.55*Math.cos(n*a+.8);
-        if(rand()>gate){a+=TAU/n*.46}
-        r=.69+.034*Math.cos(n*a+.45)+normal()*.020;
-      }else if(group<.95){
-        a=rand()*TAU;
-        r=.88+.035*Math.cos(order*a+.4)+normal()*.026;
-      }else{
-        a=rand()*TAU;r=Math.sqrt(rand())*.97;
+      for(let attempt=0;attempt<65;attempt++){
+        a=rand()*TAU;r=Math.sqrt(rand())*.99;
+        const warp=.048*Math.sin(3*a+offset)+.026*Math.cos(7*a-.8)+.018*Math.sin(2*a+2);
+        const radial=r+warp;
+        const angular=.5+.5*Math.cos(order*a+2.9*r+.75*Math.sin(3*a+offset)+.38*Math.cos(7*a));
+        const lobe=gauss(radial-(.35+.065*Math.sin(order*a+offset)),.085)*(.20+.80*angular**1.7);
+        const middle=gauss(radial-.64,.075)*(.42+.58*(.5+.5*Math.cos((order+2)*a-3*r+.6)));
+        const rim=gauss(radial-.88,.045)*(.44+.56*(.5+.5*Math.sin(4*a+offset)));
+        const core=gauss(radial-.105,.062)*.62;
+        const extra=rings>1?gauss(radial-.49,.062)*(.5+.5*Math.cos((order+3)*a+4*r))*.24:0;
+        const density=.12+1.5*lobe+.73*middle+.48*rim+core+extra;
+        if(rand()*2.2<density)break;
       }
       out[2*i]=Math.cos(a)*r;out[2*i+1]=Math.sin(a)*r;
     }
@@ -246,13 +238,13 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const unit=Math.max(.85,Math.min(1.25,base/260));
     for(let band=0;band<3;band++){
       g.fillStyle=['#12191e','#1b252c','#23364a'][band];
-      g.globalAlpha=[.73,.54,.35][band]*mix(1,.70,disperse);
+      g.globalAlpha=[.70,.47,.29][band]*mix(1,.70,disperse);
       for(let i=band;i<N;i+=3){
         const a=phase[i],m=motion[i];
         let x=mix(noise[2*i],mix(A[2*i],B[2*i],change),assembly);
         let y=mix(noise[2*i+1],mix(A[2*i+1],B[2*i+1],change),assembly);
-        const r2=x*x+y*y, radial=still?0:(.022*Math.sin(30*r2-angleT)+.013*low+.018*pulse)*m;
-        const vibration=still?0:(.006+.012*pulse)*m;
+        const r2=x*x+y*y, radial=still?0:(.030*Math.sin(30*r2-angleT)+.015*low+.020*pulse)*m;
+        const vibration=still?0:(.009+.014*pulse)*m;
         // A radial wave and fast local jitter: individual grains visibly
         // oscillate around the standing-wave nodes even when the mode holds.
         x=x*(1+radial)+vibration*(Math.sin(a)*highC+Math.cos(a)*high);
