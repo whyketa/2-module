@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Telemortis — прототип 05 / резонанс</title>
+<title>Telemortis — прототип 06 / резонанс и переход</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#171717;background:white;font:16px/1.55 Arial,sans-serif}header,section,footer{padding:clamp(24px,5vw,72px);border-bottom:1px solid #ccc}header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:inherit}main section{min-height:65vh;display:flex;flex-direction:column;justify-content:center;gap:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5.3vw,78px);line-height:1.04;letter-spacing:-.04em}h2{font-size:clamp(30px,4vw,56px);line-height:1.1;letter-spacing:-.03em}h3{font-size:22px;line-height:1.2}p{max-width:65ch}.small,small{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}.stack{display:grid;gap:20px}.placeholder{border:1px dashed #888;background:#f5f5f5;min-height:300px;display:grid;place-items:center;padding:24px;text-align:center;color:#555}.placeholder span{max-width:35ch}.button,button{display:inline-block;width:fit-content;padding:12px 18px;font:inherit;color:#171717;background:white;border:1px solid #171717;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:default}input,select{font:inherit;padding:10px;border:1px solid #aaa;width:100%;background:white;color:inherit}input[type=range]{padding:0;accent-color:#222}label{display:grid;gap:6px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.steps article{border-top:1px solid #999;padding-top:16px;display:grid;gap:12px}.steps .placeholder{min-height:160px}.demo{border:1px solid #aaa;padding:clamp(16px,4vw,40px);display:grid;gap:18px}.readout{min-height:110px;border:1px solid #ccc;padding:18px;display:grid;gap:8px}.signal{width:100%;height:90px;display:block}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.notice{border-left:2px solid #aaa;padding-left:16px}.quiet{min-height:55vh;text-align:center;align-items:center}details{border-bottom:1px solid #ccc;padding:14px 0}summary{cursor:pointer;font-weight:bold}details p{padding:12px 0}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}[hidden]{display:none!important}:focus-visible{outline:2px solid #333;outline-offset:3px}@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}.placeholder{min-height:210px}main section{min-height:auto;padding-block:64px}nav{gap:12px}header{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -58,12 +58,53 @@
 }
 @media(prefers-reduced-motion:reduce){.hero{height:auto}.hero-stage{position:relative;top:0}.hero-orbit{transform:none!important}}
 </style>
+<style>
+/* V6: one uninterrupted pinned stage, dust behind the incoming cards. */
+.hero{height:255vh}
+.hero-stage{--hero-fade:1;--hero-rise:0px;--dust:0;--cards:0;--c1:0;--c2:0;--c3:0;--c4:0;--c5:0}
+.hero-intro{position:absolute;inset:0;z-index:1;isolation:isolate}
+.hero-orbit{z-index:1}
+.hero-copy,.hero-brand{z-index:3}
+.principle-anchor.signal-section{position:absolute;top:auto;bottom:calc(100svh - 62px);height:1px;width:1px;scroll-margin-top:62px;pointer-events:none}
+.hero-stage .signal-stage{position:absolute;inset:0;height:100%;min-height:0;background:transparent;z-index:4;pointer-events:none;isolation:auto;overflow:visible;opacity:var(--cards)}
+.hero-stage .signal-stage .float,.hero-stage .signal-core{border:0;background:#f8f9fb;box-shadow:0 12px 50px #122c5220;opacity:var(--item);transform:translateY(calc((1 - var(--item))*220px));will-change:transform,opacity;pointer-events:none}
+.hero-stage .signal-core{--item:var(--c1);width:min(43%,650px);padding:clamp(24px,3.8vw,60px);text-align:left;z-index:4}
+.hero-stage .signal-core .stack{justify-items:start;gap:20px}
+.hero-stage .signal-core h2{font-size:clamp(30px,3.7vw,62px)}
+.hero-stage #field{display:none}
+.hero-stage .float{width:clamp(100px,19vw,300px);aspect-ratio:1.45;z-index:3}
+.hero-stage .float.loaded{background-color:#eceef1}
+.hero-stage .f1{--item:var(--c2);left:5%;top:10%}
+.hero-stage .f2{--item:var(--c3);right:5%;top:7%}
+.hero-stage .f3{--item:var(--c4);left:7%;bottom:8%}
+.hero-stage .f4{--item:var(--c5);right:4%;bottom:10%}
+.hero-stage .float span{align-self:end;justify-self:start;margin:8px;background:#fff;padding:6px 10px;color:#222;text-align:left}
+.hero-stage .float.loaded span{visibility:visible}
+@media(max-width:720px){
+.hero{height:250vh}
+.hero-stage{height:100svh;min-height:650px}
+.principle-anchor.signal-section{bottom:100svh;scroll-margin-top:0}
+.hero-stage .signal-core{width:calc(100% - 2*var(--pad));align-self:start;margin-top:8%;padding:20px}
+.hero-stage .signal-core .stack{gap:12px}
+.hero-stage .signal-core h2{font-size:clamp(27px,6.2vw,40px)}
+.hero-stage .signal-core p{font-size:14px}
+.hero-stage .float{width:40%;aspect-ratio:1.65}
+.hero-stage .f1{left:8%;top:49%}.hero-stage .f2{right:8%;top:49%}
+.hero-stage .f3{left:8%;bottom:5%}.hero-stage .f4{right:8%;bottom:5%}
+}
+@media(prefers-reduced-motion:reduce){
+.hero{height:auto}.hero-stage{height:auto;min-height:0;overflow:visible;position:relative;top:0}
+.hero-intro{position:relative;height:100svh;min-height:650px}
+.principle-anchor.signal-section{top:100svh;bottom:auto}
+.hero-stage .signal-stage{position:relative;inset:auto;height:auto;min-height:720px;opacity:1;overflow:hidden}
+.hero-stage .signal-stage .float,.hero-stage .signal-core{opacity:1;transform:none!important}
+}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Как проходит сеанс</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться ↗</button></nav></header>
 <main>
-<section class="hero" id="top"><div class="hero-stage"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для связи<br>с теми, кто ушёл из жизни</h1><p class="hero-explanation">Приёмник находит знакомый голос среди множества других благодаря резонансу — совпадению колебаний.</p></div><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div class="resonance-caption"><span class="caption-dot" aria-hidden="true"></span> Резонанс <span class="caption-divider">/</span> Визуализация колебаний</div><div aria-hidden="true" class="hero-brand">Telemortis</div><div class="hero-scroll small">Листайте ↓</div></div></section>
-<section class="signal-section" id="principle"><div class="signal-stage"><div class="float f1 media" data-src="assets/receiver.webp"><span>Приёмник</span></div><div class="float f2 media" data-src="assets/gateway.webp"><span>Зеркальный шлюз</span></div><div class="float f3 media" data-src="assets/hand.webp"><span>Настройка</span></div><div class="float f4 media" data-src="assets/listening.webp"><span>Сеанс</span></div><div class="signal-core"><canvas aria-hidden="true" id="field"></canvas><div class="stack"><p class="small">01 / Принцип работы</p><h2>Почему именно резонанс?</h2><p>В мире Telemortis все голоса звучат одновременно, накладываясь друг на друга. Приёмник помогает настроиться на колебания одного человека: когда частоты совпадают, сигнал становится сильнее и знакомый голос выделяется из общего шума.</p></div></div></div></section>
+<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для связи<br>с теми, кто ушёл из жизни</h1><p class="hero-explanation">Приёмник находит знакомый голос среди множества других благодаря резонансу — совпадению колебаний.</p></div><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage"><div class="float f1 media" data-src="assets/receiver.webp"><span>Приёмник</span></div><div class="float f2 media" data-src="assets/gateway.webp"><span>Зеркальный шлюз</span></div><div class="float f3 media" data-src="assets/hand.webp"><span>Настройка</span></div><div class="float f4 media" data-src="assets/listening.webp"><span>Сеанс</span></div><div class="signal-core"><canvas aria-hidden="true" id="field"></canvas><div class="stack"><p class="small">01 / Принцип работы</p><h2>Почему именно резонанс?</h2><p>В мире Telemortis все голоса звучат одновременно, накладываясь друг на друга. Приёмник помогает настроиться на колебания одного человека: когда частоты совпадают, сигнал становится сильнее и знакомый голос выделяется из общего шума.</p></div></div></div></div></section>
 <section class="room-text" id="room"><div class="stack"><p class="small">02 / Подготовка к связи</p><h2>Чтобы услышать другого,<br/>приглушите собственный шум.</h2><p>Перед сеансом посетитель проходит через зеркальный шлюз. В нём он сосредотачивается на близком человеке, чтобы настроиться на связь.</p></div></section>
 <section class="session" id="session"><div class="section-heading stack"><p class="small">03 / Порядок действий</p><h2>Как проходит сеанс</h2><p>От входа в комнату до момента, когда вы остаётесь наедине с голосом.</p></div><div class="gallery">
 <article class="shot"><div class="shot-media media" data-src="assets/gateway.webp"><span>01 / Общий план<br/>Человек входит в зеркальный шлюз</span></div><div class="shot-caption"><span>01</span><h3>Пройдите через шлюз</h3><p>Сосредоточьтесь на человеке, которого хотите услышать.</p></div></article>
@@ -93,7 +134,7 @@ function progress(el){const r=el.getBoundingClientRect();return clamp(-r.top/Mat
 const hero=document.querySelector('.hero'), principle=document.querySelector('.signal-section'), floats=[...document.querySelectorAll('.float')], shots=[...document.querySelectorAll('.shot')];
 const field=document.getElementById('field'),ctx=field.getContext('2d');
 function paint(p){const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio,2);if(field.width!==Math.round(w*d)||field.height!==Math.round(h*d)){field.width=Math.round(w*d);field.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);for(let n=0;n<12;n++){ctx.beginPath();ctx.strokeStyle=`rgba(0,0,0,${0.25+(n===5?0.4:0)*(p)})`;for(let x=0;x<=w;x+=3){const u=x/w;const y=h/2+Math.sin(u*19+n*(1-p)*.6)*h*.16+(1-p)*h*.08*Math.sin(u*91+n*4)+(n-5)*3*(1-p);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}}
-let pending=false;function frame(){pending=false;const p=motionOff.matches?0:progress(hero),q=motionOff.matches?.5:progress(principle);if(!motionOff.matches){floats.forEach((f,i)=>{const dir=i%2===0?-1:1;const vert=i<2?-1:1;f.style.transform=`translate(${dir*(q-.3)*innerWidth*.11}px,${vert*(q-.3)*160}px) scale(${1+q*.17})`});shots.forEach(s=>{const r=s.getBoundingClientRect(),t=clamp((innerHeight-r.top)/(innerHeight+r.height));s.querySelector('.shot-media').style.transform=`scale(${1.12-.10*t}) translateY(${(t-.5)*8}px)`});const t=document.querySelector('.ticker');const r=t.getBoundingClientRect();t.style.transform=`translateX(${-clamp((innerHeight-r.top)/(innerHeight+r.height))*t.offsetWidth*.30}px)`}paint(q)}function requestFrame(){if(!pending){pending=true;requestAnimationFrame(frame)}}addEventListener('scroll',requestFrame,{passive:true});addEventListener('resize',requestFrame);motionOff.addEventListener('change',requestFrame);requestFrame();
+let pending=false;function frame(){pending=false;if(!motionOff.matches){shots.forEach(s=>{const r=s.getBoundingClientRect(),t=clamp((innerHeight-r.top)/(innerHeight+r.height));s.querySelector('.shot-media').style.transform=`scale(${1.12-.10*t}) translateY(${(t-.5)*8}px)`});const t=document.querySelector('.ticker');const r=t.getBoundingClientRect();t.style.transform=`translateX(${-clamp((innerHeight-r.top)/(innerHeight+r.height))*t.offsetWidth*.30}px)`}}function requestFrame(){if(!pending){pending=true;requestAnimationFrame(frame)}}addEventListener('scroll',requestFrame,{passive:true});addEventListener('resize',requestFrame);motionOff.addEventListener('change',requestFrame);requestFrame();
 // The gallery accepts consistent renders by file name. Missing files leave a visible placeholder.
 for(const el of document.querySelectorAll('[data-src]')){const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${el.dataset.src}")`;el.classList.add('loaded')};im.src=el.dataset.src}
 
@@ -105,97 +146,132 @@ function closeBooking(){if(!drawer.open||closing)return;closing=true;drawer.clas
 document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener('click',()=>openBooking(button)));$('drawer-close').onclick=closeBooking;drawer.querySelector('[data-dismiss]').onclick=closeBooking;drawer.addEventListener('cancel',e=>{e.preventDefault();closeBooking()});drawer.addEventListener('close',()=>{document.body.classList.remove('drawer-lock');drawer.classList.remove('is-open')});
 </script>
 <script>
-/* Continuous interference study: circular standing waves, radial ripple
-   and angular modulation. The field disperses as the user scrolls. */
+/* V6: vibrating grains, discrete resonant modes and scroll-driven dispersion.
+   A procedural interpretation of a circular cymatics plate, not a physical simulation. */
 (() => {
   const canvas=document.getElementById('resonance-particles');
-  const g=canvas.getContext('2d',{alpha:true});
-  if(!g)return;
-  const section=canvas.closest('.hero'),stage=canvas.closest('.hero-stage');
+  const g=canvas.getContext('2d',{alpha:true});if(!g)return;
+  const section=canvas.closest('.hero'),stage=canvas.closest('.hero-stage'),cards=stage.querySelector('.signal-stage');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const TAU=Math.PI*2;
-  const clamp01=x=>Math.max(0,Math.min(1,x));
-  const smooth=(a,b,x)=>{const u=clamp01((x-a)/(b-a));return u*u*(3-2*u)};
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u)};
   const mix=(a,b,t)=>a+(b-a)*t;
   let seed=127941;
-  function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
-  const N=innerWidth<720?10000:18000;
-  const particles=Array.from({length:N},()=>{
-    const a=rand()*TAU,r=Math.sqrt(rand()),w=rand(),j=rand()*TAU;
-    return {a,r,w,j,ca:Math.cos(a),sa:Math.sin(a),lobe:Math.sin(5*a),petal:Math.cos(3*a),dx:rand(),dy:rand(),speed:.4+rand()*.6};
-  });
+  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  const normal=()=>Math.sqrt(-2*Math.log(Math.max(.000001,rand())))*Math.cos(TAU*rand());
+  const N=innerWidth<720?7500:15000;
+  const noise=new Float32Array(N*2),phase=new Float32Array(N),motion=new Float32Array(N),dust=new Float32Array(N*2),size=new Float32Array(N);
+  for(let i=0;i<N;i++){
+    const a=rand()*TAU,r=Math.sqrt(rand());
+    noise[2*i]=Math.cos(a)*r;noise[2*i+1]=Math.sin(a)*r;
+    phase[i]=rand()*TAU;motion[i]=.45+rand()*.9;size[i]=.62+rand()*.92;
+    dust[2*i]=rand();dust[2*i+1]=rand();
+  }
+  // The first mode: a dense central ring, five curved petals and a broken
+  // outer ring. Higher modes add more nodes and smaller concentric lobes.
+  function makeMode(order,rings){
+    const out=new Float32Array(N*2);
+    for(let i=0;i<N;i++){
+      let a,r;
+      const group=rand();
+      if(group<.11){
+        a=rand()*TAU;r=Math.max(0,.075+normal()*.042);
+      }else if(group<.64){
+        const ring=Math.min(rings-1,Math.floor(rand()*rings));
+        const count=order+ring*3;
+        const lobe=Math.floor(rand()*count);
+        const mid=TAU*lobe/count+ring*.24;
+        const u=(rand()-.5)*2;
+        const stretch=TAU/count*.30;
+        a=mid+stretch*u+normal()*.019;
+        const center=rings===1?.43:.29+ring*.37/Math.max(1,rings-1);
+        r=center+.070*Math.cos(u*Math.PI*.72)+normal()*(rings===1?.034:.024);
+      }else if(group<.80){
+        const n=order+2;
+        a=rand()*TAU;
+        const gate=.45+.55*Math.cos(n*a+.8);
+        if(rand()>gate){a+=TAU/n*.46}
+        r=.69+.034*Math.cos(n*a+.45)+normal()*.020;
+      }else if(group<.95){
+        a=rand()*TAU;
+        r=.88+.035*Math.cos(order*a+.4)+normal()*.026;
+      }else{
+        a=rand()*TAU;r=Math.sqrt(rand())*.97;
+      }
+      out[2*i]=Math.cos(a)*r;out[2*i+1]=Math.sin(a)*r;
+    }
+    return out;
+  }
+  const modes=[makeMode(5,1),makeMode(7,2),makeMode(9,3),makeMode(6,2)];
   let visible=true,raf=0,previous=0,time=0,scroll=0;
   let oldW=0,oldH=0,oldD=0;
   function draw(now){
     raf=0;if(!visible||document.hidden)return;
     const dt=previous?Math.min((now-previous)/1000,.05):0;previous=now;
-    const isReduced=reduced.matches;
-    if(!isReduced)time+=dt;
+    const still=reduced.matches;
+    if(!still)time+=dt;
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-    const dpr=Math.min(devicePixelRatio||1,1.6);
-    if(w!==oldW||h!==oldH||dpr!==oldD){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);oldW=w;oldH=h;oldD=dpr;}
-    g.setTransform(dpr,0,0,dpr,0,0);
-    g.clearRect(0,0,w,h);
-    const rect=section.getBoundingClientRect(), stageRect=stage.getBoundingClientRect();
+    const dpr=Math.min(devicePixelRatio||1,1.65);
+    if(w!==oldW||h!==oldH||dpr!==oldD){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);oldW=w;oldH=h;oldD=dpr}
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const rect=section.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
     const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
-    const raw=clamp01((stickyTop-rect.top)/Math.max(1,rect.height-stageRect.height));
-    scroll=isReduced?0:mix(scroll,raw,1-Math.exp(-dt*15));
-    const expand=smooth(.03,.76,scroll);
-    const dissolve=smooth(.30,.96,scroll);
-    const fade=1-smooth(.09,.49,scroll);
+    const raw=clamp((stickyTop-rect.top)/Math.max(1,rect.height-stageRect.height));
+    scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*17):1);
+    const expand=smooth(.03,.61,scroll),disperse=smooth(.23,.72,scroll);
+    const fade=1-smooth(.10,.43,scroll);
     stage.style.setProperty('--hero-fade',fade.toFixed(3));
-    stage.style.setProperty('--hero-rise',(-36*expand).toFixed(2)+'px');
-    stage.style.setProperty('--dust',dissolve.toFixed(3));
+    stage.style.setProperty('--hero-rise',(-32*expand).toFixed(2)+'px');
+    stage.style.setProperty('--dust',disperse.toFixed(3));
+    const reveal=still?1:smooth(.48,.66,scroll);
+    stage.style.setProperty('--cards',reveal.toFixed(3));
+    for(let i=1;i<=5;i++){const a=.48+(i-1)*.055;stage.style.setProperty('--c'+i,(still?1:smooth(a,a+.24,scroll)).toFixed(3))}
+    // Visibility for reading order and no clickable invisible elements.
+    cards.style.visibility=reveal>0?'visible':'hidden';
     const mobile=w<=720;
-    const baseRadius=mobile?Math.min(w*.44,h*.235):Math.min(w*.255,h*.355);
-    const cx=mix(w*(mobile?.50:.73),w*.5,expand);
-    const cy=mix(h*(mobile?.58:.42),h*.5,expand);
-    const radius=mix(baseRadius,Math.hypot(w,h)*.50,expand);
-    const t=isReduced?5:time;
-    // The frequency changes continuously: no snap between precomputed shapes.
-    const sweep=.5-.5*Math.cos(t*.20);
-    const k=11+58*sweep;
-    const oscillation=.26*Math.sin(t*1.7);
-    const rippleTime=t*3.4;
-    const endFade=1-.36*smooth(.91,1,scroll);
-    const sizeBase=mobile?.91:.98;
+    const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.255,h*.365);
+    const cx=mix(w*(mobile?.50:.73),w*.5,expand),cy=mix(h*(mobile?.58:.42),h*.5,expand);
+    const radius=mix(base,Math.hypot(w,h)*.54,expand);
+    const t=still?2:time;
+    const period=5.8;
+    const index=Math.floor(t/period)%modes.length;
+    const local=t%period;
+    const A=modes[index],B=modes[(index+1)%modes.length];
+    const change=still?0:smooth(4.5,5.75,local);
+    const pulse=still?0:Math.sin(change*Math.PI);
+    const assembly=still?1:smooth(.05,1.25,t);
+    const low=Math.sin(t*7.5), high=Math.sin(t*19), highC=Math.cos(t*19);
+    const angleT=t*8;
+    const unit=Math.max(.85,Math.min(1.25,base/260));
     for(let band=0;band<3;band++){
-      g.fillStyle=['#18232b','#10171e','#172f52'][band];
+      g.fillStyle=['#12191e','#1b252c','#23364a'][band];
+      g.globalAlpha=[.73,.54,.35][band]*mix(1,.70,disperse);
       for(let i=band;i<N;i+=3){
-        const p=particles[i],a=p.a,r=p.r;
-        // Nested modulated rings with progressively finer angular nodes.
-        const wave=k*r+1.12*p.lobe*r+.72*Math.sin(a*8-r*7)*r+oscillation;
-        const ripple=Math.sin(23*r-rippleTime+.7*p.petal);
-        const radial=(r-.93*Math.sin(wave)/k+.11*Math.sin(2*wave)/k);
-        const harmonic=Math.max(3,k*r*.88+2);
-        const n=Math.floor(harmonic), blend=harmonic-n;
-        const angleWave=mix(Math.sin(n*a+.8*Math.sin(wave*.5)),Math.sin((n+1)*a+.8*Math.sin(wave*.5)),blend);
-        const angle=a-.89*angleWave/Math.max(3,harmonic);
-        const breathing=1+.014*Math.sin(t*1.55);
-        const tremor=(.004+.005*(1-dissolve))*Math.sin(rippleTime*2+p.j);
-        const rr=Math.max(0,radial*breathing+.014*ripple+tremor);
-        const xx=Math.cos(angle)*rr, yy=Math.sin(angle)*rr;
-        const driftX=(p.dx-.5)*w*1.10+Math.sin(t*p.speed+p.j)*12;
-        const driftY=(p.dy-.5)*h*1.10+Math.cos(t*p.speed+p.j)*12;
-        const x=mix(cx+xx*radius,w*.5+driftX,dissolve);
-        const y=mix(cy+yy*radius,h*.5+driftY,dissolve);
-        const edge=1-smooth(.79,1,r);
-        const flicker=.76+.24*ripple;
-        const opacity=mix((.17+.59*p.w)*(.19+.81*edge)*flicker,.10+.29*p.w,dissolve)*endFade;
-        const s=sizeBase*(.55+p.w*.97)*mix(1,.82,dissolve);
-        g.globalAlpha=opacity;g.fillRect(x,y,s,s);
+        const a=phase[i],m=motion[i];
+        let x=mix(noise[2*i],mix(A[2*i],B[2*i],change),assembly);
+        let y=mix(noise[2*i+1],mix(A[2*i+1],B[2*i+1],change),assembly);
+        const r2=x*x+y*y, radial=still?0:(.022*Math.sin(30*r2-angleT)+.013*low+.018*pulse)*m;
+        const vibration=still?0:(.006+.012*pulse)*m;
+        // A radial wave and fast local jitter: individual grains visibly
+        // oscillate around the standing-wave nodes even when the mode holds.
+        x=x*(1+radial)+vibration*(Math.sin(a)*highC+Math.cos(a)*high);
+        y=y*(1+radial)+vibration*Math.cos(a+t*16+m);
+        const freeX=w*(dust[2*i]*1.12-.06)+Math.sin(a+t*.8*m)*8;
+        const freeY=h*(dust[2*i+1]*1.12-.06)+Math.cos(a+t*.65*m)*8;
+        const px=mix(cx+x*radius,freeX,disperse),py=mix(cy+y*radius,freeY,disperse);
+        const s=unit*size[i]*mix(1,.68,disperse);
+        g.fillRect(px,py,s,s);
       }
     }
     g.globalAlpha=1;
-    if(!isReduced)raf=requestAnimationFrame(draw);
+    if(!still)raf=requestAnimationFrame(draw);
   }
   function wake(){if(!raf&&visible&&!document.hidden){previous=0;raf=requestAnimationFrame(draw)}}
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}}).observe(section);
-  addEventListener('resize',wake,{passive:true});
-  addEventListener('scroll',wake,{passive:true});
+  addEventListener('resize',wake,{passive:true});addEventListener('scroll',wake,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else wake()});
-  reduced.addEventListener('change',wake);
-  wake();
+  reduced.addEventListener('change',wake);wake();
 })();
 </script>
 </body>
