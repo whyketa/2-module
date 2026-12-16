@@ -113,8 +113,8 @@
 /* Cursor-responsive light field. Only the gradient layer moves. */
 .hero-stage::before{
   inset:-12%;
-  background:radial-gradient(ellipse at 79% 71%,rgba(15,107,245,.25),transparent 51%),radial-gradient(ellipse at 90% 94%,rgba(65,107,237,.25),transparent 57%),radial-gradient(ellipse at 16% 12%,rgba(15,107,245,.19),transparent 38%);
-  transform:translate3d(var(--light-x,0px),var(--light-y,0px),0);
+  background:radial-gradient(ellipse at var(--flow-x1,79%) var(--flow-y1,71%),rgba(15,107,245,.25),transparent 51%),radial-gradient(ellipse at var(--flow-x2,90%) var(--flow-y2,94%),rgba(65,107,237,.25),transparent 57%),radial-gradient(ellipse at var(--flow-x3,16%) var(--flow-y3,12%),rgba(15,107,245,.19),transparent 38%);
+  transform:none;
 }
 .booking-end{background:linear-gradient(180deg,#efefef,#b9bdc5);overflow:hidden}
 .booking-end::before{
@@ -290,20 +290,20 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         let y=mix(noise[2*i+1],mix(A[2*i+1],B[2*i+1],change),assembly);
         const r2=x*x+y*y;
         // A sparse, intermittent stream connects both fields. No solid line.
-        if(!mobile && i%17===0){
+        if(!mobile && i%10===0){
           const u=(dust[2*i]+(still?0:t*.045*m))%1;
           const cross=(dust[2*i+1]-.5)*2;
           const gap=.5+.5*Math.sin(u*19-t*1.35+.6*Math.sin(u*11+t*.4));
           const breath=.5+.5*Math.sin(t*.85+u*5);
-          const presence=(.10+.90*smooth(.28,.85,gap))*(.28+.72*breath);
+          const presence=(.14+.86*smooth(.22,.80,gap))*(.36+.64*breath);
           const envelope=Math.sin(Math.PI*u);
-          const spread=(35+100*envelope)*cross+22*Math.sin(u*11+t*.7);
+          const spread=(28+76*envelope)*cross+26*Math.sin(u*11+t*.7);
           const bx=mix(upperX,lowerX,u)-spread*.50;
           const by=mix(upperY,lowerY,u)+spread*.86;
           const px=mix(bx,w*(dust[2*i]*1.12-.06),disperse);
           const py=mix(by,h*(dust[2*i+1]*1.12-.06),disperse);
-          g.globalAlpha=bandAlpha*mix(envelope*presence*.58, .48,disperse);
-          const s=unit*size[i]*.80;
+          g.globalAlpha=bandAlpha*mix(envelope*presence*.85, .48,disperse);
+          const s=unit*size[i]*.92;
           g.fillRect(px,py,s,s);
           continue;
         }
@@ -347,7 +347,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
 /* Soft, inertial pointer parallax for the first and final light fields. */
 (() => {
   const enabled=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  for(const el of document.querySelectorAll('.hero-stage,.booking-end')){
+  for(const el of document.querySelectorAll('.booking-end')){
     let x=0,y=0,tx=0,ty=0,raf=0,last=0;
     function frame(now){
       raf=0;
@@ -380,5 +380,45 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   }
 })();
 </script>
-</body>
+<script>
+/* Flowing gradient centers with independent inertia. */
+(() => {
+  const el=document.querySelector('.hero-stage');if(!el)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const base=[[79,71],[90,94],[16,12]],depth=[.88,.54,.48],delay=[185,310,390];
+  const current=base.map(p=>p.slice()),target=base.map(p=>p.slice());
+  let raf=0,last=0;
+  function frame(now){
+    raf=0;const dt=last?Math.min(now-last,50):16.7;last=now;
+    let moving=false;
+    for(let i=0;i<3;i++){
+      const ease=1-Math.exp(-dt/delay[i]);
+      for(let j=0;j<2;j++){
+        current[i][j]+=(target[i][j]-current[i][j])*ease;
+        if(Math.abs(target[i][j]-current[i][j])<.025)current[i][j]=target[i][j];else moving=true;
+      }
+      el.style.setProperty('--flow-x'+(i+1),current[i][0].toFixed(2)+'%');
+      el.style.setProperty('--flow-y'+(i+1),current[i][1].toFixed(2)+'%');
+    }
+    if(moving&&!reduced.matches)raf=requestAnimationFrame(frame);else last=0;
+  }
+  function wake(){if(!raf&&!reduced.matches){last=0;raf=requestAnimationFrame(frame)}}
+  function reset(){
+    for(let i=0;i<3;i++){target[i][0]=base[i][0];target[i][1]=base[i][1]}
+    wake();
+  }
+  el.addEventListener('pointermove',e=>{
+    if(reduced.matches||e.pointerType==='touch')return;
+    const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+    const clamp=v=>Math.max(0,Math.min(1,v));
+    const u=(clamp((e.clientX-r.left)/r.width)+.12)/1.24*100;
+    const v=(clamp((e.clientY-r.top)/r.height)+.12)/1.24*100;
+    for(let i=0;i<3;i++){target[i][0]=base[i][0]+(u-base[i][0])*depth[i];target[i][1]=base[i][1]+(v-base[i][1])*depth[i];}
+    wake();
+  },{passive:true});
+  el.addEventListener('pointerleave',reset,{passive:true});
+  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)reset()}).observe(el);
+  reduced.addEventListener('change',()=>{if(reduced.matches){cancelAnimationFrame(raf);raf=0;last=0;for(let i=0;i<3;i++){current[i]=base[i].slice();target[i]=base[i].slice();el.style.removeProperty('--flow-x'+(i+1));el.style.removeProperty('--flow-y'+(i+1))}}});
+})();
+</script></body>
 </html>
