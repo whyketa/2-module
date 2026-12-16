@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Telemortis — прототип 06.1 / рассеянный резонанс</title>
+<title>Telemortis — прототип 06.2 / Rising Frequency</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#171717;background:white;font:16px/1.55 Arial,sans-serif}header,section,footer{padding:clamp(24px,5vw,72px);border-bottom:1px solid #ccc}header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:inherit}main section{min-height:65vh;display:flex;flex-direction:column;justify-content:center;gap:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5.3vw,78px);line-height:1.04;letter-spacing:-.04em}h2{font-size:clamp(30px,4vw,56px);line-height:1.1;letter-spacing:-.03em}h3{font-size:22px;line-height:1.2}p{max-width:65ch}.small,small{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}.stack{display:grid;gap:20px}.placeholder{border:1px dashed #888;background:#f5f5f5;min-height:300px;display:grid;place-items:center;padding:24px;text-align:center;color:#555}.placeholder span{max-width:35ch}.button,button{display:inline-block;width:fit-content;padding:12px 18px;font:inherit;color:#171717;background:white;border:1px solid #171717;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:default}input,select{font:inherit;padding:10px;border:1px solid #aaa;width:100%;background:white;color:inherit}input[type=range]{padding:0;accent-color:#222}label{display:grid;gap:6px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.steps article{border-top:1px solid #999;padding-top:16px;display:grid;gap:12px}.steps .placeholder{min-height:160px}.demo{border:1px solid #aaa;padding:clamp(16px,4vw,40px);display:grid;gap:18px}.readout{min-height:110px;border:1px solid #ccc;padding:18px;display:grid;gap:8px}.signal{width:100%;height:90px;display:block}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.notice{border-left:2px solid #aaa;padding-left:16px}.quiet{min-height:55vh;text-align:center;align-items:center}details{border-bottom:1px solid #ccc;padding:14px 0}summary{cursor:pointer;font-weight:bold}details p{padding:12px 0}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}[hidden]{display:none!important}:focus-visible{outline:2px solid #333;outline-offset:3px}@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}.placeholder{min-height:210px}main section{min-height:auto;padding-block:64px}nav{gap:12px}header{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -170,32 +170,39 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   }
   // The first mode: a dense central ring, five curved petals and a broken
   // outer ring. Higher modes add more nodes and smaller concentric lobes.
-  // Broad, irregular interference bands. The flower is an emergent density,
-  // not a collection of separate, sharply outlined petals.
-  function makeMode(order,rings){
+  // A continuous family of standing-wave interference fields.
+  // Scatter particles over the disk, sampling the field's intensity.
+  const modes=[];
+  const frequencies=Array.from({length:25},(_,i)=>6+i*1.25);
+  for(const k of frequencies){
     const out=new Float32Array(N*2);
-    const gauss=(x,s)=>Math.exp(-.5*(x/s)**2);
-    const offset=.4+rand()*.65;
+    // Keep sample identities consistent across frequencies using a fixed seed.
+    seed=913773;
     for(let i=0;i<N;i++){
-      let a,r;
-      for(let attempt=0;attempt<65;attempt++){
-        a=rand()*TAU;r=Math.sqrt(rand())*.99;
-        const warp=.048*Math.sin(3*a+offset)+.026*Math.cos(7*a-.8)+.018*Math.sin(2*a+2);
-        const radial=r+warp;
-        const angular=.5+.5*Math.cos(order*a+2.9*r+.75*Math.sin(3*a+offset)+.38*Math.cos(7*a));
-        const lobe=gauss(radial-(.35+.065*Math.sin(order*a+offset)),.085)*(.20+.80*angular**1.7);
-        const middle=gauss(radial-.64,.075)*(.42+.58*(.5+.5*Math.cos((order+2)*a-3*r+.6)));
-        const rim=gauss(radial-.88,.045)*(.44+.56*(.5+.5*Math.sin(4*a+offset)));
-        const core=gauss(radial-.105,.062)*.62;
-        const extra=rings>1?gauss(radial-.49,.062)*(.5+.5*Math.cos((order+3)*a+4*r))*.24:0;
-        const density=.12+1.5*lobe+.73*middle+.48*rim+core+extra;
-        if(rand()*2.2<density)break;
+      const a=rand()*TAU,r=Math.sqrt(rand())*.96;
+      const theta=a+.065*Math.sin(3*a+1.1)*r;
+      let x=Math.cos(theta)*r,y=Math.sin(theta)*r;
+      // Standing waves from three directions, plus a circular wave.
+      // Move grains toward local interference ridges, not predefined shapes.
+      const strength=.15+.85*rand();
+      for(let j=0;j<12;j++){
+        const rr=Math.max(.035,Math.hypot(x,y));
+        const u=k*x+.45*Math.sin(k*y*.32);
+        const v=k*(-.5*x+.8660254*y)+.35;
+        const z=k*(-.5*x-.8660254*y)-.42;
+        const radial=k*rr*1.12+.55;
+        const f=Math.cos(u)+Math.cos(v)+Math.cos(z)+1.55*Math.cos(radial);
+        const gx=-Math.sin(u)+.5*(Math.sin(v)+Math.sin(z))-1.736*Math.sin(radial)*x/rr;
+        const gy=.8660254*(Math.sin(z)-Math.sin(v))-1.736*Math.sin(radial)*y/rr;
+        const step=.065/k*strength*Math.tanh(f*1.3);
+        x+=gx*step;y+=gy*step;
+        const len=Math.hypot(x,y);if(len>.98){x*=.98/len;y*=.98/len;}
       }
-      out[2*i]=Math.cos(a)*r;out[2*i+1]=Math.sin(a)*r;
+      const spread=.009+.018*(1-strength);
+      out[2*i]=x+normal()*spread;out[2*i+1]=y+normal()*spread;
     }
-    return out;
+    modes.push(out);
   }
-  const modes=[makeMode(5,1),makeMode(7,2),makeMode(9,3),makeMode(6,2)];
   let visible=true,raf=0,previous=0,time=0,scroll=0;
   let oldW=0,oldH=0,oldD=0;
   function draw(now){
@@ -226,12 +233,13 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const cx=mix(w*(mobile?.50:.73),w*.5,expand),cy=mix(h*(mobile?.58:.42),h*.5,expand);
     const radius=mix(base,Math.hypot(w,h)*.54,expand);
     const t=still?2:time;
-    const period=5.8;
-    const index=Math.floor(t/period)%modes.length;
-    const local=t%period;
-    const A=modes[index],B=modes[(index+1)%modes.length];
-    const change=still?0:smooth(4.5,5.75,local);
-    const pulse=still?0:Math.sin(change*Math.PI);
+    const cycle=t%32;
+    const rise=cycle<27?cycle/27:1-(cycle-27)/5;
+    const position=still?5:rise*(modes.length-1);
+    const index=Math.min(modes.length-2,Math.floor(position));
+    const A=modes[index],B=modes[index+1];
+    const change=position-index;
+    const pulse=.2+.8*Math.abs(Math.sin(t*2.7));
     const assembly=still?1:smooth(.05,1.25,t);
     const low=Math.sin(t*7.5), high=Math.sin(t*19), highC=Math.cos(t*19);
     const angleT=t*8;
