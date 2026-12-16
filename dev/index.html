@@ -247,8 +247,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
     const raw=clamp((stickyTop-rect.top)/Math.max(1,rect.height-stageRect.height));
     scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*17):1);
-    const lift=smooth(0,.27,scroll),expand=smooth(.24,.69,scroll),disperse=smooth(.35,.76,scroll);
-    const fade=1-smooth(.06,.30,scroll);
+    const expand=smooth(.03,.61,scroll),disperse=smooth(.23,.72,scroll);
+    const fade=1-smooth(.10,.43,scroll);
     stage.style.setProperty('--hero-fade',fade.toFixed(3));
     stage.style.setProperty('--hero-rise',(-32*expand).toFixed(2)+'px');
     stage.style.setProperty('--dust',disperse.toFixed(3));
@@ -258,8 +258,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     // Visibility for reading order and no clickable invisible elements.
     cards.style.visibility=reveal>0?'visible':'hidden';
     const mobile=w<=720;
-    const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
-    const cx=mix(w*(mobile?.50:still?.73:.82),w*.5,lift),cy=mix(h*(mobile?.58:still?.47:.91),h*.50,lift);
+    const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.255,h*.365);
+    const cx=mix(w*(mobile?.50:.73),w*.5,expand),cy=mix(h*(mobile?.58:.42),h*.5,expand);
     const radius=mix(base,Math.hypot(w,h)*.54,expand);
     const t=still?2:time;
     const cycle=t%32;
