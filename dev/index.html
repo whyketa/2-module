@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Telemortis — прототип 03 / резонанс и запись</title>
+<title>Telemortis — прототип 04 / интерференция</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#171717;background:white;font:16px/1.55 Arial,sans-serif}header,section,footer{padding:clamp(24px,5vw,72px);border-bottom:1px solid #ccc}header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:inherit}main section{min-height:65vh;display:flex;flex-direction:column;justify-content:center;gap:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5.3vw,78px);line-height:1.04;letter-spacing:-.04em}h2{font-size:clamp(30px,4vw,56px);line-height:1.1;letter-spacing:-.03em}h3{font-size:22px;line-height:1.2}p{max-width:65ch}.small,small{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}.stack{display:grid;gap:20px}.placeholder{border:1px dashed #888;background:#f5f5f5;min-height:300px;display:grid;place-items:center;padding:24px;text-align:center;color:#555}.placeholder span{max-width:35ch}.button,button{display:inline-block;width:fit-content;padding:12px 18px;font:inherit;color:#171717;background:white;border:1px solid #171717;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:default}input,select{font:inherit;padding:10px;border:1px solid #aaa;width:100%;background:white;color:inherit}input[type=range]{padding:0;accent-color:#222}label{display:grid;gap:6px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.steps article{border-top:1px solid #999;padding-top:16px;display:grid;gap:12px}.steps .placeholder{min-height:160px}.demo{border:1px solid #aaa;padding:clamp(16px,4vw,40px);display:grid;gap:18px}.readout{min-height:110px;border:1px solid #ccc;padding:18px;display:grid;gap:8px}.signal{width:100%;height:90px;display:block}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.notice{border-left:2px solid #aaa;padding-left:16px}.quiet{min-height:55vh;text-align:center;align-items:center}details{border-bottom:1px solid #ccc;padding:14px 0}summary{cursor:pointer;font-weight:bold}details p{padding:12px 0}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}[hidden]{display:none!important}:focus-visible{outline:2px solid #333;outline-offset:3px}@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}.placeholder{min-height:210px}main section{min-height:auto;padding-block:64px}nav{gap:12px}header{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -17,11 +17,29 @@
 #booking-drawer{margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;position:fixed;inset:0;background:transparent;color:#151515;overflow:hidden}#booking-drawer::backdrop{background:rgba(40,40,44,0);backdrop-filter:blur(0px);transition:background .55s ease,backdrop-filter .55s ease}#booking-drawer.is-open::backdrop{background:rgba(80,80,87,.43);backdrop-filter:blur(17px)}.drawer-shell{height:100%;display:grid;grid-template-columns:1fr minmax(420px,46%);padding:10px;gap:10px}.drawer-left{position:relative;min-width:0;color:white;opacity:0;transition:opacity .4s ease;cursor:pointer;overflow:hidden}.is-open .drawer-left{opacity:1}.drawer-logo{position:absolute;left:var(--pad);top:22px;display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:-.04em}.drawer-logo svg{width:58px}.drawer-question{position:absolute;left:var(--pad);top:48%;max-width:400px;transform:translateY(16px);opacity:0;transition:transform .65s cubic-bezier(.2,.8,.2,1) .18s,opacity .55s ease .18s}.is-open .drawer-question{transform:translateY(0);opacity:1}.drawer-question span{font-size:11px;letter-spacing:.13em}.drawer-question p{font-size:clamp(28px,4vw,60px);font-weight:bold;line-height:.98;letter-spacing:-.055em;margin:10px 0}.drawer-question small{color:white;opacity:.85}.drawer-wordmark{position:absolute;bottom:12px;left:var(--pad);font-weight:bold;font-size:clamp(42px,8vw,130px);letter-spacing:-.085em;line-height:.9;white-space:nowrap}.drawer-panel{background:#fff;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;gap:clamp(18px,3vh,36px);transform:translateX(calc(100% + 24px));transition:transform .65s cubic-bezier(.22,1,.36,1);box-shadow:0 10px 50px #0001}.is-open .drawer-panel{transform:translateX(0)}.drawer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.drawer-index{font-size:11px;letter-spacing:.12em}.drawer-top button{border:0;background:transparent;font-size:32px;line-height:1;padding:2px 6px}.drawer-intro{display:grid;gap:14px}.drawer-intro h2{font-size:clamp(30px,3.8vw,55px)}.drawer-intro p{font-size:14px}.drawer-panel form{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px}.drawer-panel form label{font-size:13px;gap:6px}.drawer-panel form input,.drawer-panel form select{border:0;border-bottom:1px solid #999;padding:9px 0;border-radius:0;min-width:0;font-size:16px}.drawer-panel form button,.drawer-panel form #booking-result{grid-column:1/-1}.drawer-panel form button{justify-self:end;background:#181818;color:white}.drawer-note{margin-top:auto;font-size:12px;color:#666}body.drawer-lock{overflow:hidden}
 @media(max-width:720px){.hero-orbit{z-index:0;top:48%}.booking-end{min-height:65svh}.booking-mark{top:12%;width:57%;opacity:.4}.booking-end .stack{margin-bottom:70px}.drawer-shell{display:block;padding:0}.drawer-left{display:none}.drawer-panel{height:100%;height:100dvh;padding:24px;gap:24px}.drawer-panel form{grid-template-columns:1fr}.drawer-panel form button{justify-self:stretch;width:100%}.drawer-panel form input,.drawer-panel form select{min-height:40px}.drawer-note{margin-top:0}}@media(prefers-reduced-motion:reduce){.resonance-rotation{animation:none}.drawer-panel,.drawer-left,.drawer-question,#booking-drawer::backdrop{transition:none!important}}
 </style>
+<style>
+/* V4: procedural wave interference, inspired by a cymatics study. */
+.hero-stage{background:#f8f8f7}
+.hero-orbit{left:73%;top:41%;width:min(54vw,76vh,760px);aspect-ratio:1;z-index:1;perspective:none;transform:translate(-50%,-50%);pointer-events:none}
+#resonance-particles{display:block;width:100%;height:100%}
+.hero-photo:not(.loaded){display:none}
+.hero-photo.loaded{left:var(--pad);right:auto;top:auto;bottom:29%;width:18%;height:14%;z-index:1;border:0}
+.hero-copy{width:min(45%,650px);top:12%;z-index:3}
+.hero-brand{z-index:3}
+@media(max-width:720px){
+.hero-stage{min-height:780px;height:100svh}
+.hero-copy{width:calc(100% - 2*var(--pad));top:5%}
+.hero-orbit{width:min(92vw,450px);left:50%;top:63%}
+.hero-photo.loaded{bottom:17%;width:26%;height:11%}
+.hero-brand{bottom:4%}
+}
+@media(prefers-reduced-motion:reduce){.hero-orbit{transform:translate(-50%,-50%)!important}}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Как проходит сеанс</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться ↗</button></nav></header>
 <main>
-<section class="hero" id="top"><div class="hero-stage"><div aria-hidden="true" class="hero-orbit"><div class="resonance-rotation"><svg aria-hidden="true" class="resonance-face" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><div class="resonance-depth"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg></div></div></div><div class="hero-copy stack"><p class="small">Дизайн-фикция · вымышленная технология</p><h1>Приёмник для связи с теми, кто ушёл из жизни</h1><p>Настройтесь на знакомый голос среди множества других.</p><a class="button" href="#session">Узнать, как проходит сеанс ↓</a></div><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div><div class="hero-scroll small">Листайте ↓</div></div></section>
+<section class="hero" id="top"><div class="hero-stage"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><p class="small">Дизайн-фикция · вымышленная технология</p><h1>Приёмник для связи с теми, кто ушёл из жизни</h1><p>Настройтесь на знакомый голос среди множества других.</p><a class="button" href="#session">Узнать, как проходит сеанс ↓</a></div><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div><div class="hero-scroll small">Листайте ↓</div></div></section>
 <section class="signal-section" id="principle"><div class="signal-stage"><div class="float f1 media" data-src="assets/receiver.webp"><span>Приёмник</span></div><div class="float f2 media" data-src="assets/gateway.webp"><span>Зеркальный шлюз</span></div><div class="float f3 media" data-src="assets/hand.webp"><span>Настройка</span></div><div class="float f4 media" data-src="assets/listening.webp"><span>Сеанс</span></div><div class="signal-core"><canvas aria-hidden="true" id="field"></canvas><div class="stack"><p class="small">01 / Принцип работы</p><h2>Все голоса звучат одновременно.</h2><p>В мире Telemortis они накладываются друг на друга, образуя общий шум. Чтобы выделить один голос, приёмнику необходимо установить резонанс между двумя людьми.</p></div></div></div></section>
 <section class="room-text" id="room"><div class="stack"><p class="small">02 / Подготовка к связи</p><h2>Чтобы услышать другого,<br/>приглушите собственный шум.</h2><p>Перед сеансом посетитель проходит через зеркальный шлюз. В нём он сосредотачивается на близком человеке, чтобы настроиться на связь.</p></div></section>
 <section class="session" id="session"><div class="section-heading stack"><p class="small">03 / Порядок действий</p><h2>Как проходит сеанс</h2><p>От входа в комнату до момента, когда вы остаётесь наедине с голосом.</p></div><div class="gallery">
@@ -62,6 +80,104 @@ function openBooking(button){if(drawer.open)return;opener=button;closing=false;d
 function finishClose(){clearTimeout(closeTimer);drawer.close();closing=false;document.body.classList.remove('drawer-lock');opener?.focus({preventScroll:true})}
 function closeBooking(){if(!drawer.open||closing)return;closing=true;drawer.classList.remove('is-open');if(motionOff.matches){finishClose();return}closeTimer=setTimeout(finishClose,690)}
 document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener('click',()=>openBooking(button)));$('drawer-close').onclick=closeBooking;drawer.querySelector('[data-dismiss]').onclick=closeBooking;drawer.addEventListener('cancel',e=>{e.preventDefault();closeBooking()});drawer.addEventListener('close',()=>{document.body.classList.remove('drawer-lock');drawer.classList.remove('is-open')});
+</script>
+<script>
+/* Independent Canvas 2D particle system, no external footage or dependency. */
+(() => {
+  const canvas=document.getElementById('resonance-particles');
+  const g=canvas.getContext('2d',{alpha:true});
+  if(!g)return;
+  const section=canvas.closest('.hero');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let seed=127941;
+  function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+  const N=20000, xy=new Float32Array(N*2), weight=new Float32Array(N), jitter=new Float32Array(N);
+  const modes=[0,7.8,11.8,16.3,21.5,28.5,37,47,59];
+  for(let i=0;i<N;i++){
+    const a=rand()*Math.PI*2;
+    const r=Math.sqrt(rand())*(.88+.12*rand());
+    xy[i*2]=r*Math.cos(a);xy[i*2+1]=r*Math.sin(a);
+    weight[i]=rand();jitter[i]=rand()*Math.PI*2;
+  }
+  // Three standing waves meeting at 120 degrees. At increasing frequencies,
+  // particles gather near the interference maxima, with a circular envelope.
+  const patterns=modes.map((k,m)=>{
+    const dest=new Float32Array(xy);
+    if(!k)return dest;
+    for(let i=0;i<N;i++){
+      if(weight[i]<.12)continue;
+      let x=xy[2*i],y=xy[2*i+1];
+      const angle=Math.atan2(y,x);
+      const radial=Math.hypot(x,y);
+      const phase=.35*Math.cos(6*angle)*radial;
+      const step=.24/k;
+      for(let j=0;j<7;j++){
+        const a=k*x+phase;
+        const b=k*(-.5*x+.8660254*y)+phase;
+        const c=k*(-.5*x-.8660254*y)+phase;
+        const sa=Math.sin(a),sb=Math.sin(b),sc=Math.sin(c);
+        x+=step*(-sa+.5*(sb+sc));
+        y+=step*.8660254*(sc-sb);
+      }
+      const spread=.026/(1+m*.22);
+      x+=Math.cos(jitter[i])*spread*(.3+weight[i]);
+      y+=Math.sin(jitter[i])*spread*(.3+weight[i]);
+      const len=Math.hypot(x,y);
+      if(len>1){x/=len;y/=len}
+      dest[2*i]=x;dest[2*i+1]=y;
+    }
+    return dest;
+  });
+  let visible=true, raf=0, last=0, elapsed=0, previous=0;
+  const mix=(a,b,t)=>a+(b-a)*t;
+  function draw(now){
+    raf=0;
+    if(!visible||document.hidden)return;
+    const dt=previous?Math.min(now-previous,80):0;
+    previous=now;
+    elapsed+=dt;
+    if(now-last<30&&!reduced.matches){raf=requestAnimationFrame(draw);return}
+    last=now;
+    const cssW=canvas.clientWidth,cssH=canvas.clientHeight;
+    if(!cssW||!cssH)return;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    const W=Math.round(cssW*dpr),H=Math.round(cssH*dpr);
+    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+    g.setTransform(dpr,0,0,dpr,0,0);
+    g.clearRect(0,0,cssW,cssH);
+    const rect=section.getBoundingClientRect();
+    const scroll=Math.max(0,Math.min(1,-rect.top/Math.max(1,rect.height-innerHeight)));
+    // Continuous progression: noise -> coarse pattern -> fine pattern -> noise.
+    const cycle=(elapsed/1000)%29;
+    let pos=cycle<20?cycle/20*8:8-(cycle-20)/9*8;
+    if(scroll>.02)pos=Math.max(pos,scroll*8);
+    if(reduced.matches)pos=4;
+    const lo=Math.min(8,Math.floor(pos)),hi=Math.min(8,lo+1);
+    let p=pos-lo;p=p*p*(3-2*p);
+    const A=patterns[lo],B=patterns[hi];
+    const radius=Math.min(cssW,cssH)*.46;
+    const cx=cssW*.5,cy=cssH*.5,t=elapsed/1000;
+    const size=Math.max(.55,Math.min(1.05,cssW/560));
+    for(let band=0;band<3;band++){
+      g.fillStyle=['rgba(20,23,25,.23)','rgba(20,23,25,.39)','rgba(20,23,25,.60)'][band];
+      for(let i=band;i<N;i+=3){
+        const x=mix(A[i*2],B[i*2],p),y=mix(A[i*2+1],B[i*2+1],p);
+        const drift=reduced.matches?0:.0027*Math.sin(t*2.6+jitter[i]);
+        const fade=Math.hypot(x,y);
+        if(fade>.92 && weight[i]>(1-fade)*8.5)continue;
+        const s=size*(.55+weight[i]*.95);
+        g.fillRect(cx+(x+drift)*radius,cy+(y+drift*.7)*radius,s,s);
+      }
+    }
+    if(!reduced.matches)raf=requestAnimationFrame(draw);
+  }
+  function wake(){if(!raf&&visible&&!document.hidden){previous=0;raf=requestAnimationFrame(draw)}}
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}}).observe(section);
+  addEventListener('resize',wake,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else wake()});
+  reduced.addEventListener('change',wake);
+  wake();
+})();
 </script>
 </body>
 </html>
