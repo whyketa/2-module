@@ -289,21 +289,32 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         let x=mix(noise[2*i],mix(A[2*i],B[2*i],change),assembly);
         let y=mix(noise[2*i+1],mix(A[2*i+1],B[2*i+1],change),assembly);
         const r2=x*x+y*y;
-        // A sparse, intermittent stream connects both fields. No solid line.
-        if(!mobile && i%10===0){
+        // A broad, rounded S-shaped current connecting the two resonance fields.
+        // Overlapping grain clouds form soft edges, never a drawn line.
+        if(!mobile && i%5===0){
           const u=(dust[2*i]+(still?0:t*.045*m))%1;
+          const v=1-u;
           const cross=(dust[2*i+1]-.5)*2;
+          const envelope=Math.sin(Math.PI*u);
           const gap=.5+.5*Math.sin(u*19-t*1.35+.6*Math.sin(u*11+t*.4));
           const breath=.5+.5*Math.sin(t*.85+u*5);
-          const presence=(.14+.86*smooth(.22,.80,gap))*(.36+.64*breath);
-          const envelope=Math.sin(Math.PI*u);
-          const spread=(28+76*envelope)*cross+26*Math.sin(u*11+t*.7);
-          const bx=mix(upperX,lowerX,u)-spread*.50;
-          const by=mix(upperY,lowerY,u)+spread*.86;
-          const px=mix(bx,w*(dust[2*i]*1.12-.06),disperse);
-          const py=mix(by,h*(dust[2*i+1]*1.12-.06),disperse);
-          g.globalAlpha=bandAlpha*mix(envelope*presence*.85, .48,disperse);
-          const s=unit*size[i]*.92;
+          const presence=(.28+.72*smooth(.18,.84,gap))*(.50+.50*breath);
+          // Cubic centerline: curved departures, a soft horizontal bend in the middle.
+          const c1x=w*.32,c1y=h*.65,c2x=w*.61,c2y=h*.38;
+          const bx=v*v*v*upperX+3*v*v*u*c1x+3*v*u*u*c2x+u*u*u*lowerX;
+          const by=v*v*v*upperY+3*v*v*u*c1y+3*v*u*u*c2y+u*u*u*lowerY;
+          const dx=3*v*v*(c1x-upperX)+6*v*u*(c2x-c1x)+3*u*u*(lowerX-c2x);
+          const dy=3*v*v*(c1y-upperY)+6*v*u*(c2y-c1y)+3*u*u*(lowerY-c2y);
+          const length=Math.hypot(dx,dy)||1;
+          const bend=still?0:Math.min(w,h)*.021*Math.sin(u*10-t*1.1);
+          const width=Math.min(w,h)*(.085+.12*envelope);
+          const offset=cross*width+bend;
+          const nx=-dy/length,ny=dx/length;
+          const edge=1-smooth(.40,1,Math.abs(cross));
+          const px=mix(bx+nx*offset,w*(dust[2*i]*1.12-.06),disperse);
+          const py=mix(by+ny*offset,h*(dust[2*i+1]*1.12-.06),disperse);
+          g.globalAlpha=bandAlpha*mix((.24+.76*envelope)*presence*(.24+.76*edge)*.95,.48,disperse);
+          const s=unit*size[i]*.96;
           g.fillRect(px,py,s,s);
           continue;
         }
