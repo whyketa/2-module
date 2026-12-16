@@ -165,7 +165,7 @@ main #top{scroll-margin-top:0}
 </style>
 <style>
 /* Principle and image sequence: one continuous particle field. */
-.hero{height:740vh}
+.hero{height:840vh}
 .hero-stage{--principle-title:0;--principle-left:0;--principle-right:0;--memory:0}
 .hero-orbit{opacity:1}
 .principle-anchor.signal-section{top:132vh;bottom:auto}
@@ -193,7 +193,7 @@ main #top{scroll-margin-top:0}
 .memory-words{position:absolute;left:50%;top:50%;width:39%;transform:translate(-50%,-50%);text-align:center;z-index:150;font-size:clamp(30px,4.2vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
 .memory-words span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;filter:blur(0px)}
 @media(max-width:720px){
-  .hero{height:630vh}
+  .hero{height:730vh}
   .principle-anchor.signal-section{top:115vh}
   .principle-title{top:28%;width:calc(100% - 2*var(--pad));font-size:clamp(42px,10vw,64px)}
   .principle-copy{width:calc(100% - 2*var(--pad));max-width:390px;font-size:clamp(15px,4vw,18px);line-height:1.4}
@@ -284,6 +284,17 @@ main .session-scene{height:400svh;min-height:0;display:block;padding:0;position:
   .session-panel h3{font-size:clamp(24px,3vw,40px)}
   .session-timeline{display:none}
 }
+</style>
+<style>
+/* The blue light continues across the seam between zones 02 and 03. */
+:root{--service-seam:linear-gradient(90deg,#f1f4f9 0%,#dce8fc 54%,#c6daf9 100%)}
+.hero-stage{--service-handoff:0;--gallery-end:1}
+.hero-stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--service-seam);mask-image:linear-gradient(to bottom,transparent 36%,#000 100%);opacity:var(--service-handoff)}
+.hero-stage .hero-orbit{opacity:calc(.24 + .76 * var(--gallery-end))}
+.memory-stage .memory-frame{opacity:calc(var(--appear) * var(--gallery-end))}
+main .service-scene{position:relative;isolation:isolate;background:#f8f8f7}
+main .service-scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--service-seam);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.68) 34%,transparent 100%)}
+@media(prefers-reduced-motion:reduce){.hero-stage .hero-orbit{opacity:1}.memory-stage .memory-frame{opacity:1}}
 </style>
 </head>
 <body>
@@ -440,8 +451,14 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
     const rect=section.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
     const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
-    const raw=clamp((stickyTop-rect.top)/Math.max(1,rect.height-stageRect.height));
-    scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*17):1);
+    const travel=Math.max(1,rect.height-stageRect.height);
+    const oldTravel=Math.max(1,travel-innerHeight);
+    const split=oldTravel*.65;
+    const distance=clamp((stickyTop-rect.top)/travel)*travel;
+    // Keep the first two circles and explanatory scene at their existing
+    // scroll pace; allocate the extra viewport only to the photo sequence.
+    const raw=distance<=split?distance/oldTravel:.65+.35*clamp((distance-split)/Math.max(1,travel-split));
+    scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*(raw>.64?10:17)):1);
     const expand=smooth(.02,.19,scroll),disperse=smooth(.06,.245,scroll);
     const fade=1-smooth(.07,.22,scroll);
     stage.style.setProperty('--hero-fade',fade.toFixed(3));
@@ -456,6 +473,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
     const memory=still?1:smooth(.65,.705,scroll);
     stage.style.setProperty('--memory',memory.toFixed(3));
+    const handoff=still?1:smooth(.89,1,scroll);
+    stage.style.setProperty('--service-handoff',handoff.toFixed(3));
+    stage.style.setProperty('--gallery-end', (still?1:1-smooth(.94,1,scroll)).toFixed(3));
     cards.style.visibility=still||scroll>.20?'visible':'hidden';
     const q=clamp((scroll-.705)/.295);
     const arrivals=[];
@@ -486,11 +506,16 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       el.style.setProperty('--zoom',zoom.toFixed(3));
       arrivals.push({appear,clear,leave,depth,x:x*w,y:y*h,width:layout.w*zoom,height:layout.h*zoom});
     }
+    // Complementary crossfades: the old phrase melts as the new one arrives.
+    // The overlap lasts most of the transition, without a dark flash or gap.
+    const blends=[.742,.821,.900].map(c=>smooth(c-.035,c+.035,scroll));
+    const weights=[1-blends[0],blends[0]-blends[1],blends[1]-blends[2],blends[2]];
+    const opening=smooth(.648,.704,scroll);
+    const closing=1-smooth(.963,1,scroll);
     for(let i=0;i<galleryWords.length;i++){
-      const start=.669+i*.083,end=start+.115;
-      const alpha=still?(i===0?1:0):smooth(start,start+.033,scroll)*(i===galleryWords.length-1?1:1-smooth(end-.034,end,scroll));
-      galleryWords[i].style.opacity=alpha.toFixed(3);
-      galleryWords[i].style.filter='blur('+((1-alpha)*4).toFixed(2)+'px)';
+      const alpha=still?(i===0?1:0):weights[i]*opening*closing;
+      galleryWords[i].style.opacity=alpha.toFixed(4);
+      galleryWords[i].style.filter='blur('+((1-alpha)*2.5).toFixed(2)+'px)';
     }
     const mobile=w<=720;
     const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
