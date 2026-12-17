@@ -479,7 +479,7 @@ main .guide-scene{background:transparent;position:relative;z-index:6;border:0;pa
 <style>
 /* A continuous progression of the identity's blue light through six cards. */
 .guide-heading h2{font-size:clamp(23px,2.1vw,32px);font-weight:700;line-height:1.13;color:#fff;letter-spacing:-.035em}
-.guide-card{background:radial-gradient(ellipse at var(--glow-x,90%) var(--glow-y,85%),#b6d2fb 0%,#dce9fc 38%,transparent 73%),#fff;color:#171717}
+.guide-card{background:radial-gradient(ellipse at var(--card-light-x,var(--glow-x,90%)) var(--card-light-y,var(--glow-y,85%)),#b6d2fb 0%,#dce9fc 38%,transparent 73%),#fff;color:#171717}
 .guide-row:nth-child(1){--glow-x:96%;--glow-y:90%}
 .guide-row:nth-child(2){--glow-x:5%;--glow-y:100%}
 .guide-row:nth-child(3){--glow-x:100%;--glow-y:46%}
@@ -1033,6 +1033,55 @@ function ticketPdf(jpeg, width, height) {
 }
 
 
+</script>
+<script>
+/* Gentle, local movement of the existing blue glow in each guide card. */
+(() => {
+  const enabled=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const clamp=v=>Math.max(0,Math.min(100,v));
+  for(const card of document.querySelectorAll('.guide-card')){
+    const css=getComputedStyle(card);
+    const bx=parseFloat(css.getPropertyValue('--glow-x'))||0;
+    const by=parseFloat(css.getPropertyValue('--glow-y'))||0;
+    let x=bx,y=by,tx=bx,ty=by,raf=0,last=0;
+    function frame(now){
+      raf=0;
+      const dt=last?Math.min(now-last,50):16.7;
+      last=now;
+      const ease=1-Math.exp(-dt/280);
+      x+=(tx-x)*ease;
+      y+=(ty-y)*ease;
+      const settled=Math.abs(tx-x)+Math.abs(ty-y)<.05;
+      if(settled){x=tx;y=ty;last=0}
+      card.style.setProperty('--card-light-x',x.toFixed(2)+'%');
+      card.style.setProperty('--card-light-y',y.toFixed(2)+'%');
+      if(!settled)raf=requestAnimationFrame(frame);
+    }
+    function wake(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+    card.addEventListener('pointermove',e=>{
+      if(!enabled.matches||e.pointerType==='touch')return;
+      const r=card.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      const px=clamp(100*(e.clientX-r.left)/r.width);
+      const py=clamp(100*(e.clientY-r.top)/r.height);
+      // Preserve the original composition: follow only part of the cursor travel.
+      tx=bx+(px-bx)*.48;
+      ty=by+(py-by)*.48;
+      wake();
+    },{passive:true});
+    function reset(){tx=bx;ty=by;if(enabled.matches)wake()}
+    card.addEventListener('pointerleave',reset,{passive:true});
+    card.addEventListener('pointercancel',reset,{passive:true});
+    enabled.addEventListener('change',()=>{
+      if(!enabled.matches){
+        if(raf)cancelAnimationFrame(raf);
+        raf=last=0;x=tx=bx;y=ty=by;
+        card.style.removeProperty('--card-light-x');
+        card.style.removeProperty('--card-light-y');
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
