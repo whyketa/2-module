@@ -624,6 +624,13 @@ main #visit.information-block{background:#232526}
 #receiver-drawer .receiver-frost{backdrop-filter:blur(1px);background:rgba(80,80,87,.16)}
 </style>
 <style>#receiver-drawer .receiver-frost{backdrop-filter:blur(.35px);background:rgba(80,80,87,.09)}#receiver-drawer #receiver-contact-video{object-fit:contain}</style>
+<style>
+/* The clip is composited on the same living palette, with dust over it. */
+#receiver-drawer .receiver-visual{height:100%;background:radial-gradient(ellipse at 79% 63%,#9fbff3 0%,#d1e2fc 38%,transparent 72%),radial-gradient(ellipse at 8% 12%,#dce8f9,transparent 58%),#f8f8f7}
+#receiver-drawer #receiver-contact-video{opacity:0!important;pointer-events:none}
+#receiver-keyed-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+#receiver-drawer #receiver-hands{z-index:1}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -694,7 +701,7 @@ main #visit.information-block{background:#232526}
 
 <dialog id="receiver-drawer" aria-labelledby="receiver-title">
   <div class="receiver-shell">
-    <div class="receiver-visual" aria-hidden="true"><video id="receiver-contact-video" muted playsinline preload="auto"></video><canvas id="receiver-hands"></canvas></div>
+    <div class="receiver-visual" aria-hidden="true"><video id="receiver-contact-video" muted playsinline preload="auto"></video><canvas id="receiver-keyed-video" aria-hidden="true"></canvas><canvas id="receiver-hands"></canvas></div>
     <div class="receiver-frost" aria-hidden="true"></div>
     <div class="drawer-panel receiver-panel">
       <div class="drawer-top"><button id="receiver-close" type="button" aria-label="Закрыть демонстрацию">×</button></div>
@@ -1371,7 +1378,36 @@ function ticketPdf(jpeg, width, height) {
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   const grains=Array.from({length:N},()=>({a:rand()*TAU,r:Math.sqrt(rand()),phase:rand()*TAU,s:.65+rand()*.85,ring:rand(),scatter:rand()}));
   let target=0,value=0,modeTarget=15,modeValue=15,locked=false,rangeFound=false,hand=0,raf=0,prev=0,ready=false,enterTimer=0,contactAt=0,blend=0,fineProgress=0,videoTarget=0,videoProgress=0;
-  video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=0});
+  const keyed=document.getElementById('receiver-keyed-video');
+  const kg=keyed.getContext('2d',{willReadFrequently:true});
+  let previousFrame=-1,mask=null,queue=null,playing=false,playDenied=false;
+  // Remove only the neutral background connected to the outside of the frame.
+  // This preserves pale skin and cooler vein detail inside the hand silhouette.
+  function paintVideo(){
+    if(!kg||video.readyState<2||video.currentTime===previousFrame)return;
+    const w=640,h=Math.round(w*video.videoHeight/video.videoWidth);
+    if(!h)return;
+    if(keyed.width!==w||keyed.height!==h||!mask){keyed.width=w;keyed.height=h;mask=new Uint8Array(w*h);queue=new Int32Array(w*h)}
+    previousFrame=video.currentTime;
+    kg.clearRect(0,0,w,h);kg.drawImage(video,0,0,w,h);
+    const im=kg.getImageData(0,0,w,h),d=im.data;
+    mask.fill(0);let head=0,tail=0;
+    function add(i){if(mask[i])return;const p=i*4;if(d[p]-d[p+2]>=9)return;mask[i]=1;queue[tail++]=i}
+    for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}
+    for(let y=1;y<h-1;y++){add(y*w);add(y*w+w-1)}
+    while(head<tail){
+      const i=queue[head++],x=i%w;
+      if(x>0)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<w*(h-1))add(i+w);
+    }
+    for(let i=0;i<mask.length;i++)if(mask[i]){const p=i*4;d[p+3]=Math.round(255*clamp((d[p]-d[p+2]+1)/10))}
+    kg.putImageData(im,0,0);
+  }
+  video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=0;previousFrame=-1});
+  function startPlayback(){
+    if(playing||playDenied||!rangeFound||!ready||video.ended||reduced.matches)return;
+    playing=true;
+    video.play().catch(()=>{playing=false;playDenied=true});
+  }
   video.addEventListener('error',()=>{ready=false;});
   video.src='assets/receiver-contact-clean.mp4';
   function frame(now){
@@ -1382,24 +1418,32 @@ function ticketPdf(jpeg, width, height) {
     const p=clamp(value);
     hand+=((rangeFound?1:0)-hand)*(reduced.matches?1:1-Math.exp(-dt/230));
     if(!locked){contactAt=0;blend=Math.max(0,blend-dt/450)}
-    // Fine tuning starts with separated hands; full resonance completes contact.
-    videoTarget=locked?1:rangeFound?fineProgress*.88:0;
-    videoProgress+=(videoTarget-videoProgress)*(reduced.matches?1:1-Math.exp(-dt/170));
-    const timeline=videoProgress;
+    // Start the actual clip at fine tuning; let it play fluidly rather than
+    // repeatedly seeking while the slider moves. Hold contact until resonance.
     if(ready&&Number.isFinite(video.duration)&&video.duration>0){
-      const time=Math.min(Math.max(0,video.duration-.05),timeline*video.duration);
-      if(!video.seeking&&Math.abs(video.currentTime-time)>.045)video.currentTime=time;
-      if(locked&&!video.seeking&&video.currentTime>=video.duration-.25){
-        if(!contactAt)contactAt=now;
-        blend=reduced.matches?1:smooth((now-contactAt-700)/1200);
+      if(rangeFound){
+        startPlayback();
+        if(playDenied||reduced.matches){
+          videoTarget=locked?1:fineProgress*.88;
+          videoProgress+=(videoTarget-videoProgress)*ease;
+          const time=Math.min(video.duration-.05,videoProgress*video.duration);
+          if(!video.seeking&&Math.abs(video.currentTime-time)>.045)video.currentTime=time;
+        }
+        if(locked&&(video.ended||video.currentTime>=video.duration-.25)){
+          if(!contactAt)contactAt=now;
+          blend=reduced.matches?1:smooth((now-contactAt-700)/1200);
+        }
+      }else if(playing||video.currentTime>0){
+        video.pause();playing=false;playDenied=false;video.currentTime=0;videoProgress=0;
       }
-      video.style.opacity=(video.readyState>=2?hand*(1-blend):0).toFixed(3);
-    }else video.style.opacity='0';
+      paintVideo();
+      keyed.style.opacity=(video.readyState>=2?hand*(1-blend):0).toFixed(3);
+    }else keyed.style.opacity='0';
     const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.65),w=r.width,h=r.height;
     if(w>0&&h>0){
       const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
       g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-      const visibility=ready&&video.readyState>=2?1-hand*(1-blend):1;
+      const visibility=ready&&video.readyState>=2?1-.64*hand*(1-blend):1;
       const t=reduced.matches?0:now/1000,sz=Math.min(w*.47,h*.53);
       const m=clamp(modeValue/100)*10,lo=Math.floor(m),f=smooth(m-lo);
       const spread=1.08-.12*p,coherence=.68+.27*p;
@@ -1429,10 +1473,11 @@ function ticketPdf(jpeg, width, height) {
   }
   dialog.addEventListener('resonancechange',e=>{
     target=e.detail.clarity;locked=e.detail.locked;rangeFound=e.detail.rangeFound;modeTarget=e.detail.frequency;fineProgress=e.detail.fineProgress||0;
+    if(dialog.open&&rangeFound)startPlayback();
     if(dialog.open&&!raf){prev=0;raf=requestAnimationFrame(frame)}
     if(dialog.open&&!dialog.classList.contains('visual-ready')&&!enterTimer){enterTimer=setTimeout(()=>{enterTimer=0;if(dialog.open)dialog.classList.add('visual-ready')},reduced.matches?0:520)}
   });
-  dialog.addEventListener('close',()=>{cancelAnimationFrame(raf);clearTimeout(enterTimer);enterTimer=0;raf=prev=0;target=value=hand=fineProgress=videoTarget=videoProgress=0;modeTarget=modeValue=15;locked=rangeFound=false;contactAt=blend=0;dialog.classList.remove('visual-ready');if(ready)video.currentTime=0});
+  dialog.addEventListener('close',()=>{cancelAnimationFrame(raf);clearTimeout(enterTimer);enterTimer=0;raf=prev=0;target=value=hand=fineProgress=videoTarget=videoProgress=0;modeTarget=modeValue=15;locked=rangeFound=false;contactAt=blend=0;dialog.classList.remove('visual-ready');video.pause();playing=false;playDenied=false;previousFrame=-1;keyed.style.opacity='0';if(ready)video.currentTime=0});
 })();
 </script>
 </body>
