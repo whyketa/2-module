@@ -903,7 +903,7 @@ body.resonance-journey #booking-resonance{visibility:hidden}
 .res-portal .intro-line-1{animation:intro-first 21.5s ease-in-out both}
 .res-portal .intro-line-2{animation:intro-second 21.5s ease-in-out both}
 .res-portal .intro-line-3{animation:intro-third 21.5s ease-in-out both}
-.res-portal .intro-line-4{animation:intro-fourth 21.5s ease-in-out both}
+.res-portal .intro-line-4{max-width:940px;width:84%;animation:intro-fourth 21.5s ease-in-out both}
 @keyframes intro-first{0%,1%{opacity:0}4%,17%{opacity:1}20%,100%{opacity:0}}
 @keyframes intro-second{0%,20.5%{opacity:0}23%,32.5%{opacity:1}35%,100%{opacity:0}}
 @keyframes intro-third{0%,35.5%{opacity:0}38.5%,51%{opacity:1}54%,100%{opacity:0}}
@@ -1008,7 +1008,7 @@ body.resonance-journey #demo-open{visibility:hidden;pointer-events:none}
 </div>
 <section id="demo" aria-label="Демонстрация приёмника"><dialog id="receiver-drawer" aria-labelledby="receiver-title" class="immersive-receiver">
  <div class="res-space">
-  <div class="res-intro"><div class="res-portal"><p class="intro-line intro-line-1">Сейчас мы покажем, как происходит настройка приёмника на&nbsp;сеансе.</p><p class="intro-line intro-line-2">Вы попадёте в&nbsp;поток сигналов.</p><p class="intro-line intro-line-3">С&nbsp;помощью регуляторов попробуйте настроить резонанс.</p><p class="intro-line intro-line-4">При удачной настройке вы сможете записать свой голос и&nbsp;услышать его эхо.</p></div></div>
+  <div class="res-intro"><div class="res-portal"><p class="intro-line intro-line-1">Сейчас мы покажем, как происходит настройка приёмника на&nbsp;сеансе.</p><p class="intro-line intro-line-2">Вы попадёте в&nbsp;поток сигналов.</p><p class="intro-line intro-line-3">С&nbsp;помощью регуляторов попробуйте настроить резонанс.</p><p class="intro-line intro-line-4">При удачной настройке вы сможете записать свой голос и&nbsp;услышать его&nbsp;эхо.</p></div></div>
   <canvas id="receiver-hands" aria-hidden="true"></canvas><div id="res-point-tip" aria-hidden="true" hidden></div>
   <div class="res-top"><div><h2 id="receiver-title">Имитация настройки приёмника</h2><span id="mode">Поиск сигнала</span><span id="receiver-percent">00%</span></div><div class="res-actions"><button id="receiver-mute" type="button" aria-pressed="false">Выключить звук</button><button id="receiver-close" type="button" aria-label="Закрыть демонстрацию">×</button></div></div>
   <div class="res-dial res-coarse"><label for="tune">Грубая настройка</label><div class="res-knob"><i></i><input id="tune" aria-label="Грубая настройка" type="range" min="0" max="100" step="1" value="15"></div><output id="coarse-value">15</output></div>
