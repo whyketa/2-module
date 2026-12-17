@@ -506,11 +506,39 @@ main #room.audience-scene::before{display:none}
 @media(max-width:720px){.preparation-content{width:calc(100% - 14px)}}
 @media(prefers-reduced-motion:reduce){.audience-photo{transform:translate(-50%,-50%);opacity:1}.preparation-pointer-light,.preparation-glass{transition:none}}
 </style>
+<style>
+/* Static gallery, then a short pinned reading sequence. */
+.audience-photo{transform:translate(-50%,-50%);opacity:1;will-change:auto}
+.audience-preparation-flow{--shared-preparation-light:radial-gradient(ellipse 75% 47% at 91% 49%,rgba(15,107,245,.29),transparent 100%),radial-gradient(ellipse 62% 35% at 100% 88%,rgba(65,107,237,.18),transparent 100%),radial-gradient(ellipse 60% 35% at 8% 12%,rgba(15,107,245,.14),transparent 100%);background:var(--shared-preparation-light),#f8f8f7;background-size:100% 200svh;background-repeat:no-repeat}
+main #session.preparation-scene .session-pinned{background:var(--shared-preparation-light),#f8f8f7;background-size:100% 200svh;background-position:0 100%;background-repeat:no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ main #session.preparation-scene{height:400svh;min-height:0}
+ main #session.preparation-scene .session-pinned{position:sticky;top:0;height:100svh;min-height:0;display:grid;place-items:center;overflow:hidden}
+ .preparation-scene .session-sphere{position:relative;display:grid;place-items:center}
+ .preparation-content{position:absolute;inset:0;width:100%;height:100%;display:block;text-align:center}
+ .preparation-content h2{position:absolute;left:50%;top:calc(50% - var(--title-rise,0)*29%);width:80%;margin:0;transform:translate(-50%,-50%);font-size:clamp(34px,4.2vw,64px);line-height:1.04}
+ .preparation-lead{position:absolute;left:50%;top:50%;width:72%;max-width:850px;margin:0;font-size:clamp(26px,3vw,46px);line-height:1.15;letter-spacing:-.035em;font-weight:600;opacity:0;transform:translate(-50%,-50%)}
+ .preparation-items{position:absolute;inset:0;display:block;width:100%;text-align:center}
+ .preparation-items>div{position:absolute;left:50%;top:50%;width:65%;max-width:780px;border:0;padding:0;display:grid;justify-items:center;gap:20px;opacity:0;transform:translate(-50%,-50%)}
+ .preparation-items span{font-size:clamp(15px,1.4vw,21px)}
+ .preparation-items p{font-size:clamp(23px,2.7vw,40px);font-weight:500;line-height:1.24;letter-spacing:-.025em}
+}
+@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+ .preparation-scene .session-sphere{height:min(78svh,700px);min-height:0;padding:0}
+ .preparation-content h2{font-size:clamp(26px,6.5vw,36px);width:84%}
+ .preparation-lead{font-size:clamp(23px,5.5vw,32px);width:82%}
+ .preparation-items>div{width:80%;gap:12px}
+ .preparation-items p{font-size:clamp(19px,4.8vw,26px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .preparation-content .preparation-lead,.preparation-items>div{transform:none!important;opacity:1!important}
+}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
 <main>
-<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для связи<br>с теми, кто ушёл из жизни</h1></div><p class="hero-side">Качественная связь<br>с потусторонним миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
+<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1></div><p class="hero-side">Качественная связь<br>с потусторонним миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
 <h2 id="principle-title" class="principle-title">Как это<br>работает?</h2>
 <p class="principle-copy principle-left">Голоса в потустороннем мире никогда не прекращают своё звучание и звучат в вечность, сливаясь в унисон.</p>
 <p class="principle-copy principle-right">Чтобы выстроить диалог, нужно очистить свою ауру от лишнего шума, чтобы иметь возможность слышать нужные волны и смочь резонировать с ними.</p>
@@ -557,11 +585,11 @@ main #room.audience-scene::before{display:none}
     <div class="session-sphere">
       <div class="preparation-content">
         <h2 id="session-title">Памятка перед сеансом</h2>
-        <p class="preparation-lead">Успех резонанса зависит от вашего настроя.</p>
+        <p class="preparation-lead">Успех резонанса зависит от&nbsp;вашего настроя.</p>
         <div class="preparation-items">
-          <div><span>01</span><p>Перед входом в зеркальный шлюз дайте себе время успокоиться и сосредоточиться.</p></div>
-          <div><span>02</span><p>Вспомните человека, которого хотите услышать, и подумайте, о чём хотели бы с ним поговорить.</p></div>
-          <div><span>03</span><p>Не торопитесь. Резонанс может возникнуть не сразу. Иногда для этого требуется несколько сеансов.</p></div>
+          <div><span>01</span><p>Перед входом в&nbsp;зеркальный шлюз дайте себе время успокоиться и&nbsp;сосредоточиться.</p></div>
+          <div><span>02</span><p>Вспомните человека, которого хотите услышать, и&nbsp;подумайте, о&nbsp;чём хотели бы с&nbsp;ним поговорить.</p></div>
+          <div><span>03</span><p>Не торопитесь, резонанс может возникнуть не&nbsp;сразу. Иногда для&nbsp;этого может потребоваться время или несколько сеансов.</p></div>
         </div>
       </div>
     </div>
@@ -1117,12 +1145,10 @@ function ticketPdf(jpeg, width, height) {
 })();
 </script>
 <script>
-/* Bring the audience photographs forward during the visible part of the scroll.
-   The preparation glass covers the entire screen except for its oval opening. */
+/* Scroll-driven, non-overlapping preparation copy; static audience photos. */
 (() => {
   const room=document.getElementById('room'),prep=document.getElementById('session');
   if(!room||!prep)return;
-  const photos=[...room.querySelectorAll('.audience-photo')];
   const pin=prep.querySelector('.session-pinned'),sphere=prep.querySelector('.session-sphere'),glass=prep.querySelector('.preparation-glass');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const pointerEnabled=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -1131,18 +1157,24 @@ function ticketPdf(jpeg, width, height) {
   let raf=0;
   function paint(){
     raf=0;
-    const vh=innerHeight,r=room.getBoundingClientRect();
-    const progress=clamp((vh*.84-r.top)/(vh*1.04));
-    photos.forEach((photo,i)=>{
-      const offset=(i%4)*.06;
-      const t=reduced.matches?1:smooth((progress-offset)/(1-offset));
-      const css=getComputedStyle(photo);
-      const px=parseFloat(css.getPropertyValue('--x'))||50,py=parseFloat(css.getPropertyValue('--y'))||50;
-      photo.style.setProperty('--audience-zoom',(.52+.48*t).toFixed(4));
-      photo.style.setProperty('--audience-photo-alpha',(.18+.82*t).toFixed(4));
-      photo.style.setProperty('--audience-dx',((50-px)*r.width*.003*(1-t)).toFixed(2)+'px');
-      photo.style.setProperty('--audience-dy',((50-py)*r.height*.002*(1-t)).toFixed(2)+'px');
+    const rect=prep.getBoundingClientRect();
+    const progress=clamp(-rect.top/Math.max(1,rect.height-pin.offsetHeight));
+    const title=prep.querySelector('#session-title'),lead=prep.querySelector('.preparation-lead');
+    const notes=[...prep.querySelectorAll('.preparation-items>div')];
+    const rise=reduced.matches?1:smooth((progress-.06)/.15);
+    title.style.setProperty('--title-rise',rise.toFixed(4));
+    const fade=(a,b,c,d)=>smooth((progress-a)/(b-a))*(1-smooth((progress-c)/(d-c)));
+    const leadAlpha=reduced.matches?1:fade(.20,.25,.35,.40);
+    lead.style.opacity=leadAlpha.toFixed(4);
+    lead.style.transform='translate(-50%,calc(-50% + '+((1-leadAlpha)*14).toFixed(2)+'px))';
+    const windows=[[.405,.455,.56,.61],[.615,.665,.77,.82],[.825,.88,1.05,1.1]];
+    notes.forEach((note,i)=>{
+      const alpha=reduced.matches?1:fade(...windows[i]);
+      note.style.opacity=alpha.toFixed(4);
+      note.style.transform='translate(-50%,calc(-50% + '+((1-alpha)*14).toFixed(2)+'px))';
+      if(reduced.matches)note.removeAttribute('aria-hidden');else note.setAttribute('aria-hidden',String(alpha<.01));
     });
+    if(reduced.matches)lead.removeAttribute('aria-hidden');else lead.setAttribute('aria-hidden',String(leadAlpha<.01));
     const p=pin.getBoundingClientRect(),q=sphere.getBoundingClientRect();
     const inset=Math.min(innerWidth<=720?14:Math.max(28,innerWidth*.052),80);
     const l=q.left-p.left+inset,t=q.top-p.top+inset;
