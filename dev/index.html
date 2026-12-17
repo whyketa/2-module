@@ -479,7 +479,7 @@ main .guide-scene{background:transparent;position:relative;z-index:6;border:0;pa
 <style>
 /* A continuous progression of the identity's blue light through six cards. */
 .guide-heading h2{font-size:clamp(23px,2.1vw,32px);font-weight:700;line-height:1.13;color:#fff;letter-spacing:-.035em}
-.guide-card{background:radial-gradient(ellipse at var(--card-light-x,var(--glow-x,90%)) var(--card-light-y,var(--glow-y,85%)),#b6d2fb 0%,#dce9fc 38%,transparent 73%),#fff;color:#171717}
+.guide-card{background:radial-gradient(ellipse at var(--card-light-x,var(--glow-x,90%)) var(--card-light-y,var(--glow-y,85%)),#92bcfa 0%,#c9ddfc 37%,transparent 76%),#fff;color:#171717}
 .guide-row:nth-child(1){--glow-x:96%;--glow-y:90%}
 .guide-row:nth-child(2){--glow-x:5%;--glow-y:100%}
 .guide-row:nth-child(3){--glow-x:100%;--glow-y:46%}
@@ -1048,7 +1048,7 @@ function ticketPdf(jpeg, width, height) {
       raf=0;
       const dt=last?Math.min(now-last,50):16.7;
       last=now;
-      const ease=1-Math.exp(-dt/280);
+      const ease=1-Math.exp(-dt/155);
       x+=(tx-x)*ease;
       y+=(ty-y)*ease;
       const settled=Math.abs(tx-x)+Math.abs(ty-y)<.05;
@@ -1064,9 +1064,9 @@ function ticketPdf(jpeg, width, height) {
       if(!r.width||!r.height)return;
       const px=clamp(100*(e.clientX-r.left)/r.width);
       const py=clamp(100*(e.clientY-r.top)/r.height);
-      // Preserve the original composition: follow only part of the cursor travel.
-      tx=bx+(px-bx)*.48;
-      ty=by+(py-by)*.48;
+      // Preserve the original composition: follow most of the cursor travel with soft inertia.
+      tx=bx+(px-bx)*.92;
+      ty=by+(py-by)*.92;
       wake();
     },{passive:true});
     function reset(){tx=bx;ty=by;if(enabled.matches)wake()}
