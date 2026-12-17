@@ -490,16 +490,21 @@ main #room.audience-scene{background:#f8f8f7}
 main #room.audience-scene::before{display:none}
 </style>
 <style>
-/* One uninterrupted field of blue light across the two consecutive screens. */
+/* Continuous static background; only the preparation screen responds to the pointer. */
 .audience-preparation-flow{position:relative;background:radial-gradient(ellipse 75% 47% at 91% 49%,rgba(15,107,245,.29),transparent 100%),radial-gradient(ellipse 62% 35% at 100% 88%,rgba(65,107,237,.18),transparent 100%),radial-gradient(ellipse 60% 35% at 8% 12%,rgba(15,107,245,.14),transparent 100%),#f8f8f7}
-main #room.audience-scene,main #session.preparation-scene,.preparation-scene .session-pinned{background:transparent}
+main #room.audience-scene,main #session.preparation-scene,.preparation-scene .session-pinned{background:transparent;border:0}
 main #room.audience-scene::before{display:none}
-.audience-photo{transform:translate(-50%,-50%) scale(var(--audience-zoom,1));opacity:var(--audience-photo-alpha,1);will-change:transform,opacity}
-.preparation-scene .session-sphere{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;isolation:auto;overflow:visible}
-.preparation-scene .session-sphere::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:clamp(28px,5.2vw,80px);background:rgba(80,80,87,.43);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;-webkit-mask-composite:xor;opacity:var(--glass-reveal,1);transform:scale(var(--glass-scale,1));pointer-events:none}
+.audience-photo{transform:translate(-50%,-50%) translate(var(--audience-dx,0px),var(--audience-dy,0px)) scale(var(--audience-zoom,1));opacity:var(--audience-photo-alpha,1);will-change:transform,opacity}
+.preparation-scene .session-sphere{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;isolation:auto;overflow:visible;z-index:2}
+.preparation-scene .session-sphere::before{display:none}
 .preparation-content{position:relative;z-index:1}
-@media(max-width:720px){.preparation-scene .session-sphere::before{padding:14px}.preparation-content{width:calc(100% - 14px)}}
-@media(prefers-reduced-motion:reduce){.audience-photo{transform:translate(-50%,-50%);opacity:1}.preparation-scene .session-sphere::before{transform:none;opacity:1}}
+.preparation-pointer-light,.preparation-glass{position:absolute;inset:0;pointer-events:none}
+.preparation-pointer-light{z-index:0;background:radial-gradient(ellipse 65% 58% at var(--prep-x,85%) var(--prep-y,50%),rgba(15,107,245,.24),rgba(15,107,245,.08) 46%,transparent 100%);opacity:var(--prep-alpha,0);transition:opacity .85s ease}
+.preparation-glass{z-index:1;background:rgba(80,80,87,.43);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);opacity:0;transition:opacity .65s ease;visibility:hidden}
+.preparation-glass.is-ready{visibility:visible}
+@media(hover:hover) and (pointer:fine){.preparation-scene .session-pinned:hover .preparation-glass.is-ready{opacity:1}}
+@media(max-width:720px){.preparation-content{width:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.audience-photo{transform:translate(-50%,-50%);opacity:1}.preparation-pointer-light,.preparation-glass{transition:none}}
 </style>
 </head>
 <body>
@@ -547,6 +552,8 @@ main #room.audience-scene::before{display:none}
 </section>
 <section class="session session-scene preparation-scene" id="session" aria-labelledby="session-title">
   <div class="session-pinned">
+    <div class="preparation-pointer-light" aria-hidden="true"></div>
+    <div class="preparation-glass" aria-hidden="true"></div>
     <div class="session-sphere">
       <div class="preparation-content">
         <h2 id="session-title">Памятка перед сеансом</h2>
@@ -1110,33 +1117,71 @@ function ticketPdf(jpeg, width, height) {
 })();
 </script>
 <script>
-/* Scroll brings the photographs forward and reveals only the frosted rim. */
+/* Bring the audience photographs forward during the visible part of the scroll.
+   The preparation glass covers the entire screen except for its oval opening. */
 (() => {
   const room=document.getElementById('room'),prep=document.getElementById('session');
   if(!room||!prep)return;
   const photos=[...room.querySelectorAll('.audience-photo')];
+  const pin=prep.querySelector('.session-pinned'),sphere=prep.querySelector('.session-sphere'),glass=prep.querySelector('.preparation-glass');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const pointerEnabled=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const clamp=x=>Math.max(0,Math.min(1,x));
   const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
   let raf=0;
   function paint(){
     raf=0;
-    const vh=innerHeight;
-    const r=room.getBoundingClientRect(),p=prep.getBoundingClientRect();
-    const progress=clamp((vh-r.top)/(vh*.94));
+    const vh=innerHeight,r=room.getBoundingClientRect();
+    const progress=clamp((vh*.84-r.top)/(vh*1.04));
     photos.forEach((photo,i)=>{
-      const offset=(i%4)*.045;
-      const t=reduced.matches?1:smooth((progress-offset)/(.86-offset));
-      photo.style.setProperty('--audience-zoom',(.78+.22*t).toFixed(4));
-      photo.style.setProperty('--audience-photo-alpha',(.42+.58*t).toFixed(4));
+      const offset=(i%4)*.06;
+      const t=reduced.matches?1:smooth((progress-offset)/(1-offset));
+      const css=getComputedStyle(photo);
+      const px=parseFloat(css.getPropertyValue('--x'))||50,py=parseFloat(css.getPropertyValue('--y'))||50;
+      photo.style.setProperty('--audience-zoom',(.52+.48*t).toFixed(4));
+      photo.style.setProperty('--audience-photo-alpha',(.18+.82*t).toFixed(4));
+      photo.style.setProperty('--audience-dx',((50-px)*r.width*.003*(1-t)).toFixed(2)+'px');
+      photo.style.setProperty('--audience-dy',((50-py)*r.height*.002*(1-t)).toFixed(2)+'px');
     });
-    const glass=reduced.matches?1:smooth((vh*.86-p.top)/(vh*.72));
-    prep.style.setProperty('--glass-reveal',glass.toFixed(4));
-    prep.style.setProperty('--glass-scale',(.96+.04*glass).toFixed(4));
+    const p=pin.getBoundingClientRect(),q=sphere.getBoundingClientRect();
+    const inset=Math.min(innerWidth<=720?14:Math.max(28,innerWidth*.052),80);
+    const l=q.left-p.left+inset,t=q.top-p.top+inset;
+    const w=q.width-2*inset,h=q.height-2*inset;
+    if(w>0&&h>0){
+      const rad=Math.max(0,Math.min(w/2,h/2,(parseFloat(getComputedStyle(sphere).borderTopLeftRadius)||999)-inset));
+      const right=l+w,bottom=t+h;
+      const path='M0 0 H'+p.width+' V'+p.height+' H0 Z M'+(l+rad)+' '+t+' H'+(right-rad)+' A'+rad+' '+rad+' 0 0 1 '+right+' '+(t+rad)+' V'+(bottom-rad)+' A'+rad+' '+rad+' 0 0 1 '+(right-rad)+' '+bottom+' H'+(l+rad)+' A'+rad+' '+rad+' 0 0 1 '+l+' '+(bottom-rad)+' V'+(t+rad)+' A'+rad+' '+rad+' 0 0 1 '+(l+rad)+' '+t+' Z';
+      glass.style.clipPath='path(evenodd, "'+path+'")';
+      glass.classList.add('is-ready');
+    }
   }
   function queue(){if(!raf)raf=requestAnimationFrame(paint)}
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',queue);reduced.addEventListener('change',queue);paint();
+  if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(queue);observer.observe(pin);observer.observe(sphere)}
+  let x=85,y=50,tx=x,ty=y,lightRaf=0,previous=0;
+  function lightFrame(now){
+    lightRaf=0;
+    const dt=previous?Math.min(now-previous,50):16.7;previous=now;
+    const k=1-Math.exp(-dt/180);
+    x+=(tx-x)*k;y+=(ty-y)*k;
+    const moving=Math.abs(tx-x)+Math.abs(ty-y)>.03;
+    if(!moving){x=tx;y=ty;previous=0}
+    pin.style.setProperty('--prep-x',x.toFixed(2)+'%');
+    pin.style.setProperty('--prep-y',y.toFixed(2)+'%');
+    if(moving)lightRaf=requestAnimationFrame(lightFrame);
+  }
+  pin.addEventListener('pointermove',ev=>{
+    if(!pointerEnabled.matches||ev.pointerType==='touch')return;
+    const r=pin.getBoundingClientRect();if(!r.width||!r.height)return;
+    tx=100*clamp((ev.clientX-r.left)/r.width);ty=100*clamp((ev.clientY-r.top)/r.height);
+    pin.style.setProperty('--prep-alpha','1');
+    if(!lightRaf){previous=0;lightRaf=requestAnimationFrame(lightFrame)}
+  },{passive:true});
+  function reset(){pin.style.setProperty('--prep-alpha','0')}
+  pin.addEventListener('pointerleave',reset,{passive:true});
+  pin.addEventListener('pointercancel',reset,{passive:true});
+  pointerEnabled.addEventListener('change',reset);
 })();
 </script>
 </body>
