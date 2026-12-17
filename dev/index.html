@@ -616,6 +616,13 @@ main #visit.information-block{background:#232526}
 .information-block #faq{color:#fff}
 @media(max-width:720px){.information-transition{height:40vh}}
 </style>
+<style>
+#receiver-drawer .receiver-status{font-size:14px}
+#receiver-percent{font-weight:600;font-variant-numeric:tabular-nums;color:#171717}
+.receiver-frequency{margin-top:-7px;color:#535d70;font-variant-numeric:tabular-nums}
+.receiver-slider input:disabled{opacity:.35}
+#receiver-drawer .receiver-frost{backdrop-filter:blur(1px);background:rgba(80,80,87,.16)}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -686,16 +693,16 @@ main #visit.information-block{background:#232526}
 
 <dialog id="receiver-drawer" aria-labelledby="receiver-title">
   <div class="receiver-shell">
-    <div class="receiver-visual" aria-hidden="true"><video id="receiver-contact-video" muted playsinline preload="metadata"></video><canvas id="receiver-hands"></canvas><div class="receiver-visual-caption"><span id="receiver-phase">Поиск сигнала</span><span id="receiver-percent">00%</span></div></div>
+    <div class="receiver-visual" aria-hidden="true"><video id="receiver-contact-video" muted playsinline preload="metadata"></video><canvas id="receiver-hands"></canvas></div>
     <div class="receiver-frost" aria-hidden="true"></div>
     <div class="drawer-panel receiver-panel">
       <div class="drawer-top"><button id="receiver-close" type="button" aria-label="Закрыть демонстрацию">×</button></div>
       <div class="drawer-intro"><h2 id="receiver-title">Настройка приёмника</h2><p>Найдите диапазон, затем настройте частоту точнее.</p></div>
       <div class="receiver-controls">
-        <div class="receiver-status"><strong id="mode">Поиск</strong><small id="frequency"></small></div>
+        <div class="receiver-status"><strong id="mode">Поиск сигнала</strong><span id="receiver-percent">00%</span></div><div class="receiver-frequency"><small id="frequency"></small></div>
         <svg aria-hidden="true" class="signal" preserveAspectRatio="none" viewBox="0 0 600 90"><path d="M0 45 H600" fill="none" id="wave" stroke="#171717" stroke-width="1.5"/></svg>
         <label class="receiver-slider">Грубая настройка <input id="tune" min="0" max="100" step="5" type="range" value="15"/></label>
-        <label class="receiver-slider">Тонкая настройка <input id="fine-tune" min="-5" max="5" step=".1" type="range" value="0"/></label>
+        <label class="receiver-slider">Тонкая настройка <input id="fine-tune" disabled min="-5" max="5" step=".1" type="range" value="0"/></label>
         <div class="readout"><small>Сообщение</small><p aria-live="polite" id="subtitle">Запустите демонстрацию.</p></div>
         <p class="small" id="hint">Найдите частоту с наиболее чистым сигналом.</p>
         <div class="stack" hidden id="question"><label>Обращение (пример, можно изменить)<input id="message" maxlength="120" value="Ты меня слышишь?"/></label></div>
@@ -710,9 +717,26 @@ main #visit.information-block{background:#232526}
 const $=id=>document.getElementById(id);let state='idle';const tune=$('tune'),fine=$('fine-tune');
 const receiver=$('receiver-drawer');let receiverTimer=0,receiverClosing=false;
 function draw(clarity,quiet=false){let d='';for(let x=0;x<=600;x+=2){const y=quiet?45:45+(1-clarity)*(13*Math.sin(x*1.17)+12*Math.cos(x*.41))+clarity*26*Math.sin(x*.045);d+=(x?' L':'M')+x+' '+y.toFixed(2)}$('wave').setAttribute('d',d)}
-function signalVisual(clarity,locked=false){receiver.dispatchEvent(new CustomEvent('resonancechange',{detail:{clarity,locked}}));$('receiver-percent').textContent=String(Math.round(clarity*100)).padStart(2,'0')+'%';$('receiver-phase').textContent=locked?'Резонанс установлен':'Поиск сигнала'}
-function reset(){state='tuning';tune.value=15;fine.value=0;tune.disabled=false;fine.disabled=false;$('question').hidden=true;$('advance').hidden=true;adjust()}
-function adjust(){if(state!=='tuning'&&state!=='locked')return;const v=+tune.value+ +fine.value;const dist=Math.abs(v-63);const clarity=Math.max(0,1-dist/48);const locked=dist<=.45;state=locked?'locked':'tuning';$('frequency').textContent=(96+v*.03).toFixed(3).replace('.',',');$('mode').textContent=locked?'Резонанс установлен':'Поиск сигнала';$('subtitle').textContent=locked?'«Сейчас, я тоже встану в кадр. Подожди меня!»':dist<16?'«Сейчас… я тоже… в кадр…»':v<45?'«На второй путь…»   «…ключи…»   «Сейчас…»':'«Ключи на полке…»   «…путь…»';$('hint').textContent=locked?'Голос выделен. Теперь попробуйте отправить обращение.':dist<7?'Диапазон найден. Используйте тонкую настройку.':dist<16?'Сигнал становится чище.':'Перемещайте регулятор грубой настройки.';$('question').hidden=!locked;$('advance').hidden=!locked;$('advance').textContent='Передать обращение';draw(clarity);signalVisual(locked?1:Math.min(.94,clarity),locked)}
+function signalVisual(clarity,locked=false,rangeFound=false,frequency=15){
+  receiver.dispatchEvent(new CustomEvent('resonancechange',{detail:{clarity,locked,rangeFound,frequency}}));
+  $('receiver-percent').textContent=String(Math.round(clarity*100)).padStart(2,'0')+'%';
+}
+function reset(){state='tuning';tune.value=15;fine.value=0;tune.disabled=false;fine.disabled=true;$('question').hidden=true;$('advance').hidden=true;adjust()}
+function adjust(){
+  if(state!=='tuning'&&state!=='locked')return;
+  const coarse=+tune.value,rangeFound=Math.abs(coarse-63)<=5;
+  if(!rangeFound)fine.value=0;
+  fine.disabled=!rangeFound;
+  const v=coarse+ +fine.value,dist=Math.abs(v-63),locked=rangeFound&&dist<=.45;
+  const clarity=locked?1:rangeFound?.72+.25*Math.max(0,1-dist/8):.69*Math.max(0,1-Math.abs(coarse-63)/48);
+  state=locked?'locked':'tuning';
+  $('frequency').textContent=(96+v*.03).toFixed(3).replace('.',',');
+  $('mode').textContent=locked?'Резонанс установлен':rangeFound?'Тонкая настройка':'Поиск сигнала';
+  $('subtitle').textContent=locked?'«Сейчас, я тоже встану в кадр. Подожди меня!»':dist<16?'«Сейчас… я тоже… в кадр…»':v<45?'«На второй путь…»   «…ключи…»   «Сейчас…»':'«Ключи на полке…»   «…путь…»';
+  $('hint').textContent=locked?'Голос выделен. Теперь попробуйте отправить обращение.':rangeFound?'Диапазон найден. Перейдите к тонкой настройке.':dist<16?'Сигнал становится чище.':'Перемещайте регулятор грубой настройки.';
+  $('question').hidden=!locked;$('advance').hidden=!locked;$('advance').textContent='Передать обращение';
+  draw(clarity);signalVisual(clarity,locked,rangeFound,v);
+}
 $('advance').onclick=()=>{if(state==='waiting'){reset()}else if(state==='locked'){const value=$('message').value.trim();if(!value){$('message').focus();return}state='echo';tune.disabled=true;fine.disabled=true;$('question').hidden=true;$('mode').textContent='Эхо';$('subtitle').textContent='«'+value+'» — ваше обращение';$('hint').textContent='Приёмник вернул пример обращения. Это эхо, а не ответ.';$('advance').textContent='Перейти на приём';draw(.9)}else if(state==='echo'){state='waiting';$('mode').textContent='Приём';$('subtitle').textContent='В эфире тихо…';$('hint').textContent='Ответа пока нет. Можно завершить демонстрацию или попробовать снова.';$('advance').textContent='Попробовать ещё раз';draw(0,true)}};
 tune.addEventListener('input',adjust);fine.addEventListener('input',adjust);
 function openReceiver(){if(receiver.open)return;receiverClosing=false;receiver.showModal();document.body.classList.add('drawer-lock');reset();receiver.querySelector('.receiver-panel').scrollTop=0;void receiver.offsetWidth;requestAnimationFrame(()=>{if(receiver.open&&!receiverClosing)receiver.classList.add('is-open')});$('receiver-close').focus({preventScroll:true})}
@@ -1329,49 +1353,93 @@ function ticketPdf(jpeg, width, height) {
 })();
 </script>
 <script>
-/* A real video is an optional replaceable asset. The final signal graph
-   remains procedural so resonance is still controlled by the sliders. */
+/* Shared visual language: fine vibrating grains form changing resonance
+   patterns during coarse tuning. Real hand footage enters at fine tuning. */
 (() => {
   const dialog=document.getElementById('receiver-drawer'),canvas=document.getElementById('receiver-hands'),video=document.getElementById('receiver-contact-video');
   if(!dialog||!canvas||!video)return;
   const g=canvas.getContext('2d');if(!g)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const nodes=[[-.90,-.20],[-.65,-.67],[-.54,-.84],[-.58,-.35],[-.71,.51],[-.13,.14],[-.08,-.38],[-.03,-.20],[.10,.42],[-.24,.68],[-.19,.86],[.17,.92],[.32,.61],[.45,-.04],[.74,.22],[.81,.11],[.94,.53],[.94,-.79],[.81,-.97]];
-  let target=0,value=0,locked=false,raf=0,prev=0,ready=false,enterTimer=0,contactAt=0,blend=0;
+  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  const mix=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
+  const N=innerWidth<720?3800:12500,COUNT=16;
+  let seed=127941;
+  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  const normal=()=>Math.sqrt(-2*Math.log(Math.max(.000001,rand())))*Math.cos(TAU*rand());
+  const phase=new Float32Array(N),size=new Float32Array(N),noise=new Float32Array(N*2),modes=[];
+  for(let i=0;i<N;i++){const a=rand()*TAU,r=Math.sqrt(rand());noise[2*i]=Math.cos(a)*r;noise[2*i+1]=Math.sin(a)*r;phase[i]=rand()*TAU;size[i]=.55+rand()*.85}
+  for(let m=0;m<COUNT;m++){
+    const out=new Float32Array(N*2),k=5+m*1.6;seed=913773;
+    for(let i=0;i<N;i++){
+      const a=rand()*TAU,r=Math.sqrt(rand())*.96,strength=.15+.85*rand();
+      let x=Math.cos(a)*r,y=Math.sin(a)*r;
+      for(let j=0;j<10;j++){
+        const rr=Math.max(.035,Math.hypot(x,y)),u=k*x+.45*Math.sin(k*y*.32),v=k*(-.5*x+.8660254*y)+.35,z=k*(-.5*x-.8660254*y)-.42,radial=k*rr*1.12+.55;
+        const f=Math.cos(u)+Math.cos(v)+Math.cos(z)+1.55*Math.cos(radial);
+        const gx=-Math.sin(u)+.5*(Math.sin(v)+Math.sin(z))-1.736*Math.sin(radial)*x/rr,gy=.8660254*(Math.sin(z)-Math.sin(v))-1.736*Math.sin(radial)*y/rr;
+        const step=.065/k*strength*Math.tanh(f*1.3);
+        x+=gx*step;y+=gy*step;const len=Math.hypot(x,y);if(len>.98){x*=.98/len;y*=.98/len}
+      }
+      out[2*i]=x+normal()*.015;out[2*i+1]=y+normal()*.015;
+    }
+    modes.push(out);
+  }
+  let target=0,value=0,modeTarget=15,modeValue=15,locked=false,rangeFound=false,hand=0,handTarget=0,raf=0,prev=0,ready=false,enterTimer=0,contactAt=0,blend=0;
   video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=0});
   video.addEventListener('error',()=>{ready=false;});
-  // Supply an original, fixed-camera hand-contact clip at this path.
   video.src='assets/receiver-contact.mp4';
   function frame(now){
     raf=0;if(!dialog.open){prev=0;return}
     const dt=prev?Math.min(now-prev,50):16.7;prev=now;
-    value=reduced.matches?target:value+(target-value)*(1-Math.exp(-dt/320));
-    const p=Math.max(0,Math.min(1,value));
+    const ease=reduced.matches?1:1-Math.exp(-dt/280);
+    value+=(target-value)*ease;modeValue+=(modeTarget-modeValue)*ease;
+    const p=clamp(value);
+    handTarget=rangeFound?1:0;hand+=(handTarget-hand)*ease;
     if(!locked){contactAt=0;blend=Math.max(0,blend-dt/450)}
-    const timeline=locked?p:Math.min(.84,p*.89);
-    if(locked&&p>.985&&(!ready||(!video.seeking&&video.currentTime>=video.duration-.25))){if(!contactAt)contactAt=now;blend=reduced.matches?1:Math.max(0,Math.min(1,(now-contactAt-650)/1100))}
-    const mix=blend*blend*(3-2*blend);
+    // Fine tuning starts with separated hands; full resonance completes contact.
+    const timeline=locked?1:rangeFound?clamp((p-.72)/.25)*.80:0;
     if(ready&&Number.isFinite(video.duration)&&video.duration>0){
       const time=Math.min(Math.max(0,video.duration-.05),timeline*video.duration);
       if(!video.seeking&&Math.abs(video.currentTime-time)>.045)video.currentTime=time;
-      video.style.opacity=(1-mix).toFixed(3);
+      if(locked&&!video.seeking&&video.currentTime>=video.duration-.25){
+        if(!contactAt)contactAt=now;
+        blend=reduced.matches?1:smooth((now-contactAt-700)/1200);
+      }
+      video.style.opacity=(hand*(1-blend)).toFixed(3);
     }else video.style.opacity='0';
-    const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=r.width,h=r.height;
+    const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.65),w=r.width,h=r.height;
     if(w>0&&h>0){
       const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
       g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-      const visibility=mix;
-      const t=reduced.matches?0:now/1000,sz=Math.min(w*.37,h*.39);
-      const pts=nodes.map(([x,y],i)=>[w*.5+(x+(x<0?-1:1)*.23*(1-p)+Math.sin(i*1.9+t*.72)*.022)*sz,h*.5+(y+Math.cos(i*2.7+t*.66)*.018)*sz]);
-      g.globalAlpha=visibility;g.lineWidth=.65;g.strokeStyle='rgba(15,76,185,.48)';
-      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){g.beginPath();g.moveTo(...pts[i]);g.lineTo(...pts[j]);g.stroke()}
-      g.fillStyle='#153ca6';for(let i=0;i<pts.length;i++){g.beginPath();g.arc(...pts[i],i%4===0?4.4:2.8,0,Math.PI*2);g.fill()}
+      const visibility=ready?1-hand*(1-blend):1;
+      const t=reduced.matches?0:now/1000,sz=Math.min(w*.38,h*.47);
+      const m=clamp(modeValue/100)*(COUNT-1),idx=Math.min(COUNT-2,Math.floor(m)),A=modes[idx],B=modes[idx+1],f=m-idx;
+      const coherence=.35+.65*clamp(p/.72);
+      for(let band=0;band<3;band++){
+        g.fillStyle=['#12191e','#1b252c','#23364a'][band];
+        g.globalAlpha=[.64,.45,.28][band]*visibility;
+        for(let i=band;i<N;i+=3){
+          const j=i*2;
+          let x=mix(noise[j],mix(A[j],B[j],f),coherence),y=mix(noise[j+1],mix(A[j+1],B[j+1],f),coherence);
+          const angle=Math.atan2(y,x),edge=smooth((Math.hypot(x,y)-.52)/.48);
+          const fray=edge*(.08*Math.sin(angle*5+t*.44)+.05*Math.cos(angle*9-t*.6));
+          const jitter=.007+.012*(1-p),radial=1+.025*Math.sin(Math.hypot(x,y)*28-t*7);
+          x=x*radial+Math.cos(angle)*fray+jitter*Math.sin(phase[i]+t*19);
+          y=y*radial+Math.sin(angle)*fray+jitter*Math.cos(phase[i]+t*17);
+          const spread=1.10-.17*p;
+          g.fillRect(w*.5+x*sz*spread,h*.5+y*sz*spread,size[i],size[i]);
+        }
+      }
       g.globalAlpha=1;
     }
     raf=requestAnimationFrame(frame);
   }
-  dialog.addEventListener('resonancechange',e=>{target=e.detail.clarity;locked=e.detail.locked;if(dialog.open&&!raf){prev=0;raf=requestAnimationFrame(frame)}if(dialog.open&&!dialog.classList.contains('visual-ready')&&!enterTimer){enterTimer=setTimeout(()=>{enterTimer=0;if(dialog.open)dialog.classList.add('visual-ready')},reduced.matches?0:520)}});
-  dialog.addEventListener('close',()=>{cancelAnimationFrame(raf);clearTimeout(enterTimer);enterTimer=0;raf=prev=0;target=value=0;locked=false;contactAt=blend=0;dialog.classList.remove('visual-ready');if(ready)video.currentTime=0});
+  dialog.addEventListener('resonancechange',e=>{
+    target=e.detail.clarity;locked=e.detail.locked;rangeFound=e.detail.rangeFound;modeTarget=e.detail.frequency;
+    if(dialog.open&&!raf){prev=0;raf=requestAnimationFrame(frame)}
+    if(dialog.open&&!dialog.classList.contains('visual-ready')&&!enterTimer){enterTimer=setTimeout(()=>{enterTimer=0;if(dialog.open)dialog.classList.add('visual-ready')},reduced.matches?0:520)}
+  });
+  dialog.addEventListener('close',()=>{cancelAnimationFrame(raf);clearTimeout(enterTimer);enterTimer=0;raf=prev=0;target=value=hand=handTarget=0;modeTarget=modeValue=15;locked=rangeFound=false;contactAt=blend=0;dialog.classList.remove('visual-ready');if(ready)video.currentTime=0});
 })();
 </script>
 </body>
