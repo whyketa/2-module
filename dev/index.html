@@ -1773,6 +1773,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    cancelResponse();clearTimeout(timer);clearTimeout(promptTimer);clearTimeout(introTimer);introActive=false;space.classList.remove('intro-active');silence();voice.reset();phase='end';render();
    space.querySelector('.res-end').setAttribute('aria-hidden','false');demo.classList.add('session-finished');document.body.classList.add('resonance-journey');unlockScroll();
    space.querySelector('.res-end').setAttribute('tabindex','-1');space.querySelector('.res-end').focus({preventScroll:true});
+   // Re-align after releasing the scroll lock; avoid landing halfway into the quiet screen.
+   requestAnimationFrame(()=>{if(d.open&&phase==='end')demo.scrollIntoView({block:'start',behavior:'instant'})});
  }
  function reset(){
    clearTimeout(timer);clearTimeout(promptTimer);silence();voice.reset();openedAt=performance.now();subtitleStamp=-1;space.classList.remove('dials-ready','captions-ready','meta-ready');document.body.classList.remove('resonance-journey');phase='tuning';muted=false;range=false;clarity=0;lockedAt=0;tune.value=15;fine.value=0;
