@@ -998,8 +998,6 @@ body.resonance-journey .prep-launch{visibility:hidden}
 .prep-tile{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .prep-tile:hover{transform:perspective(1050px) translateY(-4px) scale(.981) rotateX(var(--tile-rx,0deg)) rotateY(var(--tile-ry,0deg));box-shadow:0 12px 30px #00000023}
-  .terms-main dl>div dt,.terms-main dl>div dd,.terms-main>p{transition:color .28s ease}
- #visit .terms-main dl>div:hover dt,#visit .terms-main dl>div:hover dd,#visit .terms-main>p:hover{color:#315f9c}
 }
 #visit .terms-notes,#visit #faq.information-faq{position:relative;z-index:5}
 #visit .terms-notes .session-safety-emphasis{color:inherit;font-weight:700}
@@ -1068,6 +1066,24 @@ body.resonance-journey #demo-launch #demo-open{visibility:hidden;pointer-events:
  .demo-oval{width:142px}
 }
 @media(prefers-reduced-motion:reduce){.demo-oval,.prep-tile::before{transition:none;will-change:auto}}
+</style>
+
+<style>
+/* Receiver-inspired typography: four editorial pairs rather than a ruled table. */
+#visit .terms-main{position:relative;z-index:4;gap:clamp(27px,4.2vh,46px)}
+#visit .terms-main dl{display:grid;gap:clamp(23px,3.5vh,38px)}
+#visit .terms-main dl>div{display:grid;justify-content:initial;align-items:start;gap:7px;padding:0;border:0}
+#visit .terms-main dt{font-size:var(--type-ui);font-weight:400;line-height:1.25;color:#171717}
+#visit .terms-main dd{position:relative;margin:0;font-size:var(--type-card);font-weight:600;line-height:1.1;letter-spacing:-.035em;text-align:left;color:#171717;isolation:isolate}
+#visit .terms-main>p{max-width:48ch;line-height:1.4;color:#171717}
+#visit .terms-main .signal-type-text{opacity:1}
+#visit .terms-main .signal-type-canvas{position:absolute;left:-18px;top:-18px;pointer-events:none;z-index:2;display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #visit .terms-main.signal-type-ready .signal-type-text{opacity:var(--signal-clarity,1)}
+ #visit .terms-main.signal-type-ready .signal-type-canvas{display:block}
+ #visit .terms-main.signal-type-ready:focus-visible{outline:2px solid #232526;outline-offset:14px;border-radius:4px}
+}
+@media(max-width:720px){#visit .terms-main dl{gap:26px}#visit .terms-main{gap:30px}}
 </style>
 </head>
 <body>
@@ -1149,7 +1165,7 @@ body.resonance-journey #demo-launch #demo-open{visibility:hidden;pointer-events:
 </main><footer><a class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><small>Дизайн-фикция создана в&nbsp;рамках учебного проекта. Выполнила Дарина Ломухина.</small></footer>
 
 
-<dialog aria-labelledby="drawer-title" id="booking-drawer"><div class="drawer-shell"><div class="drawer-left" data-dismiss=""><div class="drawer-logo"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><span>Telemortis</span></div><div class="drawer-question"><p>Поможем прикоснуться к&nbsp;неосязаемому</p></div><div class="drawer-wordmark">Telemortis</div></div><div class="drawer-panel"><div class="drawer-top"><button aria-label="Закрыть форму" id="drawer-close" type="button">×</button></div><div class="drawer-intro"><h2 id="drawer-title">На&nbsp;какой день назначим сеанс?</h2><p>Выберите дату и время.</p></div><form class="stack" id="booking-form"><label>Имя<input autocomplete="given-name" maxlength="45" name="name" required=""/></label><label>Фамилия<input autocomplete="family-name" maxlength="60" name="surname" required=""/></label><div class="date-field"><label for="date">Дата сеанса</label><div class="date-control"><input id="date" name="date" required="" type="date"/><button type="button" id="calendar-toggle" aria-label="Открыть календарь" aria-expanded="false" aria-controls="booking-calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="3"/><path d="M8 3v6m8-6v6M4 11h16"/></svg></button></div><div id="booking-calendar" hidden aria-label="Выбор даты"><div class="calendar-head"><button type="button" id="calendar-prev" aria-label="Предыдущий месяц">‹</button><strong id="calendar-month"></strong><button type="button" id="calendar-next" aria-label="Следующий месяц">›</button></div><div class="calendar-grid" id="calendar-days"></div></div></div><div class="time-field"><label for="time">Время (МСК)</label><div class="time-control"><input id="time" type="text" name="time" placeholder="Выберите время" required pattern="(?:10|13|16|19):00" autocomplete="off" title="Выберите время: 10:00, 13:00, 16:00 или 19:00"/><button type="button" id="time-toggle" aria-label="Выбрать время" aria-expanded="false" aria-controls="booking-times"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></button></div><div id="booking-times" hidden aria-label="Выбор времени"><div class="time-grid"><button type="button" data-time="10:00">10:00</button><button type="button" data-time="13:00">13:00</button><button type="button" data-time="16:00">16:00</button><button type="button" data-time="19:00">19:00</button></div></div></div><button type="submit">Записаться на сеанс</button></form><div id="booking-result" hidden role="status" aria-live="polite"><h2 id="booking-success-title" tabindex="-1">Готово!</h2><p id="booking-success-message"></p><p id="booking-reminder">Напомним о&nbsp;записи за&nbsp;сутки.</p></div></div></div></dialog>
+<dialog aria-labelledby="drawer-title" id="booking-drawer"><div class="drawer-shell"><div class="drawer-left" data-dismiss=""><div class="drawer-logo"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><span>Telemortis</span></div><div class="drawer-question"><p>Поможем прикоснуться к&nbsp;неосязаемому</p></div><div class="drawer-wordmark">Telemortis</div></div><div class="drawer-panel"><div class="drawer-top"><button aria-label="Закрыть форму" id="drawer-close" type="button">×</button></div><div class="drawer-intro"><h2 id="drawer-title">На&nbsp;какой день назначим встречу?</h2><p>Выберите дату и время.</p></div><form class="stack" id="booking-form"><label>Имя<input autocomplete="given-name" maxlength="45" name="name" required=""/></label><label>Фамилия<input autocomplete="family-name" maxlength="60" name="surname" required=""/></label><div class="date-field"><label for="date">Дата сеанса</label><div class="date-control"><input id="date" name="date" required="" type="date"/><button type="button" id="calendar-toggle" aria-label="Открыть календарь" aria-expanded="false" aria-controls="booking-calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="3"/><path d="M8 3v6m8-6v6M4 11h16"/></svg></button></div><div id="booking-calendar" hidden aria-label="Выбор даты"><div class="calendar-head"><button type="button" id="calendar-prev" aria-label="Предыдущий месяц">‹</button><strong id="calendar-month"></strong><button type="button" id="calendar-next" aria-label="Следующий месяц">›</button></div><div class="calendar-grid" id="calendar-days"></div></div></div><div class="time-field"><label for="time">Время (МСК)</label><div class="time-control"><input id="time" type="text" name="time" placeholder="Выберите время" required pattern="(?:10|13|16|19):00" autocomplete="off" title="Выберите время: 10:00, 13:00, 16:00 или 19:00"/><button type="button" id="time-toggle" aria-label="Выбрать время" aria-expanded="false" aria-controls="booking-times"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></button></div><div id="booking-times" hidden aria-label="Выбор времени"><div class="time-grid"><button type="button" data-time="10:00">10:00</button><button type="button" data-time="13:00">13:00</button><button type="button" data-time="16:00">16:00</button><button type="button" data-time="19:00">19:00</button></div></div></div><button type="submit">Записаться на сеанс</button></form><div id="booking-result" hidden role="status" aria-live="polite"><h2 id="booking-success-title" tabindex="-1">Готово!</h2><p id="booking-success-message"></p><p id="booking-reminder">Напомним о&nbsp;записи за&nbsp;сутки.</p></div></div></div></dialog>
 <script>
 function createVoiceQuestion(onChange,onReady) {
   const panel = document.querySelector('#voice-question');
@@ -2288,6 +2304,110 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    tile.addEventListener('pointerleave',()=>{tile.style.removeProperty('--tile-rx');tile.style.removeProperty('--tile-ry');tile.style.removeProperty('--glint-alpha');tile.style.removeProperty('--glint-x');tile.style.removeProperty('--glint-y')});
  }
 
+})();
+</script>
+
+<script>
+(()=>{
+ const block=document.querySelector('#visit .terms-main');
+ if(!block||!window.IntersectionObserver||!window.ResizeObserver)return;
+ const media=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ const padding=18, fields=[...block.querySelectorAll('dd')].map(dd=>{
+   const span=document.createElement('span');span.className='signal-type-text';span.textContent=dd.textContent;
+   const canvas=document.createElement('canvas');canvas.className='signal-type-canvas';canvas.setAttribute('aria-hidden','true');
+   dd.replaceChildren(span,canvas);
+   return {dd,span,canvas,ctx:canvas.getContext('2d'),points:[],mix:1};
+ });
+ if(fields.some(f=>!f.ctx))return;
+ const mask=document.createElement('canvas'),mc=mask.getContext('2d',{willReadFrequently:true});
+ if(!mc)return;
+ const random=()=>Math.random(), clamp=x=>Math.max(0,Math.min(1,x)), smooth=x=>x*x*(3-2*x);
+ const gaussian=()=>Math.sqrt(-2*Math.log(Math.max(.00001,random())))*Math.cos(random()*Math.PI*2);
+ let hovering=false,focused=false,observed=false,raf=0,dirty=true,last=0;
+ function build(f){
+   const {dd,span,canvas,ctx}=f,r=dd.getBoundingClientRect(),cs=getComputedStyle(dd),w=Math.ceil(r.width),h=Math.ceil(r.height);
+   if(w<1||h<1)return false;
+   const dpr=Math.min(devicePixelRatio||1,2),cw=w+padding*2,ch=h+padding*2;
+   canvas.style.width=cw+'px';canvas.style.height=ch+'px';canvas.width=Math.ceil(cw*dpr);canvas.height=Math.ceil(ch*dpr);
+   ctx.setTransform(dpr,0,0,dpr,0,0);f.cw=cw;f.ch=ch;
+   mask.width=cw;mask.height=ch;
+   mc.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+   mc.fillStyle='#000';mc.textBaseline='alphabetic';
+   const node=span.firstChild,range=document.createRange(),lines=[];
+   for(let i=0;i<node.length;i++){
+     range.setStart(node,i);range.setEnd(node,i+1);
+     const box=range.getBoundingClientRect();
+     if(!box.width||!box.height)continue;
+     let line=lines[lines.length-1];
+     if(!line||Math.abs(line.y-box.top)>2){line={y:box.top,height:box.height,chars:[]};lines.push(line);}
+     line.chars.push({char:node.textContent[i],x:box.left});
+   }
+   const fm=mc.measureText('Ару');
+   const ascent=fm.fontBoundingBoxAscent||parseFloat(cs.fontSize)*.83,descent=fm.fontBoundingBoxDescent||parseFloat(cs.fontSize)*.2;
+   for(const line of lines){
+     const baseline=line.y-r.top+(line.height+ascent-descent)/2+padding;
+     for(const c of line.chars)mc.fillText(c.char,c.x-r.left+padding,baseline);
+   }
+   const pixels=mc.getImageData(0,0,cw,ch).data,points=[];
+   for(let y=1;y<ch-1;y+=2)for(let x=1;x<cw-1;x+=2){
+     const px=x+(random()<.45?1:0),py=y+(random()<.45?1:0);
+     if(pixels[(py*cw+px)*4+3]<112||random()>.83)continue;
+     const stray=random()<.09,dx=gaussian()*(stray?12:4.7),dy=gaussian()*(stray?7:2.7);
+     points.push({x:px,y:py,dx:Math.max(-17,Math.min(17,dx)),dy:Math.max(-13,Math.min(13,dy)),r:.44+random()*.42,a:.28+random()*.57,phase:random()*Math.PI*2,blue:random()<.22});
+   }
+   f.points=points;
+   return points.length>0;
+ }
+ function redraw(f,now,target){
+   const {ctx,cw,ch,points}=f;
+   if(!cw||!points.length)return;
+   const p=smooth(clamp(f.mix)),ink=smooth(clamp((p-.38)/.62)),spread=1-p;
+   f.dd.style.setProperty('--signal-clarity',(.10+.90*ink).toFixed(3));
+   ctx.clearRect(0,0,cw,ch);
+   if(ink>.998)return;
+   const time=now*.001;
+   for(const point of points){
+     const x=point.x+(point.dx+Math.sin(time*.8+point.phase)*1.5)*spread;
+     const y=point.y+(point.dy+Math.cos(time*.7+point.phase)*.85)*spread;
+     ctx.globalAlpha=point.a*(1-ink);
+     ctx.fillStyle=point.blue?'#526f9b':'#232526';
+     ctx.beginPath();ctx.arc(x,y,point.r,0,Math.PI*2);ctx.fill();
+   }
+   ctx.globalAlpha=1;
+ }
+ function draw(now){
+   raf=0;if(!media.matches||!observed)return;
+   const target=hovering||focused?1:0;
+   if(dirty){dirty=false;const ready=fields.map(build).every(Boolean);
+     if(!ready){block.classList.remove('signal-type-ready');return;}
+     fields.forEach(f=>{f.mix=target;redraw(f,now,target)});block.classList.add('signal-type-ready');
+   }
+   const dt=Math.min(48,last?now-last:16);last=now;
+   let moving=false;
+   for(const f of fields){
+     const speed=target?1/520:1/700;
+     f.mix=target?Math.min(1,f.mix+dt*speed):Math.max(0,f.mix-dt*speed);
+     redraw(f,now,target);
+     if(Math.abs(f.mix-target)>.0001)moving=true;
+   }
+   if(moving||target===0)raf=requestAnimationFrame(draw);else last=0;
+ }
+ function queue(){if(media.matches&&observed&&!raf)raf=requestAnimationFrame(draw)}
+ function activate(){
+   if(media.matches){block.tabIndex=0;dirty=true;queue()}
+   else{block.removeAttribute('tabindex');block.classList.remove('signal-type-ready');if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
+ }
+ block.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;hovering=true;queue()});
+ block.addEventListener('pointerleave',()=>{hovering=false;queue()});
+ block.addEventListener('focusin',()=>{focused=true;queue()});
+ block.addEventListener('focusout',()=>{focused=false;queue()});
+ new IntersectionObserver(entries=>{
+   observed=entries[0].isIntersecting;
+   if(observed){queue()}else{if(raf)cancelAnimationFrame(raf);raf=0;last=0}
+ },{rootMargin:'100px'}).observe(block);
+ new ResizeObserver(()=>{dirty=true;queue()}).observe(block);
+ media.addEventListener('change',activate);
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(activate);
 })();
 </script>
 </body>
