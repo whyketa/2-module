@@ -437,26 +437,26 @@ main .preparation-scene{height:auto;min-height:100svh}
 }
 </style>
 <style>
-/* The white guide sheet rises over the final resonance, then scrolls normally. */
+/* The charcoal guide sheet rises over the final resonance, then scrolls normally. */
 @media(prefers-reduced-motion:no-preference){
  .hero{height:650vh}
  main .guide-scene{margin-top:-100svh}
 }
 main .guide-scene{background:transparent;position:relative;z-index:6;border:0;padding:0;display:block}
-.guide-sheet{position:relative;min-height:100svh;border-radius:32px 32px 0 0;background:#fff;padding:clamp(110px,13vh,150px) var(--pad) 100px;display:grid;grid-template-columns:minmax(0,20%) minmax(0,80%);align-items:start;gap:0;isolation:isolate}
+.guide-sheet{position:relative;min-height:100svh;border-radius:32px 32px 0 0;background:#232526;color:#fff;padding:clamp(110px,13vh,150px) var(--pad) 100px;display:grid;grid-template-columns:minmax(0,20%) minmax(0,80%);align-items:start;gap:0;isolation:isolate}
 .guide-heading{position:sticky;top:calc(var(--nav-height) + 60px);padding-top:90px;padding-right:24px;display:grid;gap:20px;align-content:start}
 .guide-heading h2{font-size:clamp(28px,2.7vw,42px);line-height:1.04;letter-spacing:-.04em}
-.guide-heading p{font-size:clamp(14px,1.1vw,17px);line-height:1.4;max-width:22ch;color:#535d70}
+.guide-heading p{font-size:clamp(14px,1.1vw,17px);line-height:1.4;max-width:24ch;color:#fff;font-weight:700}
 .guide-steps{position:relative;display:grid;gap:0;padding-right:calc(20% / .8);min-width:0}
 .guide-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(90px,10vw,145px) minmax(0,1fr);align-items:center;min-height:clamp(280px,33vh,340px)}
-.guide-card{position:relative;grid-row:1;width:min(100%,300px);min-height:clamp(260px,31vh,320px);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:42px;background:#0f6bf5;color:#fff}
+.guide-card{position:relative;grid-row:1;width:min(100%,300px);min-height:clamp(260px,31vh,320px);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:42px;background:#fff;color:#171717}
 .guide-left .guide-card{grid-column:1;justify-self:end}
 .guide-right .guide-card{grid-column:3;justify-self:start}
 .guide-card h3{font-size:clamp(23px,2.25vw,35px);line-height:1.04;letter-spacing:-.045em}
-.guide-card p{font-size:clamp(14px,1.14vw,17px);line-height:1.35;font-weight:500;max-width:33ch}
-.guide-number{grid-column:2;grid-row:1;position:relative;justify-self:center;display:grid;place-items:center;width:100%;height:100%;color:#171717}
-.guide-number span{position:relative;z-index:1;display:grid;place-items:center;min-width:76px;height:44px;background:white;border-left:1px solid #c9cdd4;border-right:1px solid #c9cdd4;border-radius:50%;font-weight:600;font-size:30px}
-.guide-row:not(:last-child) .guide-number::after{content:"";position:absolute;top:calc(50% + 55px);height:calc(100% - 110px);left:50%;width:1px;background:#d0d5dd}
+.guide-card p{font-size:clamp(14px,1.14vw,17px);line-height:1.35;font-weight:700;max-width:33ch;color:#171717}
+.guide-number{grid-column:2;grid-row:1;position:relative;justify-self:center;display:grid;place-items:center;width:100%;height:100%;color:#fff}
+.guide-number span{position:relative;z-index:1;display:grid;place-items:center;min-width:76px;height:44px;background:#232526;border-left:1px solid #ffffff55;border-right:1px solid #ffffff55;border-radius:50%;font-weight:600;font-size:30px}
+.guide-row:not(:last-child) .guide-number::after{content:"";position:absolute;top:calc(50% + 55px);height:calc(100% - 110px);left:50%;width:1px;background:#ffffff35}
 .hero-stage .hero-orbit{opacity:1}
 @media(max-width:720px){
  @media(prefers-reduced-motion:no-preference){.hero{height:570vh}}
@@ -489,7 +489,7 @@ main .guide-scene{background:transparent;position:relative;z-index:6;border:0;pa
   <div class="guide-sheet">
     <div class="guide-heading">
       <h2 id="gateway-title">Как проходит<br>сеанс</h2>
-      <p>Сеанс проходит в нашем специально оборудованном пространстве.</p>
+      <p>Сеанс проходит в специально оборудованном помещении.</p>
     </div>
     <div class="guide-steps">
       <article class="guide-row guide-left"><div class="guide-card"><h3>Проходим зеркальный шлюз</h3><p>Перед работой с приёмником необходимо пройти через зеркальный шлюз. Он помогает подготовиться к связи.</p></div><div class="guide-number" aria-hidden="true"><span>1</span></div></article>
@@ -667,10 +667,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--hero-fade',fade.toFixed(3));
     stage.style.setProperty('--hero-rise',(-32*expand).toFixed(2)+'px');
     stage.style.setProperty('--dust',disperse.toFixed(3));
-    const dissolveText=still?0:smooth(.49,.61,scroll);
     // Typography appears independently: no clouds pull toward the side copy.
     const windows=[[.23,.35],[.32,.42],[.36,.46]];
-    const textOpacity=windows.map(([a,b])=>still?1:smooth(a,b,scroll)*(1-dissolveText));
+    const textOpacity=windows.map(([a,b])=>still?1:smooth(a,b,scroll));
     stage.style.setProperty('--principle-title',textOpacity[0].toFixed(3));
     stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
