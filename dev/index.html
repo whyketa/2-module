@@ -165,7 +165,7 @@ main #top{scroll-margin-top:0}
 </style>
 <style>
 /* Principle and image sequence: one continuous particle field. */
-.hero{height:940vh}
+.hero{height:840vh}
 .hero-stage{--principle-title:0;--principle-left:0;--principle-right:0;--memory:0}
 .hero-orbit{opacity:1}
 .principle-anchor.signal-section{top:132vh;bottom:auto}
@@ -193,7 +193,7 @@ main #top{scroll-margin-top:0}
 .memory-words{position:absolute;left:50%;top:50%;width:39%;transform:translate(-50%,-50%);text-align:center;z-index:150;font-size:clamp(30px,4.2vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
 .memory-words span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;filter:blur(0px)}
 @media(max-width:720px){
-  .hero{height:830vh}
+  .hero{height:730vh}
   .principle-anchor.signal-section{top:115vh}
   .principle-title{top:28%;width:calc(100% - 2*var(--pad));font-size:clamp(42px,10vw,64px)}
   .principle-copy{width:calc(100% - 2*var(--pad));max-width:390px;font-size:clamp(15px,4vw,18px);line-height:1.4}
@@ -300,45 +300,47 @@ main .service-scene::before{content:"";position:absolute;inset:0;z-index:-1;poin
 .drawer-top{justify-content:flex-end}
 </style>
 <style>
-/* One continuous gallery: the very same images settle around the audience copy. */
-.hero-stage{--audience:0}
-.hero-stage .hero-orbit{opacity:calc(1 - var(--audience))}
+/* Independent audience screen in the normal document flow, not an overlay. */
+.hero-stage .hero-orbit{opacity:calc(.24 + .76 * var(--gallery-end))}
 .hero-stage .memory-stage{z-index:3}
 .hero-stage .memory-words{z-index:150}
-main .hero-stage .audience-scene{position:absolute;inset:0;display:grid;place-items:center;min-height:0;padding:calc(var(--nav-height) + 10px) var(--pad) 24px;z-index:5;isolation:auto;background:transparent;border:0;opacity:var(--audience);pointer-events:none;visibility:hidden}
-main .hero-stage .audience-scene:not([inert]){visibility:visible}
-main .hero-stage .audience-scene[inert]{visibility:visible}
-main .hero-stage .audience-scene::before{display:none}
-.audience-content{width:min(50%,690px);display:grid;justify-items:center;gap:clamp(16px,2.4vh,24px);text-align:center;pointer-events:none}
-.audience-intro{display:grid;gap:7px;justify-items:center}
-.audience-intro h2{font-size:clamp(19px,1.8vw,27px);line-height:1.15;letter-spacing:-.03em}
-.audience-intro p{font-size:clamp(14px,1.12vw,17px);max-width:45ch;line-height:1.3}
-.audience-label{font-size:clamp(16px,1.4vw,21px);font-weight:600;margin-top:8px}
-.audience-list{width:100%;display:grid;gap:6px;pointer-events:auto}
-.audience-scene[inert] .audience-list{pointer-events:none}
-.audience-item{position:relative;font-size:clamp(25px,3.35vw,51px);font-weight:700;letter-spacing:-.055em;line-height:1.02;cursor:default;padding:4px 0;isolation:isolate}
+main .audience-scene{position:relative;display:grid;place-items:center;min-height:100svh;isolation:isolate;overflow:hidden;padding:calc(var(--nav-height) + 10px) var(--pad) 24px}
+.audience-gallery{position:absolute;inset:0;pointer-events:none;z-index:0}
+.audience-photo{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--ratio,1);transform:translate(-50%,-50%);background-color:#dbe0e6}
+.audience-photo-1{--x:12%;--y:32%;--w:13%;--ratio:.8}
+.audience-photo-2{--x:23%;--y:15%;--w:13%}
+.audience-photo-3{--x:6%;--y:70%;--w:9%}
+.audience-photo-4{--x:20%;--y:84%;--w:17%;--ratio:1.55}
+.audience-photo-5{--x:76%;--y:15%;--w:12%}
+.audience-photo-6{--x:88%;--y:32%;--w:13%;--ratio:1.45}
+.audience-photo-7{--x:94%;--y:68%;--w:9%}
+.audience-photo-8{--x:80%;--y:84%;--w:17%;--ratio:1.55}
+.audience-content{position:relative;z-index:1;width:min(64%,920px);display:grid;justify-items:center;gap:24px;text-align:center}
+.audience-content h2{font-size:clamp(16px,1.4vw,21px);line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.audience-list{width:100%;display:grid;gap:5px}
+.audience-item{position:relative;font-size:clamp(24px,3.1vw,48px);font-weight:700;letter-spacing:-.05em;line-height:1.12;cursor:default;padding:4px 0;isolation:isolate;white-space:nowrap}
 .audience-item span{position:relative;z-index:1}
-.audience-rings{position:absolute;z-index:0;top:50%;width:clamp(110px,13vw,200px);height:auto;color:#161616;pointer-events:none;opacity:0;transform:translateY(-50%) scale(.78);transition:opacity .28s,transform .38s cubic-bezier(.2,.8,.2,1)}
-.rings-0{left:-15%;}.rings-1{right:-15%;}
+.audience-rings{position:absolute;z-index:0;top:50%;width:clamp(100px,12vw,185px);height:auto;color:#161616;pointer-events:none;opacity:0;transform:translateY(-50%) scale(.78);transition:opacity .28s,transform .38s cubic-bezier(.2,.8,.2,1)}
+.rings-0{left:-8%}.rings-1{right:-8%}
 .audience-item:hover .audience-rings,.audience-item:focus-visible .audience-rings{opacity:1;transform:translateY(-50%) scale(1)}
 .audience-item:hover .audience-rings g,.audience-item:focus-visible .audience-rings g{animation:ring-breath 2s ease-in-out infinite;transform-origin:center}
 @keyframes ring-breath{50%{transform:scale(1.06,.94)}}
+.session-lead{max-width:29ch;font-size:clamp(13px,1.1vw,16px);line-height:1.35}
 .drawer-panel form button,.drawer-panel form #ticket-download{grid-column:1/-1;justify-self:start}
 .drawer-panel form #ticket-download{font-size:14px}
 @media(max-width:720px){
- .audience-content{width:77%;gap:16px}
- .audience-item{font-size:clamp(22px,6.1vw,36px)}
- .audience-intro h2{font-size:18px}
- .audience-intro p{font-size:13px}
- .audience-rings{width:100px}
- .rings-0{left:-12%}.rings-1{right:-12%}
+ .audience-content{width:100%;gap:16px}
+ .audience-item{font-size:clamp(14px,4.2vw,29px);letter-spacing:-.045em}
+ .audience-content h2{font-size:14px}
+ .audience-photo{width:calc(var(--w)*1.5)}
+ .audience-photo-1,.audience-photo-6{--y:24%}
+ .audience-photo-3,.audience-photo-7{--y:76%}
+ .audience-photo-4,.audience-photo-8{--y:90%}
+ .audience-rings{width:85px}
+ .rings-0{left:0}.rings-1{right:0}
+ .session-lead{max-width:40ch}
 }
-@media(prefers-reduced-motion:reduce){
- main .hero-stage .audience-scene{position:relative;inset:auto;min-height:80svh;opacity:1;visibility:visible;pointer-events:auto}
- .hero-stage .hero-orbit{opacity:1}
- .audience-content{width:min(92%,700px)}
- .audience-rings{animation:none!important;transition:none}
-}
+@media(prefers-reduced-motion:reduce){.audience-rings{animation:none!important;transition:none}.hero-stage .hero-orbit{opacity:1}}
 </style>
 </head>
 <body>
@@ -361,21 +363,29 @@ main .hero-stage .audience-scene::before{display:none}
 <div class="memory-frame memory-10" aria-label="Деталь зеркального шлюза"><div class="memory-photo media" data-src="assets/mirror-detail.webp" role="img" aria-label="Деталь зеркального шлюза"><span>Деталь зеркального шлюза</span></div></div>
 <div class="memory-words"><span>Очищаем от шума</span><span>Настраиваем резонанс</span><span>Улавливаем волну</span><span>Начинаем диалог</span></div>
 </div>
-</div><section class="room-text service-scene audience-scene" id="room" aria-labelledby="service-title">
+</div></div></section>
+<section class="room-text service-scene audience-scene" id="room" aria-labelledby="service-title">
+  <div class="audience-gallery" aria-hidden="true"><div class="audience-photo audience-photo-1 media" data-src="assets/audience-01.webp"><span>Портрет посетителя</span></div>
+<div class="audience-photo audience-photo-2 media" data-src="assets/audience-02.webp"><span>Человек в пространстве</span></div>
+<div class="audience-photo audience-photo-3 media" data-src="assets/audience-03.webp"><span>Зеркальное отражение</span></div>
+<div class="audience-photo audience-photo-4 media" data-src="assets/audience-04.webp"><span>Свет в комнате</span></div>
+<div class="audience-photo audience-photo-5 media" data-src="assets/audience-05.webp"><span>Деталь пространства</span></div>
+<div class="audience-photo audience-photo-6 media" data-src="assets/audience-06.webp"><span>Посетитель в кресле</span></div>
+<div class="audience-photo audience-photo-7 media" data-src="assets/audience-07.webp"><span>Руки посетителя</span></div>
+<div class="audience-photo audience-photo-8 media" data-src="assets/audience-08.webp"><span>Тишина</span></div></div>
   <div class="audience-content">
-    <div class="audience-intro"><h2 id="service-title">Индивидуальный сеанс связи</h2><p>Сеанс проходит в нашем специально оборудованном пространстве.</p></div>
-    <p class="audience-label">Для кого</p>
+    <h2 id="service-title">Индивидуальный сеанс связи подойдёт для тех, кто</h2>
     <div class="audience-list">
-      <div class="audience-item" tabindex="0"><span>Для тех, кто хочет снова услышать близкого</span><svg class="audience-rings rings-0" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="100" cy="60" rx="33" ry="15"/><ellipse cx="100" cy="60" rx="55" ry="26"/><ellipse cx="100" cy="60" rx="77" ry="39"/><ellipse cx="100" cy="60" rx="97" ry="55"/></g></svg></div>
-<div class="audience-item" tabindex="0"><span>Кто хочет задать важный вопрос</span><svg class="audience-rings rings-1" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="100" cy="60" rx="33" ry="15"/><ellipse cx="100" cy="60" rx="55" ry="26"/><ellipse cx="100" cy="60" rx="77" ry="39"/><ellipse cx="100" cy="60" rx="97" ry="55"/></g></svg></div>
-<div class="audience-item" tabindex="0"><span>Кто не успел попрощаться</span><svg class="audience-rings rings-0" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="100" cy="60" rx="33" ry="15"/><ellipse cx="100" cy="60" rx="55" ry="26"/><ellipse cx="100" cy="60" rx="77" ry="39"/><ellipse cx="100" cy="60" rx="97" ry="55"/></g></svg></div>
-<div class="audience-item" tabindex="0"><span>Кто хочет сказать то, что не успел</span><svg class="audience-rings rings-1" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="100" cy="60" rx="33" ry="15"/><ellipse cx="100" cy="60" rx="55" ry="26"/><ellipse cx="100" cy="60" rx="77" ry="39"/><ellipse cx="100" cy="60" rx="97" ry="55"/></g></svg></div>
+      <div class="audience-item" tabindex="0"><span>хочет снова услышать близкого</span><svg class="audience-rings rings-0" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="100" cy="60" rx="33" ry="15"/><ellipse cx="100" cy="60" rx="55" ry="26"/><ellipse cx="100" cy="60" rx="77" ry="39"/><ellipse cx="100" cy="60" rx="97" ry="55"/></g></svg></div>
+<div class="audience-item" tabindex="0"><span>хочет задать важный вопрос</span><svg class="audience-rings rings-1" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="100" cy="60" rx="33" ry="15"/><ellipse cx="100" cy="60" rx="55" ry="26"/><ellipse cx="100" cy="60" rx="77" ry="39"/><ellipse cx="100" cy="60" rx="97" ry="55"/></g></svg></div>
+<div class="audience-item" tabindex="0"><span>не успел попрощаться</span><svg class="audience-rings rings-0" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="100" cy="60" rx="33" ry="15"/><ellipse cx="100" cy="60" rx="55" ry="26"/><ellipse cx="100" cy="60" rx="77" ry="39"/><ellipse cx="100" cy="60" rx="97" ry="55"/></g></svg></div>
+<div class="audience-item" tabindex="0"><span>хочет сказать то, что не успел</span><svg class="audience-rings rings-1" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="100" cy="60" rx="33" ry="15"/><ellipse cx="100" cy="60" rx="55" ry="26"/><ellipse cx="100" cy="60" rx="77" ry="39"/><ellipse cx="100" cy="60" rx="97" ry="55"/></g></svg></div>
     </div>
   </div>
-</section></div></section>
+</section>
 <section class="session session-scene" id="session" aria-labelledby="session-title">
   <div class="session-pinned">
-    <div class="session-heading"><p class="small">04 / Порядок действий</p><h2 id="session-title">Как проходит сеанс</h2></div>
+    <div class="session-heading"><p class="small">04 / Порядок действий</p><h2 id="session-title">Как проходит сеанс</h2><p class="session-lead">Сеанс проходит в нашем специально оборудованном пространстве.</p></div>
     <div class="session-sphere">
       <div class="session-phrases">
         <article id="session-panel-1" class="session-panel is-active" aria-hidden="false"><h3>Очищаемся от шума</h3><p>Пройдите через зеркальный шлюз, сосредоточившись на человеке, которого хотите услышать.</p></article>
@@ -517,8 +527,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const rect=section.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
     const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
     const travel=Math.max(1,rect.height-stageRect.height);
-    const previousTravel=Math.max(1,travel-innerHeight);
-    const oldTravel=Math.max(1,previousTravel-innerHeight);
+    const previousTravel=travel;
+    const oldTravel=Math.max(1,travel-innerHeight);
     const split=oldTravel*.65;
     const distance=clamp((stickyTop-rect.top)/travel)*travel;
     // Keep the first two circles and explanatory scene at their existing
@@ -541,14 +551,10 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--memory',memory.toFixed(3));
     const handoff=still?1:smooth(.89,1,scroll);
     stage.style.setProperty('--service-handoff',handoff.toFixed(3));
-    const audience=still?1:smooth(.925,1,scroll);
-    const settle=still?0:smooth(.86,.985,scroll);
-    stage.style.setProperty('--audience',audience.toFixed(3));
-    stage.style.setProperty('--gallery-end',(1-audience).toFixed(3));
-    const audienceScene=stage.querySelector('.audience-scene');
-    audienceScene.inert=!still&&audience<.85;
+    const settle=still?0:smooth(.85,.96,scroll);
+    stage.style.setProperty('--gallery-end', (still?1:1-smooth(.94,1,scroll)).toFixed(3));
     cards.style.visibility=still||scroll>.20?'visible':'hidden';
-    const q=clamp((Math.min(scroll,.91)-.705)/.295);
+    const q=clamp((Math.min(scroll,.94)-.705)/.295);
     const arrivals=[];
     if(galleryKey!==w+'x'+h){
       galleryKey=w+'x'+h;
@@ -564,18 +570,18 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       const depth=initialDepth[i]+q*.88;
       const appear=still?1:smooth(-.065,.48,depth);
       const clear=still?1:smooth(.23,.48,depth);
-      const leave=still?0:smooth(1.02,1.30,depth);
-      const distance=still?1:.50+.86*Math.max(0,depth)+1.55*Math.max(0,depth-.55);
-      const zoom=still?1:1.16*(.57+.83*Math.max(0,depth)+1.3*Math.max(0,depth-.55));
+      const leave=0;
+      const distance=still?1:Math.min(1.04,.50+.86*Math.max(0,depth)+1.55*Math.max(0,depth-.55));
+      const zoom=still?1:Math.min(1.15,1.16*(.57+.83*Math.max(0,depth)+1.3*Math.max(0,depth-.55)));
       const el=galleryFrames[i],layout=galleryLayout[i];
-      const finalPositions=[[.11,.34],[.24,.17],[.065,.72],[.76,.17],[.89,.34],[.82,.79],[.23,.81],[.95,.69],[.04,.94],[.96,.07]];
+      const finalPositions=[[.12,.40],[.25,.17],[.12,.71],[.70,.17],[.88,.41],[.76,.79],[.33,.81],[.92,.76],[.46,.13],[.90,.13]];
       const [fx,fy]=finalPositions[i];
       const mobileLayout=w<=720;
       const tx=mobileLayout?(fx<.5?.06:.94):fx;
       const ty=mobileLayout?fy:fy;
       const x=mix(.5+(layout.x-.5)*distance,tx,settle),y=mix(.5+(layout.y-.5)*distance,ty,settle);
       const finalZoom=mobileLayout?.9:1.04;
-      const finalOpacity=i<8?1:0;
+      const finalOpacity=1;
       if(still){el.style.removeProperty('left');el.style.removeProperty('top')}
       else{el.style.left=(x*100)+'%';el.style.top=(y*100)+'%'}
       el.style.zIndex=String(1+Math.round(Math.max(0,depth)*100));
@@ -584,16 +590,14 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       el.style.setProperty('--zoom',mix(zoom,finalZoom,settle).toFixed(3));
       arrivals.push({appear,clear,leave,depth,x:x*w,y:y*h,width:layout.w*zoom,height:layout.h*zoom});
     }
-    // Complementary crossfades: the old phrase melts as the new one arrives.
-    // The overlap lasts most of the transition, without a dark flash or gap.
-    const blends=[.742,.821,.900].map(c=>smooth(c-.035,c+.035,scroll));
-    const weights=[1-blends[0],blends[0]-blends[1],blends[1]-blends[2],blends[2]];
-    const opening=smooth(.648,.704,scroll);
-    const closing=1-smooth(.935,.985,scroll);
+    // Sequential, non-overlapping fades: finish disappearing before the next
+    // phrase appears. Each short empty beat belongs to the same scroll.
+    const phraseWindows=[[.650,.690,.718,.746],[.746,.774,.798,.825],[.825,.853,.877,.904],[.904,.932,.969,1]];
     for(let i=0;i<galleryWords.length;i++){
-      const alpha=still?(i===0?1:0):weights[i]*opening*closing;
+      const [a,b,c,d]=phraseWindows[i];
+      const alpha=still?(i===0?1:0):smooth(a,b,scroll)*(1-smooth(c,d,scroll));
       galleryWords[i].style.opacity=alpha.toFixed(4);
-      galleryWords[i].style.filter='blur('+((1-alpha)*2.5).toFixed(2)+'px)';
+      galleryWords[i].style.filter='none';
     }
     const mobile=w<=720;
     const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
