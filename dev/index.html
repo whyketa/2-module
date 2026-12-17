@@ -1029,6 +1029,46 @@ main #room .audience-pinned::before{opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.prep-panel #demo-open,.prep-tile{transition:none}}
 </style>
+<style>
+/* The preparation becomes a separate editorial statement in the transition. */
+main #session.prep-cards .prep-panel{grid-template-rows:auto minmax(0,1fr);padding-bottom:clamp(22px,3.8vh,38px)}
+main #demo-launch.demo-transition{position:relative;min-height:92svh;padding:clamp(72px,10vh,105px) var(--pad);display:grid;place-items:center;isolation:isolate;text-align:center;background:linear-gradient(180deg,#414b5b 0%,#303946 22%,#303946 41%,#3f4c60 76%,#51647f 100%);color:#fff}
+.demo-transition-inner{width:min(100%,1000px);display:grid;justify-items:center;align-content:center;gap:clamp(36px,6.6vh,68px);opacity:var(--transition-reveal,1);transform:translateY(var(--transition-lift,0px))}
+.demo-transition-inner>p{font-size:var(--type-section);font-weight:600;letter-spacing:-.043em;line-height:1.10;max-width:940px;text-wrap:pretty;margin:0}
+#demo-launch #demo-open{display:grid;justify-items:center;gap:15px;min-width:0;width:auto;padding:0;border:0;border-radius:0;background:transparent;color:#fff;cursor:pointer;box-shadow:none;font-size:var(--type-body);line-height:1.2;outline:none}
+#demo-launch #demo-open:focus-visible .demo-oval{outline:2px solid #f8f8f7;outline-offset:7px}
+.demo-oval,.portal-flight-oval{display:block;width:clamp(138px,12vw,190px);aspect-ratio:1.77;border-radius:999px;background:radial-gradient(ellipse at 75% 68%,#afcbf7 0%,transparent 65%),radial-gradient(ellipse at 8% 12%,#dce8f9,transparent 58%),#f8f8f7;box-shadow:none}
+.demo-oval{transition:transform .35s cubic-bezier(.22,1,.36,1),filter .3s ease;will-change:transform}
+.demo-oval-label{font-size:var(--type-body);font-weight:500;transition:opacity .3s ease}
+#demo-open.is-morphing .demo-oval{visibility:hidden}
+body.resonance-journey #demo-launch #demo-open{visibility:hidden;pointer-events:none}
+#demo #receiver-drawer.immersive-receiver.portal-morph-open{transition:none;opacity:1}
+#demo #receiver-drawer .res-portal{background:radial-gradient(ellipse at 75% 68%,#afcbf7 0%,transparent 65%),radial-gradient(ellipse at 8% 12%,#dce8f9,transparent 58%),#f8f8f7}
+.portal-flight{position:fixed;inset:0;z-index:100;pointer-events:auto;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+.portal-flight-backdrop{position:absolute;inset:0;background:#232526;opacity:0}
+.portal-flight-oval{position:absolute;aspect-ratio:auto;pointer-events:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #demo-launch #demo-open:hover .demo-oval{transform:scale(1.055);filter:brightness(1.035)}
+ #demo-launch #demo-open:hover .demo-oval-label{opacity:.79}
+}
+/* An oblique reflection responds to the actual tilt, rather than a spot tracking the pointer. */
+.prep-tile,.prep-tile:nth-child(2),.prep-tile:nth-child(3),.prep-tile:nth-child(4){position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 120% 135% at var(--memo-rest-x,85%) var(--memo-rest-y,80%),#cfdef4 0%,#e6edf7 43%,#fafbfc 87%);backdrop-filter:none}
+.prep-tile>*{position:relative;z-index:1}
+.prep-tile::before{content:"";position:absolute;inset:-55% -45%;pointer-events:none;z-index:0;background:linear-gradient(109deg,transparent 27%,rgba(250,252,255,.07) 39%,rgba(255,255,255,.64) 49%,rgba(238,246,255,.26) 56%,transparent 69%);transform:translate3d(var(--glint-x,-34%),var(--glint-y,0%),0);opacity:var(--glint-alpha,0);transition:transform .50s cubic-bezier(.22,1,.36,1),opacity .38s ease;will-change:transform,opacity}
+@media(min-width:721px) and (min-height:800px) and (prefers-reduced-motion:no-preference){
+ #demo:not(.receiver-active)+.demo-tail{background:linear-gradient(180deg,#51647f 0%,#7f9abd 60%,#a7c3ed 100%);height:26svh}
+}
+@media(max-width:720px),(max-height:799px),(prefers-reduced-motion:reduce){
+ main #demo-launch.demo-transition{min-height:78svh;padding-block:70px;background:linear-gradient(180deg,#232526 0%,#303946 37%,#3f4c60 76%,#51647f 100%)}
+ #demo:not(.receiver-active)+.demo-tail{height:27svh;background:linear-gradient(180deg,#51647f 0%,#7f9abd 60%,#a7c3ed 100%)}
+}
+@media(max-width:720px){
+ .demo-transition-inner>p{font-size:clamp(29px,7vw,42px);line-height:1.13}
+ .demo-transition-inner{gap:38px}
+ .demo-oval{width:142px}
+}
+@media(prefers-reduced-motion:reduce){.demo-oval,.prep-tile::before{transition:none;will-change:auto}}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo-launch">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -1083,10 +1123,15 @@ main #room .audience-pinned::before{opacity:0}
      <article class="prep-tile"><span>03</span><h3>Подумайте об&nbsp;обращении</h3><p>Подумайте, о&nbsp;чём хотели бы поговорить с&nbsp;этим человеком.</p></article>
      <article class="prep-tile"><span>04</span><h3>Не торопитесь</h3><p>Резонанс может возникнуть не&nbsp;сразу. Иногда для&nbsp;этого потребуется время или несколько сеансов.</p></article>
    </div>
-   <div class="prep-launch" id="demo-launch"><p>Перед сеансом важно морально подготовиться. Демонстрация поможет понять, что вас ждёт, и&nbsp;оценить свою готовность.</p><button id="demo-open" type="button">Попробовать демонстрацию</button></div>
- </div>
+   </div>
 </section>
 </div>
+<section class="demo-transition" id="demo-launch" aria-label="Подготовка к демонстрации">
+  <div class="demo-transition-inner">
+    <p>Перед сеансом важно морально подготовиться. Демонстрация поможет понять, что вас ждёт, и&nbsp;оценить свою готовность.</p>
+    <button id="demo-open" type="button"><span class="demo-oval" aria-hidden="true"></span><span class="demo-oval-label">Попробовать демо</span></button>
+  </div>
+</section>
 <section id="demo" aria-label="Демонстрация приёмника"><dialog id="receiver-drawer" aria-labelledby="receiver-title" class="immersive-receiver">
  <div class="res-space">
   <div class="res-intro"><div class="res-portal"><p class="intro-line intro-line-1">Визуализация работы приёмника на&nbsp;сеансе.</p><p class="intro-line intro-line-2">Вы попадёте в&nbsp;поток сигнала.</p><p class="intro-line intro-line-3">С&nbsp;помощью регуляторов попробуйте настроить резонанс и&nbsp;передать обращение.</p><p class="intro-line intro-line-4">Если настройка удачная — услышите собственное эхо.</p></div></div>
@@ -1828,7 +1873,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    space.querySelector('.res-end').setAttribute('aria-hidden','true');
    adjust();audioStart();
  }
- $('demo-open').onclick=()=>{
+ function openReceiver(fromMorph=false){
    if(d.open)return;
    closing=false;demo.classList.remove('session-finished');demo.classList.add('receiver-active');d.show();
    demo.scrollIntoView({block:'start',behavior:'instant'});document.documentElement.classList.add('receiver-scroll-lock');
@@ -1839,8 +1884,37 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
      clips.forEach(a=>a.volume=0);
      clearTimeout(introTimer);introTimer=setTimeout(()=>{if(d.open&&!closing&&phase!=='end')finishIntro()},INTRO_TIME);
    }
-   requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-open')});
- };
+   if(fromMorph){d.classList.add('portal-morph-open','is-open');requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('portal-morph-open')))}
+   else requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-open')});
+ }
+ // The actual small aperture is the start rectangle of the full-screen one.
+ let launching=false;
+ function launchFromOval(){
+   if(d.open||launching)return;
+   const trigger=$('demo-open'),marker=trigger.querySelector('.demo-oval'),r=marker.getBoundingClientRect();
+   if(reduced.matches||!marker.animate||!r.width||r.top<0||r.bottom>innerHeight){openReceiver();return}
+   launching=true;
+   const layer=document.createElement('div'),backdrop=document.createElement('div'),aperture=document.createElement('div');
+   layer.className='portal-flight';layer.setAttribute('aria-hidden','true');
+   backdrop.className='portal-flight-backdrop';aperture.className='portal-flight-oval';
+   const initial={left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'};
+   const w=innerWidth,h=innerHeight,final={left:w*.07+'px',top:h*.16+'px',width:w*.86+'px',height:h*.68+'px'};
+   Object.assign(aperture.style,initial);
+   layer.append(backdrop,aperture);document.body.appendChild(layer);trigger.classList.add('is-morphing');
+   layer.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+   layer.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+   const motion=aperture.animate([initial,final],{duration:1060,easing:'cubic-bezier(.36,.03,.20,1)',fill:'forwards'});
+   backdrop.animate([{opacity:0},{opacity:1}],{duration:790,easing:'ease-in-out',fill:'forwards'});
+   let done=false;
+   function finish(){
+     if(done)return;done=true;
+     try{openReceiver(true)}finally{
+       requestAnimationFrame(()=>requestAnimationFrame(()=>{layer.remove();trigger.classList.remove('is-morphing');launching=false}));
+     }
+   }
+   motion.finished.then(finish,finish);
+ }
+ $('demo-open').onclick=launchFromOval;
  document.querySelector('header a[href="#demo-launch"]').addEventListener('click',e=>{
    e.preventDefault();
    history.replaceState(null,'','#demo-launch');
@@ -1851,7 +1925,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    if(!d.open||closing||phase==='end')return;closing=true;document.body.classList.remove('resonance-journey');cancelResponse();unlockScroll();clearTimeout(timer);clearTimeout(promptTimer);clearTimeout(introTimer);introActive=false;space.classList.remove('intro-active');silence();voice.reset();d.classList.remove('is-open');
    closeTimer=setTimeout(()=>{if(d.open)d.close()},reduced.matches?0:450);
  }
- d.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(promptTimer);clearTimeout(introTimer);clearTimeout(closeTimer);cancelAnimationFrame(raf);raf=0;silence();voice.reset();phase='idle';closing=false;demo.classList.remove('receiver-active','session-finished');unlockScroll();$('demo-open').focus({preventScroll:true});$('session').scrollIntoView({block:'start',behavior:'instant'})});
+ d.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(promptTimer);clearTimeout(introTimer);clearTimeout(closeTimer);cancelAnimationFrame(raf);raf=0;silence();voice.reset();phase='idle';closing=false;demo.classList.remove('receiver-active','session-finished');unlockScroll();$('demo-open').focus({preventScroll:true});$('demo-launch').scrollIntoView({block:'start',behavior:'instant'})});
  d.addEventListener('cancel',e=>{e.preventDefault();close()});
  $('receiver-close').onclick=close;$('exit').onclick=end;
  $('receiver-mute').onclick=()=>{muted=!muted;[...clips,$('echo-player')].forEach(a=>a.muted=muted);$('receiver-mute').textContent=muted?'Включить звук':'Выключить звук';$('receiver-mute').setAttribute('aria-pressed',String(muted))};
@@ -2035,14 +2109,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
 <canvas id="journey-canvas" aria-hidden="true"></canvas><script>
 (()=>{
  const panel=document.querySelector('.prep-panel'),cards=[...panel.querySelectorAll('.prep-tile')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
- // A different quiet base gradient in each tile, randomized once rather than flickering.
+ // Keep a subtle non-moving base gradient varied in each card.
  const corners=[[83,83],[13,79],[82,15],[15,16]];cards.forEach((card,i)=>{const [cx,cy]=corners[i%4];card.style.setProperty('--memo-rest-x',(cx+(Math.random()-.5)*18)+'%');card.style.setProperty('--memo-rest-y',(cy+(Math.random()-.5)*18)+'%')});
- let x=0,y=0,tx=0,ty=0,alpha=0,ta=0,raf=0,last=0;
- function light(now){raf=0;const dt=last?Math.min(now-last,50):16.7;last=now;const ease=1-Math.exp(-dt/240);x+=(tx-x)*ease;y+=(ty-y)*ease;alpha+=(ta-alpha)*(1-Math.exp(-dt/(ta>alpha?300:640)));for(const card of cards){const r=card.getBoundingClientRect();card.style.setProperty('--memo-x',(x-r.left).toFixed(1)+'px');card.style.setProperty('--memo-y',(y-r.top).toFixed(1)+'px');card.style.setProperty('--memo-alpha',alpha.toFixed(3))}if(Math.abs(tx-x)+Math.abs(ty-y)>.4||Math.abs(ta-alpha)>.002)raf=requestAnimationFrame(light);else last=0}
- function wakeLight(){if(!raf){last=0;raf=requestAnimationFrame(light)}}
- panel.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;const r=panel.getBoundingClientRect();tx=r.left+r.width*.5+(e.clientX-r.left-r.width*.5)*.91;ty=r.top+r.height*.5+(e.clientY-r.top-r.height*.5)*.91;if(alpha<.005){x=tx;y=ty}ta=1;wakeLight()},{passive:true});
- panel.addEventListener('pointerleave',()=>{ta=0;wakeLight()});
- reduce.addEventListener('change',()=>{if(reduce.matches){cancelAnimationFrame(raf);raf=last=alpha=ta=0;for(const card of cards)card.style.removeProperty('--memo-alpha')}});
  const c=document.getElementById('journey-canvas'),g=c.getContext('2d'),
        tail=document.querySelector('.demo-tail'),booking=document.querySelector('.booking-end'),target=document.getElementById('booking-resonance');
  if(!g||!tail||!booking||!target)return;
@@ -2190,8 +2258,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
 <script>
 /* Scroll-driven transition: hold the current screen in place while the gradient rises. */
 (()=>{
- const section=document.querySelector('#session'),panel=section?.querySelector('.prep-panel'),launch=document.querySelector('.prep-launch'),demo=document.querySelector('#demo'),quiet=demo?.querySelector('.res-end');
- if(!section||!panel||!launch||!demo||!quiet)return;
+ const section=document.querySelector('#session'),panel=section?.querySelector('.prep-panel'),transition=document.querySelector('#demo-launch'),demo=document.querySelector('#demo'),quiet=demo?.querySelector('.res-end');
+ if(!section||!panel||!demo||!quiet)return;
  const media=matchMedia('(min-width:721px) and (min-height:800px) and (prefers-reduced-motion:no-preference)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
  let scheduled=0;
@@ -2202,10 +2270,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    const memo=prepared?progress(section,panel):0,end=completed?progress(demo,demo.querySelector('#receiver-drawer')):0;
    panel.style.setProperty('--rise-y',(100-100*smooth((memo-.16)/.84)).toFixed(2)+'%');
    quiet.style.setProperty('--rise-y',(100-100*smooth((end-.10)/.90)).toFixed(2)+'%');
-   const l=launch.getBoundingClientRect(),enter=smooth((h-l.top)/(h*.34));
-   const grow=reduce.matches?0:Math.max(enter,smooth(memo/.26));
-   const width=254+(Math.max(254,Math.min(620,panel.clientWidth*.76))-254)*grow;
-   panel.style.setProperty('--launch-width',width.toFixed(1)+'px');
+   if(transition){const r=transition.getBoundingClientRect();const reveal=reduce.matches?1:smooth((h-r.top)/(h*.68));transition.style.setProperty('--transition-reveal',reveal.toFixed(3));transition.style.setProperty('--transition-lift',((1-reveal)*23).toFixed(1)+'px')}
+
  }
  function queue(){if(!scheduled)scheduled=requestAnimationFrame(paint)}
  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});
@@ -2217,8 +2283,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    tile.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;
      const r=tile.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);
      tile.style.setProperty('--tile-rx',((.5-y)*6).toFixed(2)+'deg');tile.style.setProperty('--tile-ry',((x-.5)*8).toFixed(2)+'deg');
+     tile.style.setProperty('--glint-x',((x-.5)*58).toFixed(1)+'%');tile.style.setProperty('--glint-y',((y-.5)*12).toFixed(1)+'%');tile.style.setProperty('--glint-alpha','.88');
    },{passive:true});
-   tile.addEventListener('pointerleave',()=>{tile.style.removeProperty('--tile-rx');tile.style.removeProperty('--tile-ry')});
+   tile.addEventListener('pointerleave',()=>{tile.style.removeProperty('--tile-rx');tile.style.removeProperty('--tile-ry');tile.style.removeProperty('--glint-alpha');tile.style.removeProperty('--glint-x');tile.style.removeProperty('--glint-y')});
  }
 
 })();
