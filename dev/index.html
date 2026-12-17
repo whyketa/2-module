@@ -664,6 +664,21 @@ main #visit.information-block{background:#232526}
 @media(max-width:720px){.res-top{top:18px}.res-actions{gap:7px}.res-actions button{padding:7px 10px;font-size:11px}.res-dial{top:auto;bottom:90px;transform:none;width:40%;gap:8px}.res-coarse{left:4%}.res-fine{right:4%}.res-center{top:41%;width:86%;gap:12px}.res-center #subtitle{font-size:24px}.res-bottom{bottom:14px;gap:8px;font-size:11px}.res-bottom small{display:none}.res-bottom button{font-size:11px;padding:8px 10px}.res-center #voice-question{padding:16px}.res-knob{width:80px}}
 @media(prefers-reduced-motion:reduce){#receiver-drawer.immersive-receiver,.res-end{transition:none}}
 </style>
+<style>
+.guide-sheet{clip-path:inset(0 round 32px)}
+.guide-resonance{position:absolute;top:var(--guide-y,0px);left:0;width:100%;height:100svh;pointer-events:none;z-index:0;opacity:.72}
+.guide-resonance canvas{width:100%;height:100%;display:block;filter:invert(1) brightness(1.35)}
+.guide-heading,.guide-steps{z-index:1}
+.guide-number span{background:#232526b0}
+#receiver-drawer .res-dial{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
+#receiver-drawer .dials-ready .res-dial{opacity:1;visibility:visible}
+#receiver-drawer .res-space[data-phase=end] .res-dial{visibility:hidden}
+#res-point-tip{position:absolute;z-index:2;pointer-events:none;color:#154eaa;font-size:12px;letter-spacing:.015em;font-variant-numeric:tabular-nums;white-space:nowrap;background:#f8fbffe8;border:1px solid #8aace1;padding:5px 8px;border-radius:4px}
+.res-center #voice-question{animation:res-prompt-in .5s ease both}
+@keyframes res-prompt-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.guide-sheet{clip-path:inset(0 round 24px)}}
+@media(prefers-reduced-motion:reduce){.guide-resonance{display:none}#receiver-drawer .res-dial{transition:none}.res-center #voice-question{animation:none}}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -675,6 +690,7 @@ main #visit.information-block{background:#232526}
 </div></div></section>
 <section id="gateway" class="gateway-scene guide-scene" aria-labelledby="gateway-title">
   <div class="guide-sheet">
+    <div class="guide-resonance" aria-hidden="true"><canvas id="guide-resonance"></canvas></div>
     <div class="guide-heading">
       <h2 id="gateway-title">Сеанс проходит в&nbsp;специально оборудованном помещении.</h2>
     </div>
@@ -734,11 +750,11 @@ main #visit.information-block{background:#232526}
 
 <dialog id="receiver-drawer" aria-labelledby="receiver-title" class="immersive-receiver">
  <div class="res-space">
-  <canvas id="receiver-hands" aria-hidden="true"></canvas>
+  <canvas id="receiver-hands" aria-hidden="true"></canvas><div id="res-point-tip" aria-hidden="true" hidden></div>
   <div class="res-top"><div><h2 id="receiver-title">Настройка приёмника</h2><span id="mode">Поиск сигнала</span><span id="receiver-percent">00%</span></div><div class="res-actions"><button id="receiver-mute" type="button" aria-pressed="false">Выключить звук</button><button id="receiver-close" type="button" aria-label="Закрыть демонстрацию">×</button></div></div>
   <div class="res-dial res-coarse"><label for="tune">Грубая настройка</label><div class="res-knob"><i></i><input id="tune" aria-label="Грубая настройка" type="range" min="0" max="100" step="1" value="15"></div><output id="coarse-value">15</output></div>
   <div class="res-dial res-fine"><label for="fine-tune">Тонкая настройка</label><div class="res-knob"><i></i><input id="fine-tune" aria-label="Тонкая настройка" type="range" min="-5" max="5" step=".1" value="0" disabled></div><output id="fine-value">0,0</output></div>
-  <div class="res-center"><p id="subtitle" aria-live="polite"></p><div id="voice-question" hidden><h3>Хотите отправить своё обращение?</h3><div class="res-record-buttons"><button id="record-question" type="button">Записать обращение</button><button id="discard-question" type="button" hidden>Удалить запись</button><button id="advance" type="button" hidden>Отправить</button></div><p id="voice-status" role="status"></p><small>Запись до 20 секунд остаётся на вашем устройстве.</small></div><div id="voice-echo" hidden><audio id="echo-player" controls aria-label="Эхо обращения"></audio></div></div>
+  <div class="res-center"><p id="subtitle" aria-live="polite"></p><div id="voice-question" hidden><h3>Запишите своё обращение</h3><div class="res-record-buttons"><button id="record-question" type="button">Записать обращение</button><button id="discard-question" type="button" hidden>Удалить запись</button><button id="advance" type="button" hidden>Отправить</button></div><p id="voice-status" role="status"></p><small>Запись до 20 секунд остаётся на вашем устройстве.</small></div><div id="voice-echo" hidden><audio id="echo-player" controls aria-label="Эхо обращения"></audio></div></div>
   <div class="res-bottom"><p id="hint"></p><small id="frequency"></small><button id="exit" type="button">Завершить сеанс</button></div>
   <div class="res-end" aria-hidden="true"><div><h2>Сеанс завершён</h2><p>Вы можете ещё немного побыть в&nbsp;тишине.</p><button id="receiver-return" type="button">Вернуться</button></div></div>
  </div>
@@ -791,6 +807,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   const g=canvas.getContext('2d',{alpha:true});if(!g)return;
   const section=canvas.closest('.hero'),stage=canvas.closest('.hero-stage'),cards=stage.querySelector('.signal-stage');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const guide=document.querySelector('.guide-sheet'),guideCanvas=document.getElementById('guide-resonance'),gg=guideCanvas.getContext('2d');
+  let heroVisible=true,guideVisible=false;
   const TAU=Math.PI*2;
   const clamp=x=>Math.max(0,Math.min(1,x));
   const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u)};
@@ -868,7 +886,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--dust',disperse.toFixed(3));
     // Typography appears independently: no clouds pull toward the side copy.
     const windows=[[.23,.35],[.32,.42],[.36,.46]];
-    const textOpacity=windows.map(([a,b])=>still?1:smooth(a,b,scroll));
+    const guideRect=guide.getBoundingClientRect();
+    const cover=still?0:smooth(.05,.46,1-guideRect.top/innerHeight);
+    const textOpacity=windows.map(([a,b])=>still?1:smooth(a,b,scroll)*(1-cover));
     stage.style.setProperty('--principle-title',textOpacity[0].toFixed(3));
     stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
@@ -1004,10 +1024,16 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       }
     }
     g.globalAlpha=1;
+    if(guideRect.top<innerHeight&&guideRect.bottom>0&&gg){
+      const gw=guide.clientWidth,gh=innerHeight;
+      if(guideCanvas.width!==Math.round(gw*dpr)||guideCanvas.height!==Math.round(gh*dpr)){guideCanvas.width=Math.round(gw*dpr);guideCanvas.height=Math.round(gh*dpr)}
+      guideCanvas.parentElement.style.setProperty('--guide-y',(-guideRect.top)+'px');
+      gg.setTransform(dpr,0,0,dpr,0,0);gg.clearRect(0,0,gw,gh);gg.drawImage(canvas,0,0,gw,gh);
+    }
     if(!still)raf=requestAnimationFrame(draw);
   }
   function wake(){if(!raf&&visible&&!document.hidden){previous=0;raf=requestAnimationFrame(draw)}}
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}}).observe(section);
+  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.target===section)heroVisible=entry.isIntersecting;else guideVisible=entry.isIntersecting}visible=heroVisible||guideVisible;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}});observer.observe(section);observer.observe(guide);
   addEventListener('resize',wake,{passive:true});addEventListener('scroll',wake,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else wake()});
   reduced.addEventListener('change',wake);wake();
@@ -1363,7 +1389,7 @@ function ticketPdf(jpeg, width, height) {
  const clips=['station','family','keys'].map(n=>{const a=new Audio('../assets/'+n+'.wav');a.preload='auto';a.loop=true;return a});
  const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
  let phase='idle',muted=false,range=false,clarity=0,raf=0,timer=0,closeTimer=0,closing=false,lockedAt=0,prev=0;
- let voice;
+ let voice,openedAt=0,promptTimer=0;
  function silence(){clips.forEach(a=>{a.pause();a.currentTime=0})}
  function play(a){a.play().catch(()=>{if(d.open&&phase==='tuning')$('hint').textContent='Если звук недоступен, ориентируйтесь по тексту.'})}
  function levels(){
@@ -1384,9 +1410,10 @@ function ticketPdf(jpeg, width, height) {
    $('frequency').textContent=active?(96+(+tune.value+ +fine.value)*.03).toFixed(3).replace('.',','):'';
    $('receiver-percent').textContent=active?Math.round(clarity*100)+'%':'';
    $('mode').textContent=({idle:'',tuning:range?'Тонкая настройка':'Поиск сигнала',locked:'Резонанс установлен',echo:'Эхо обращения',end:'Сеанс завершён'})[phase];
-   voice?.setPhase(locked?'tuning':phase);
-   $('advance').hidden=!(locked&&voice?.hasRecording&&!voice?.busy);
-   $('subtitle').hidden=phase==='end'||(locked&&(!!voice?.busy||!!voice?.hasRecording));
+   const showPrompt=locked&&(reduced.matches||performance.now()-lockedAt>=1800);
+   voice?.setPhase(showPrompt?'tuning':phase==='tuning'?'search':phase);
+   $('advance').hidden=!(showPrompt&&voice?.hasRecording&&!voice?.busy);
+   $('subtitle').hidden=phase==='end'||(locked&&showPrompt);
    $('hint').textContent=phase==='tuning'?(range?'Диапазон найден. Настройте частоту точнее.':'Найдите знакомый голос в потоке сигналов.'):phase==='locked'?'':phase==='echo'?'Звучит эхо вашей записи.':'';
    if(phase==='locked')$('subtitle').textContent='«Сейчас, я тоже встану в кадр. Подожди меня!»';
    if(phase==='echo')$('subtitle').textContent='Ваше обращение возвращается эхом.';
@@ -1401,29 +1428,33 @@ function ticketPdf(jpeg, width, height) {
    const dist=Math.abs(+tune.value+ +fine.value-63);
    const next=range&&dist<=.45;
    clarity=next?1:range?.72+.25*clamp(1-dist/8):.69*clamp(1-Math.abs(+tune.value-63)/48);
-   if(next&&phase!=='locked'){phase='locked';lockedAt=performance.now();silence();clips[1].loop=false;clips[1].volume=.88;play(clips[1])}
-   else if(!next&&phase==='locked'){phase='tuning';voice.reset();audioStart()}
+   if(next&&phase!=='locked'){phase='locked';lockedAt=performance.now();clearTimeout(promptTimer);promptTimer=setTimeout(()=>{if(d.open&&phase==='locked')render()},1800);silence();clips[1].loop=false;clips[1].volume=.88;play(clips[1])}
+   else if(!next&&phase==='locked'){clearTimeout(promptTimer);phase='tuning';voice.reset();audioStart()}
    levels();render();
    if(phase==='tuning')updateSubtitle(true);
  }
- let subtitleStamp=-1;
+ let subtitleStamp=-2;
  function updateSubtitle(force=false){
    if(phase!=='tuning')return;
+   const elapsed=performance.now()-openedAt;
+   if(elapsed>=950||reduced.matches)space.classList.add('dials-ready');
+   const intro=elapsed<3000,tick=intro?-1:Math.floor((elapsed-3000)/2500);
+   if(!force&&tick===subtitleStamp)return;
+   subtitleStamp=tick;
    const v=+tune.value+ +fine.value;
-   const weights=clips.map(a=>a.volume);
-   const order=[0,1,2].sort((a,b)=>weights[b]-weights[a]);
-   // Captions echo the same recorded channels; not speech recognition.
-   const phrase=['«На второй путь…»','«Сейчас, я тоже… в кадр…»','«Ключи на полке…»'];
-   const tick=Math.floor(performance.now()/2200);
-   if(force||tick!==subtitleStamp){subtitleStamp=tick;$('subtitle').textContent=range?phrase[1]:phrase[order[tick%3===2?1:0]]}
+   const phrases=['«На второй путь…»','«Сейчас, я тоже… в кадр…»','«Ключи на полке…»'];
+   const order=v<45?[0,2,1]:v>75?[2,0,1]:[1,0,2];
+   const words=intro?'Найдите знакомый голос в\u00a0потоке сигналов.':range?phrases[1]:phrases[order[tick%3]];
+   const el=$('subtitle');
+   if(el.textContent!==words){el.textContent=words;if(!reduced.matches&&el.animate)el.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'ease-out'});}
  }
  function end(){
    if(!d.open||phase==='end')return;
-   clearTimeout(timer);silence();voice.reset();phase='end';render();
+   clearTimeout(timer);clearTimeout(promptTimer);silence();voice.reset();phase='end';render();
    space.querySelector('.res-end').setAttribute('aria-hidden','false');$('receiver-return').focus({preventScroll:true});
  }
  function reset(){
-   clearTimeout(timer);silence();voice.reset();phase='tuning';muted=false;range=false;clarity=0;lockedAt=0;tune.value=15;fine.value=0;
+   clearTimeout(timer);clearTimeout(promptTimer);silence();voice.reset();openedAt=performance.now();subtitleStamp=-1;space.classList.remove('dials-ready');phase='tuning';muted=false;range=false;clarity=0;lockedAt=0;tune.value=15;fine.value=0;
    $('receiver-mute').textContent='Выключить звук';$('receiver-mute').setAttribute('aria-pressed','false');$('echo-player').muted=false;
    space.querySelector('.res-end').setAttribute('aria-hidden','true');
    adjust();audioStart();
@@ -1434,10 +1465,10 @@ function ticketPdf(jpeg, width, height) {
    requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-open')});
  };
  function close(){
-   if(!d.open||closing)return;closing=true;clearTimeout(timer);silence();voice.reset();d.classList.remove('is-open');
+   if(!d.open||closing)return;closing=true;clearTimeout(timer);clearTimeout(promptTimer);silence();voice.reset();d.classList.remove('is-open');
    closeTimer=setTimeout(()=>{if(d.open)d.close()},reduced.matches?0:450);
  }
- d.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(closeTimer);cancelAnimationFrame(raf);raf=0;silence();voice.reset();phase='idle';closing=false;document.body.classList.remove('drawer-lock');$('demo-open').focus({preventScroll:true})});
+ d.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(promptTimer);clearTimeout(closeTimer);cancelAnimationFrame(raf);raf=0;silence();voice.reset();phase='idle';closing=false;document.body.classList.remove('drawer-lock');$('demo-open').focus({preventScroll:true})});
  d.addEventListener('cancel',e=>{e.preventDefault();close()});
  $('receiver-close').onclick=close;$('receiver-return').onclick=close;$('exit').onclick=end;
  $('receiver-mute').onclick=()=>{muted=!muted;[...clips,$('echo-player')].forEach(a=>a.muted=muted);$('receiver-mute').textContent=muted?'Включить звук':'Выключить звук';$('receiver-mute').setAttribute('aria-pressed',String(muted))};
@@ -1454,21 +1485,37 @@ function ticketPdf(jpeg, width, height) {
    input.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4&&!input.disabled){const r=input.getBoundingClientRect(),a=Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI;input.value=+input.min+clamp((a+135)/270)*(+input.max- +input.min);adjust()}drag=null});
    input.addEventListener('lostpointercapture',()=>drag=null);
  }
- // Depth-projected spherical flows. All particles have a real 3-D position,
- // perspective, depth-dependent size and a local pointer displacement.
+ // Heterogeneous 3-D volume with dense pockets, sparse cavities, near/far
+ // scale and contrast, curved streams and a selectable point under the mouse.
  let seed=81457;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
- const N=innerWidth<720?5200:17000,T=Math.PI*2;
- const grains=Array.from({length:N},()=>({u:rnd()*T,z:rnd()*2-1,r:Math.cbrt(rnd()),f:rnd(),p:rnd()*T,s:.55+rnd()*.9}));
- let px=0,py=0,tx=0,ty=0,depth=0,td=0,angleX=0,angleY=0,zoom=1,zTarget=1,frequency=15,level=0,recordShape=0,drag=null;
- canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();tx=(e.clientX-r.left-r.width/2)/(r.width/2);ty=(e.clientY-r.top-r.height/2)/(r.height/2);td=1;if(drag){angleY+=(e.clientX-drag.x)*.006;angleX+=(e.clientY-drag.y)*.006;drag={x:e.clientX,y:e.clientY}}});
- canvas.addEventListener('pointerleave',()=>{tx=ty=td=0;drag=null});
- canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY}});
+ const normal=()=>Math.sqrt(-2*Math.log(Math.max(.00001,rnd())))*Math.cos(2*Math.PI*rnd());
+ const N=innerWidth<720?5600:14500,T=Math.PI*2;
+ const clusters=Array.from({length:26},()=>{
+   const a=rnd()*T,z=rnd()*2-1,rad=.24+.69*Math.cbrt(rnd()),lat=Math.sqrt(1-z*z);
+   return {x:Math.cos(a)*lat*rad,y:z*rad,z:Math.sin(a)*lat*rad,width:.045+rnd()*.14,phase:rnd()*T};
+ });
+ const grains=Array.from({length:N},(_,i)=>{
+   const a=rnd()*T,z=rnd()*2-1,rad=Math.cbrt(rnd()),lat=Math.sqrt(1-z*z);
+   const c=clusters[Math.floor(rnd()*clusters.length)],grouped=rnd()<.76;
+   let x=Math.cos(a)*lat*rad,y=z*rad,zz=Math.sin(a)*lat*rad;
+   if(grouped){x=c.x+normal()*c.width;y=c.y+normal()*c.width*.72;zz=c.z+normal()*c.width}
+   else if(i%3===0){const u=rnd()*T,rr=.55+.19*Math.sin(u*3);x=rr*Math.cos(u)+normal()*.08;y=.54*Math.sin(u*2)+normal()*.09;zz=rr*Math.sin(u)+normal()*.08}
+   const l=Math.hypot(x,y,zz);if(l>1.12){x*=1.12/l;y*=1.12/l;zz*=1.12/l}
+   return {x,y,z:zz,p:rnd()*T,f:rnd(),s:.42+rnd()*.82,accent:rnd()<.035};
+ });
+ const points=new Float32Array(N*4),layers=Array.from({length:12},()=>[]);
+ let px=0,py=0,tx=0,ty=0,depth=0,td=0,angleX=0,angleY=0,zoom=1,zTarget=1,frequency=15,level=0,recordShape=0,drag=null,hover=null,selected=-1;
+ const tip=$('res-point-tip');
+ canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();hover={x:e.clientX-r.left,y:e.clientY-r.top};tx=(hover.x-r.width/2)/(r.width/2);ty=(hover.y-r.height/2)/(r.height/2);td=1;if(drag){angleY+=(e.clientX-drag.x)*.006;angleX+=(e.clientY-drag.y)*.006;drag={x:e.clientX,y:e.clientY};selected=-1}});
+ canvas.addEventListener('pointerleave',()=>{tx=ty=td=0;drag=null;hover=null;selected=-1;tip.hidden=true});
+ canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};tip.hidden=true});
  canvas.addEventListener('lostpointercapture',()=>drag=null);
- canvas.addEventListener('wheel',e=>{e.preventDefault();zTarget=clamp(zTarget-e.deltaY*.0012,.75,2.1)},{passive:false});
+ canvas.addEventListener('pointerup',()=>drag=null);
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zTarget=clamp(zTarget-e.deltaY*.0012,.68,2.7);selected=-1},{passive:false});
  function frame(now){
    if(!d.open||closing)return;
    raf=requestAnimationFrame(frame);const dt=prev?Math.min(now-prev,50):16;prev=now;
-   const still=reduced.matches,k=still?1:1-Math.exp(-dt/180),t=still?0:now/1000;
+   const still=reduced.matches,k=still?1:1-Math.exp(-dt/180),t=still?0:(now-openedAt)/1000;
    px+=(tx-px)*k;py+=(ty-py)*k;depth+=(td-depth)*k;zoom+=(zTarget-zoom)*k;
    frequency+=(+tune.value+ +fine.value-frequency)*k;level+=(clarity-level)*k;
    const samples=voice.getSamples();let amp=0;
@@ -1478,30 +1525,48 @@ function ticketPdf(jpeg, width, height) {
    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||!g)return;
    const dpr=Math.min(devicePixelRatio||1,1.6);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-   const R=Math.min(w*.35,h*.48)*zoom*(1+.15*depth),cx=w*.5,cy=h*.49;
-   const ry=angleY+(still?0:t*.11)+px*.62,rx=angleX-py*.50,cY=Math.cos(ry),sY=Math.sin(ry),cX=Math.cos(rx),sX=Math.sin(rx);
-   const mode=2+frequency*.075,lock=phase==='locked'?clamp((now-lockedAt)/1300):0;
-   for(let band=0;band<3;band++){
-     g.fillStyle=['#132234','#193d79','#0f6bf5'][band];
-     for(let i=band;i<N;i+=3){
-       const q=grains[i],a=q.u+(still?0:t*(.09+.09*q.f)),z=q.z,lat=Math.sqrt(1-z*z);
-       const ripple=.12*Math.sin(a*mode+z*9+t*.8)+.065*Math.cos(z*mode*2-a*3-t*.5);
-       const stream=.70+.30*q.r;
-       const rad=mix(stream,.84+.11*Math.cos(a*mode+z*8),level*.55)*(1+ripple*(1-.5*lock));
-       const voiceWave=recordShape*(.13*Math.sin(z*12+a*3-t*4)+amp*.30*Math.sin(a*5+z*8-t*6));
-       let x=Math.cos(a)*lat*(rad+voiceWave),y=z*(rad+voiceWave),zz=Math.sin(a)*lat*(rad+voiceWave);
-       // Irregular flowing volume rather than a terrestrial globe or grid.
-       x+=.10*Math.sin(z*7+a*2+t*.4)*(1-level);y+=.06*Math.sin(a*4+t*.6);
-       const X=x*cY+zz*sY,Z=-x*sY+zz*cY,Y=y*cX-Z*sX,Z2=y*sX+Z*cX;
-       const perspective=2.8/(2.8-Z2),jx=still?0:.006*Math.sin(q.p+t*17),jy=still?0:.006*Math.cos(q.p+t*19);
-       let sx=cx+(X+jx)*R*perspective,sy=cy+(Y+jy)*R*perspective;
-       const dx=sx-(cx+px*w*.5),dy=sy-(cy+py*h*.5),dist=Math.hypot(dx,dy),push=depth*Math.exp(-dist*dist/(R*R*.065))*R*.16;
-       sx+=dx/(dist+1)*push;sy+=dy/(dist+1)*push;
-       const size=q.s*perspective*(.8+.35*depth);
-       g.globalAlpha=(.16+.48*clamp((Z2+1)/2))*(band===2?.65:1)*(phase==='end'?.20:1);
-       g.fillRect(sx,sy,size,size);
+   const R=Math.min(w*.33,h*.43)*zoom*(1+.18*depth),cx=w*.5,cy=h*.49;
+   const ry=angleY+t*.095+px*.68,rx=angleX-py*.55,cY=Math.cos(ry),sY=Math.sin(ry),cX=Math.cos(rx),sX=Math.sin(rx);
+   const mode=2+frequency*.075;
+   for(const layer of layers)layer.length=0;
+   let best=-1,bestScore=18;
+   for(let i=0;i<N;i++){
+     const q=grains[i],a=Math.atan2(q.z,q.x),rad=Math.hypot(q.x,q.y,q.z);
+     const curl=.19*Math.sin(q.y*5+t*.35+frequency*.038)+.12*Math.sin(rad*6-t*.28);
+     const flow=1+.12*Math.sin(a*mode+q.y*8+t*.8)*(1-.4*level);
+     const voiceWave=recordShape*(.13*Math.sin(q.y*12+a*3-t*4)+amp*.35*Math.sin(a*5+q.y*8-t*6));
+     const c=Math.cos(curl),s=Math.sin(curl);
+     let x=(q.x*c-q.z*s)*(flow+voiceWave),zz=(q.x*s+q.z*c)*(flow+voiceWave),y=q.y*(flow+voiceWave);
+     x+=.075*Math.sin(q.y*7+q.p+t*.4)*(1-level);
+     y+=.055*Math.sin(q.x*4+q.z*3+t*.6);
+     const X=x*cY+zz*sY,Z=-x*sY+zz*cY,Y=y*cX-Z*sX,Z2=y*sX+Z*cX;
+     const near=clamp((Z2+1.24)/2.48),perspective=2.15/Math.max(.67,2.15-Z2);
+     let sx=cx+X*R*perspective,sy=cy+Y*R*perspective;
+     const dx=sx-(cx+px*w*.5),dy=sy-(cy+py*h*.5),dist=Math.hypot(dx,dy),push=depth*Math.exp(-dist*dist/(R*R*.065))*R*.075;
+     sx+=dx/(dist+1)*push;sy+=dy/(dist+1)*push;
+     const size=q.s*(.48+near*near*2.85)*perspective*(q.accent?1.7:1)*Math.sqrt(zoom);
+     const j=i*4;points[j]=sx;points[j+1]=sy;points[j+2]=size;points[j+3]=near;
+     layers[Math.min(11,Math.floor(near*12))].push(i);
+     if(hover&&!drag&&near>.23){const dd=Math.hypot(sx-hover.x,sy-hover.y),score=dd-near*4;if(dd<14&&score<bestScore){best=i;bestScore=score}}
+   }
+   for(let l=0;l<layers.length;l++){
+     const z=l/11;g.fillStyle=l<4?'#7896ba':l<8?'#365d91':'#132d58';g.globalAlpha=(.10+.76*Math.pow(z,1.65))*(phase==='end'?.20:1);
+     for(const i of layers[l]){
+       const j=i*4,x=points[j],y=points[j+1],sz=points[j+2];
+       if(sz>2.2){g.beginPath();g.arc(x,y,sz*.5,0,T);g.fill()}else g.fillRect(x-sz*.5,y-sz*.5,sz,sz);
      }
-   }g.globalAlpha=1;
+   }
+   g.globalAlpha=1;
+   if(hover&&!drag&&phase!=='end'){
+     if(selected>=0){const j=selected*4;if(Math.hypot(points[j]-hover.x,points[j+1]-hover.y)>20)selected=-1}
+     if(selected<0)selected=best;
+   }else selected=-1;
+   if(selected>=0){
+     const j=selected*4,x=points[j],y=points[j+1];
+     g.strokeStyle='#0f6bf5';g.lineWidth=1;g.beginPath();g.arc(x,y,7,0,T);g.stroke();g.fillStyle='#0f6bf5';g.beginPath();g.arc(x,y,2.7,0,T);g.fill();
+     g.beginPath();g.moveTo(x+5,y-5);g.lineTo(x+19,y-22);g.lineTo(x+33,y-22);g.stroke();
+     tip.hidden=false;tip.textContent='Сигнал '+String(selected+1).padStart(5,'0');tip.style.left=Math.max(8,Math.min(w-145,x+36))+'px';tip.style.top=Math.max(8,y-37)+'px';
+   }else tip.hidden=true;
  }
  render();
 })();
