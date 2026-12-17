@@ -565,6 +565,26 @@ main #demo{min-height:100svh;border:0;display:grid;place-items:center;padding:va
 @media(max-width:720px){.receiver-visual{inset:0 0 auto;height:34dvh}.receiver-visual-caption{bottom:8px}.receiver-panel{position:absolute;bottom:0;left:0;margin:0;width:100%;height:69dvh;border-radius:22px 22px 0 0;padding:18px;gap:12px}.receiver-panel .drawer-intro h2{font-size:28px}.receiver-controls{gap:10px}.receiver-controls .signal{height:40px}}
 @media(prefers-reduced-motion:reduce){.receiver-panel,.receiver-visual{transition:none!important}}
 </style>
+<style>
+/* Frosted full-screen layer first, then the contact scene behind the glass.
+   The receiver is a separate, compact, central interface. */
+#receiver-drawer::backdrop{background:rgba(80,80,87,0);backdrop-filter:blur(0px);transition:background .55s ease,backdrop-filter .55s ease}
+#receiver-drawer.is-open::backdrop{background:rgba(80,80,87,.43);backdrop-filter:blur(17px)}
+#receiver-drawer .receiver-visual{inset:0;opacity:0;transition:opacity .7s ease;background:radial-gradient(ellipse at 75% 48%,#c9ddfc 0%,#edf3fc 48%,#f8f8f7 85%)}
+#receiver-drawer.is-open.visual-ready .receiver-visual{opacity:1}
+#receiver-contact-video,#receiver-hands{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#receiver-contact-video{opacity:0}
+.receiver-frost{position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(80,80,87,.25);backdrop-filter:blur(3px);opacity:0;transition:opacity .65s ease}
+#receiver-drawer.is-open.visual-ready .receiver-frost{opacity:1}
+#receiver-drawer .receiver-panel{position:absolute;top:50%;left:50%;margin:0;width:min(480px,calc(100% - 32px));height:auto;max-height:calc(100% - 48px);transform:translate(calc(-50% - 100vw),-50%);border-radius:24px;padding:24px;gap:14px;background:rgba(255,255,255,.94);z-index:3;box-shadow:0 12px 60px #17283e22}
+#receiver-drawer.is-open .receiver-panel{transform:translate(-50%,-50%)}
+#receiver-drawer .receiver-panel .drawer-intro h2{font-size:clamp(25px,2.4vw,36px)}
+#receiver-drawer .receiver-controls{gap:12px}
+#receiver-drawer .receiver-controls .signal{height:45px}
+#receiver-drawer .receiver-visual-caption{z-index:1;bottom:28px;left:var(--pad);right:var(--pad)}
+@media(max-width:720px){#receiver-drawer .receiver-panel{width:calc(100% - 24px);max-height:calc(100% - 70px);padding:18px}}
+@media(prefers-reduced-motion:reduce){#receiver-drawer::backdrop,#receiver-drawer .receiver-frost,#receiver-drawer .receiver-visual{transition:none!important}}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -635,7 +655,8 @@ main #demo{min-height:100svh;border:0;display:grid;place-items:center;padding:va
 
 <dialog id="receiver-drawer" aria-labelledby="receiver-title">
   <div class="receiver-shell">
-    <div class="receiver-visual" aria-hidden="true"><canvas id="receiver-hands"></canvas><div class="receiver-visual-caption"><span id="receiver-phase">Поиск сигнала</span><span id="receiver-percent">00%</span></div></div>
+    <div class="receiver-visual" aria-hidden="true"><video id="receiver-contact-video" muted playsinline preload="metadata"></video><canvas id="receiver-hands"></canvas><div class="receiver-visual-caption"><span id="receiver-phase">Поиск сигнала</span><span id="receiver-percent">00%</span></div></div>
+    <div class="receiver-frost" aria-hidden="true"></div>
     <div class="drawer-panel receiver-panel">
       <div class="drawer-top"><button id="receiver-close" type="button" aria-label="Закрыть демонстрацию">×</button></div>
       <div class="drawer-intro"><h2 id="receiver-title">Настройка приёмника</h2><p>Найдите диапазон, затем настройте частоту точнее.</p></div>
@@ -1277,72 +1298,47 @@ function ticketPdf(jpeg, width, height) {
 })();
 </script>
 <script>
-/* Original procedural hand silhouettes: material surfaces become sampled
-   signal points, approaching each other as tuning becomes more precise. */
+/* A real video is an optional replaceable asset. The final signal graph
+   remains procedural so resonance is still controlled by the sliders. */
 (() => {
-  const dialog=document.getElementById('receiver-drawer'),canvas=document.getElementById('receiver-hands');
-  if(!dialog||!canvas)return;
+  const dialog=document.getElementById('receiver-drawer'),canvas=document.getElementById('receiver-hands'),video=document.getElementById('receiver-contact-video');
+  if(!dialog||!canvas||!video)return;
   const g=canvas.getContext('2d');if(!g)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const shape=new Path2D('M -365 37 C -295 16 -257 -1 -220 -28 C -194 -48 -171 -58 -145 -58 L -88 -55 C -60 -53 -34 -44 -14 -31 C 0 -21 -7 -10 -20 -10 C -41 -13 -64 -24 -88 -26 L -105 -26 C -77 -13 -45 -2 -12 7 C 3 12 4 25 -11 29 C -29 30 -60 19 -91 12 L -107 9 C -82 25 -54 39 -33 46 C -18 53 -22 66 -37 66 C -61 63 -87 49 -114 38 C -99 55 -77 71 -61 79 C -48 88 -57 101 -71 95 C -99 83 -123 61 -144 49 C -158 42 -173 41 -183 47 C -194 53 -191 64 -179 77 L -153 103 C -141 117 -153 131 -168 121 C -194 104 -220 80 -246 71 C -286 56 -323 66 -365 83 Z');
-  const off=document.createElement('canvas');off.width=390;off.height=220;
-  const c=off.getContext('2d');c.translate(370,74);c.fill(shape);
-  const bytes=c.getImageData(0,0,390,220).data,points=[];
-  let seed=8129;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-  for(let i=0;i<12500;i++){const px=Math.floor(rand()*390),py=Math.floor(rand()*220);if(bytes[(py*390+px)*4+3]>100)points.push({x:px-370,y:py-74,r:rand(),phase:rand()*Math.PI*2})}
-  let target=0,value=0,locked=false,raf=0,prev=0;
-  function hand(direction,centerX,centerY,scale,p,t){
-    const shift=104*(1-p)+8;
-    g.save();g.translate(centerX-direction*shift,centerY+direction*14*(1-p));g.scale(direction*scale,scale);
-    const material=1-Math.min(1,Math.max(0,(p-.34)/.60));
-    if(material>.01){
-      const skin=g.createLinearGradient(-240,-80,-150,115);skin.addColorStop(0,'#e1d3c5');skin.addColorStop(.38,'#b9a093');skin.addColorStop(.7,'#e5cfc0');skin.addColorStop(1,'#96827d');
-      g.globalAlpha=material*.92;g.fillStyle=skin;g.fill(shape);g.strokeStyle='#756f78';g.lineWidth=.8;g.stroke(shape);
-      g.strokeStyle='rgba(102,79,73,.28)';g.lineWidth=1.2;
-      for(const line of ['M-233 30 Q-193 -6 -144 -25','M-181 26 Q-151 5 -118 -5','M-228 49 Q-182 25 -165 38','M-120 12 Q-105 20 -97 26'])g.stroke(new Path2D(line));
-    }
-    const digital=.12+.88*Math.min(1,p*1.65);
-    g.globalAlpha=digital;
-    for(const pt of points){
-      const jitter=(1-p)*9+2.2;
-      const xx=pt.x+Math.sin(pt.phase+t*1.5)*jitter+Math.sin(pt.y*.08+t*2)*4*p;
-      const yy=pt.y+Math.cos(pt.phase+t*1.2)*jitter*.6;
-      g.fillStyle=pt.r>.68?'rgba(15,107,245,.75)':'rgba(36,49,78,.58)';
-      g.fillRect(xx,yy,pt.r>.87?2:1,pt.r>.87?2:1);
-    }
-    // A small number of signal fragments weave through the hand surface.
-    g.globalAlpha=digital*.55;g.strokeStyle='#2671e2';g.lineWidth=.65;
-    for(let i=0;i<9;i++){
-      const y=-35+i*14;g.beginPath();for(let x=-330;x<-15;x+=7){const yy=y+Math.sin(x*.032+t*1.2+i*.45)*9*p; x===-330?g.moveTo(x,yy):g.lineTo(x,yy)}g.stroke()
-    }
-    g.restore();
-  }
+  const nodes=[[-.90,-.20],[-.65,-.67],[-.54,-.84],[-.58,-.35],[-.71,.51],[-.13,.14],[-.08,-.38],[-.03,-.20],[.10,.42],[-.24,.68],[-.19,.86],[.17,.92],[.32,.61],[.45,-.04],[.74,.22],[.81,.11],[.94,.53],[.94,-.79],[.81,-.97]];
+  let target=0,value=0,locked=false,raf=0,prev=0,ready=false,enterTimer=0;
+  video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=0});
+  video.addEventListener('error',()=>{ready=false;video.removeAttribute('src');});
+  // Supply an original, fixed-camera hand-contact clip at this path.
+  video.src='assets/receiver-contact.mp4';
   function frame(now){
     raf=0;if(!dialog.open){prev=0;return}
     const dt=prev?Math.min(now-prev,50):16.7;prev=now;
-    value=reduced.matches?target:value+(target-value)*(1-Math.exp(-dt/310));
-    const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=r.width,h=r.height;
-    if(w<1||h<1){raf=requestAnimationFrame(frame);return}
-    const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
-    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-    const scale=Math.min(w/860,h/330)*.98,cx=w*.54,cy=h*.49,t=reduced.matches?0:now/1000;
+    value=reduced.matches?target:value+(target-value)*(1-Math.exp(-dt/320));
     const p=Math.max(0,Math.min(1,value));
-    // Both wrists are mirrored toward the same meeting point.
-    hand(1,cx,cy,scale,p,t);hand(-1,cx,cy,scale,p,t+.8);
-    const bridge=Math.max(0,(p-.45)/.55);
-    if(bridge>0){
-      g.save();g.translate(cx,cy);g.scale(scale,scale);
-      for(let j=0;j<12;j++){
-        g.beginPath();g.strokeStyle='rgba(15,107,245,'+(.08+.27*bridge)+')';g.lineWidth=.8;
-        for(let x=-100;x<=100;x+=3){const y=Math.sin(x*.057+j*.53+t*1.7)*((1-p)*24+7)+Math.cos(x*.025-j*.4+t)*6;x===-100?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
-      }
-      if(locked){const glow=g.createRadialGradient(0,0,0,0,0,65);glow.addColorStop(0,'rgba(70,143,255,.32)');glow.addColorStop(1,'rgba(70,143,255,0)');g.fillStyle=glow;g.fillRect(-65,-65,130,130)}
-      g.restore();
+    const transition=Math.max(0,Math.min(1,(p-.68)/.32));
+    const mix=transition*transition*(3-2*transition);
+    if(ready&&Number.isFinite(video.duration)&&video.duration>0){
+      const time=Math.min(Math.max(0,video.duration-.05),p*video.duration);
+      if(!video.seeking&&Math.abs(video.currentTime-time)>.045)video.currentTime=time;
+      video.style.opacity=(1-mix).toFixed(3);
+    }else video.style.opacity='0';
+    const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=r.width,h=r.height;
+    if(w>0&&h>0){
+      const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+      g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+      const visibility=ready?mix:Math.max(0,(p-.72)/.28);
+      const t=reduced.matches?0:now/1000,sz=Math.min(w*.37,h*.39);
+      const pts=nodes.map(([x,y],i)=>[w*.5+(x+(x<0?-1:1)*.23*(1-p)+Math.sin(i*1.9+t*.72)*.022)*sz,h*.5+(y+Math.cos(i*2.7+t*.66)*.018)*sz]);
+      g.globalAlpha=visibility;g.lineWidth=.65;g.strokeStyle='rgba(15,76,185,.48)';
+      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){g.beginPath();g.moveTo(...pts[i]);g.lineTo(...pts[j]);g.stroke()}
+      g.fillStyle='#153ca6';for(let i=0;i<pts.length;i++){g.beginPath();g.arc(...pts[i],i%4===0?4.4:2.8,0,Math.PI*2);g.fill()}
+      g.globalAlpha=1;
     }
     raf=requestAnimationFrame(frame);
   }
-  dialog.addEventListener('resonancechange',e=>{target=e.detail.clarity;locked=e.detail.locked;if(dialog.open&&!raf){prev=0;raf=requestAnimationFrame(frame)}});
-  dialog.addEventListener('close',()=>{cancelAnimationFrame(raf);raf=prev=0;target=value=0;locked=false});
+  dialog.addEventListener('resonancechange',e=>{target=e.detail.clarity;locked=e.detail.locked;if(dialog.open&&!raf){prev=0;raf=requestAnimationFrame(frame)}if(dialog.open&&!dialog.classList.contains('visual-ready')&&!enterTimer){enterTimer=setTimeout(()=>{enterTimer=0;if(dialog.open)dialog.classList.add('visual-ready')},reduced.matches?0:520)}});
+  dialog.addEventListener('close',()=>{cancelAnimationFrame(raf);clearTimeout(enterTimer);enterTimer=0;raf=prev=0;target=value=0;locked=false;dialog.classList.remove('visual-ready');if(ready)video.currentTime=0});
 })();
 </script>
 </body>
