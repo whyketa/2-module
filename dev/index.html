@@ -998,25 +998,27 @@ body.resonance-journey .prep-launch{visibility:hidden}
 .prep-tile{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .prep-tile:hover{transform:perspective(1050px) translateY(-4px) scale(.981) rotateX(var(--tile-rx,0deg)) rotateY(var(--tile-ry,0deg));box-shadow:0 12px 30px #00000023}
- .terms-main dl>div dt,.terms-main dl>div dd,.terms-main>p{transform:translate3d(var(--text-x,0px),var(--text-y,0px),0);transition:transform .26s cubic-bezier(.22,1,.36,1)}
+  .terms-main dl>div dt,.terms-main dl>div dd,.terms-main>p{transition:color .28s ease}
+ #visit .terms-main dl>div:hover dt,#visit .terms-main dl>div:hover dd,#visit .terms-main>p:hover{color:#315f9c}
 }
 #visit .terms-notes,#visit #faq.information-faq{position:relative;z-index:5}
-#visit .terms-notes .session-safety-emphasis{color:#b4d2ff}
+#visit .terms-notes .session-safety-emphasis{color:inherit;font-weight:700}
 #visit .terms-main dl>div dt,#visit .terms-main dl>div dd,#visit .terms-main>p{position:relative;z-index:4}
 main #room .audience-pinned::before{opacity:0}
-.prep-panel::after,#demo.session-finished .res-end::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:linear-gradient(180deg,transparent 0%,rgba(35,37,38,.22) 10%,#647b9b 29%,#a7c3ed 76%,#a7c3ed 100%);height:145%;transform:translateY(var(--rise-y,100%));will-change:transform,opacity}
+.prep-panel::after,#demo.session-finished .res-end::after{content:"";position:absolute;inset:auto 0 0;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(180deg,transparent 0%,rgba(50,62,79,.32) 39%,#414b5b 100%);height:clamp(150px,29svh,280px);transform:translateY(var(--rise-y,100%));will-change:transform,opacity}
+.prep-panel>.prep-heading,.prep-panel>.prep-grid,.prep-panel>.prep-launch,#demo.session-finished .res-end>div{position:relative;z-index:2}
 .prep-panel{overflow:hidden}
 #demo.session-finished .res-end{overflow:hidden}
 @media(min-width:721px) and (min-height:800px) and (prefers-reduced-motion:no-preference){
- body:not(:has(#demo.receiver-active)) main #session.prep-cards{height:160svh;min-height:160svh;overflow:clip;scroll-margin-top:0}
+ body:not(:has(#demo.receiver-active)) main #session.prep-cards{height:138svh;min-height:138svh;overflow:clip;scroll-margin-top:0}
  body:not(:has(#demo.receiver-active)) main #session.prep-cards .prep-panel{position:sticky;top:0;height:100svh;min-height:100svh}
  body:not(:has(#demo.receiver-active)) .prep-panel::after{opacity:1}
  body:not(:has(#demo.receiver-active)) .prep-panel:focus-within::after{opacity:0}
- #demo:not(.receiver-active)+.demo-tail{height:12svh;background:#a7c3ed}
- main #demo.session-finished{height:160svh;min-height:160svh;overflow:clip;isolation:isolate}
+ #demo:not(.receiver-active)+.demo-tail{height:30svh;background:linear-gradient(180deg,#414b5b 0%,#7f9abd 63%,#a7c3ed 100%)}
+ main #demo.session-finished{height:138svh;min-height:138svh;overflow:clip;isolation:isolate}
  #demo.session-finished #receiver-drawer.immersive-receiver{position:sticky;inset:auto;top:0;width:100%;height:100svh;max-height:100svh}
  #demo.session-finished .res-end::after{opacity:1}
- #demo.session-finished+.demo-tail{height:24svh;background:linear-gradient(180deg,#a7c3ed,#a7c3ed)}
+ #demo.session-finished+.demo-tail{height:30svh;background:linear-gradient(180deg,#414b5b 0%,#7f9abd 63%,#a7c3ed 100%)}
 }
 @media(max-width:720px),(max-height:799px),(prefers-reduced-motion:reduce){
  .prep-panel{height:auto;min-height:0}
@@ -1031,10 +1033,10 @@ main #room .audience-pinned::before{opacity:0}
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo-launch">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
 <main>
-<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1></div><p class="hero-side">Качественная&nbsp;связь<br>с&nbsp;потусторонним&nbsp;миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
+<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1></div><p class="hero-side">Качественная&nbsp;связь&nbsp;с<br>потусторонним&nbsp;миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
 <h2 id="principle-title" class="principle-title">Как это<br>работает?</h2>
 <p class="principle-copy principle-left">Голоса в потустороннем мире никогда не прекращают своё звучание и звучат в вечность, сливаясь в унисон.</p>
-<p class="principle-copy principle-right">Нужно чистить ауру&nbsp;от лишнего шума. Тогда появится возможность слышать разные волны и&nbsp;резонировать с&nbsp;ними.</p>
+<p class="principle-copy principle-right">Нужно очистить ауру от&nbsp;лишнего шума, чтобы появилась возможность слышать разные волны&nbsp;и резонировать с&nbsp;ними.</p>
 </div></div></section>
 <section id="gateway" class="gateway-scene guide-scene" aria-labelledby="gateway-title">
   <div class="guide-sheet">
@@ -2091,7 +2093,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
    const rising=matchMedia('(min-width:721px) and (min-height:800px) and (prefers-reduced-motion:no-preference)').matches;
-   const streamTop=tr.top-(rising?h*.32:0);
+   const streamTop=tr.top-(rising?h*.09:0);
    if(streamTop>=h||bookingRect.bottom<=0)return;
    const R=w<720?Math.min(w*.49,h*.37):Math.min(w*.33,h*.48),cx=br.left+br.width*.55,cy=br.top+br.height*.52-(w<720?38:76);
    const start=streamTop+tr.height*.15,finish=cy+R*.10,length=Math.max(h*.7,finish-start);
@@ -2198,8 +2200,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    scheduled=0;
    const h=innerHeight,prepared=!demo.classList.contains('receiver-active')&&media.matches,completed=demo.classList.contains('session-finished')&&media.matches;
    const memo=prepared?progress(section,panel):0,end=completed?progress(demo,demo.querySelector('#receiver-drawer')):0;
-   panel.style.setProperty('--rise-y',(100-130*smooth((memo-.16)/.84)).toFixed(2)+'%');
-   quiet.style.setProperty('--rise-y',(100-130*smooth((end-.10)/.90)).toFixed(2)+'%');
+   panel.style.setProperty('--rise-y',(100-100*smooth((memo-.16)/.84)).toFixed(2)+'%');
+   quiet.style.setProperty('--rise-y',(100-100*smooth((end-.10)/.90)).toFixed(2)+'%');
    const l=launch.getBoundingClientRect(),enter=smooth((h-l.top)/(h*.34));
    const grow=reduce.matches?0:Math.max(enter,smooth(memo/.26));
    const width=254+(Math.max(254,Math.min(620,panel.clientWidth*.76))-254)*grow;
@@ -2218,14 +2220,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    },{passive:true});
    tile.addEventListener('pointerleave',()=>{tile.style.removeProperty('--tile-rx');tile.style.removeProperty('--tile-ry')});
  }
- /* The cost labels gently lift away from the pointer, without shifting their layout. */
- for(const row of document.querySelectorAll('#visit .terms-main dl>div,#visit .terms-main>p')){
-   row.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;
-     const r=row.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);
-     row.style.setProperty('--text-x',((.5-x)*10).toFixed(2)+'px');row.style.setProperty('--text-y',(-3-5*(1-Math.abs(y-.5)*2)).toFixed(2)+'px');
-   },{passive:true});
-   row.addEventListener('pointerleave',()=>{row.style.removeProperty('--text-x');row.style.removeProperty('--text-y')});
- }
+
 })();
 </script>
 </body>
