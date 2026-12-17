@@ -694,7 +694,7 @@ main #visit.information-block{background:#232526}
 
 <dialog id="receiver-drawer" aria-labelledby="receiver-title">
   <div class="receiver-shell">
-    <div class="receiver-visual" aria-hidden="true"><video id="receiver-contact-video" muted playsinline preload="metadata"></video><canvas id="receiver-hands"></canvas></div>
+    <div class="receiver-visual" aria-hidden="true"><video id="receiver-contact-video" muted playsinline preload="auto"></video><canvas id="receiver-hands"></canvas></div>
     <div class="receiver-frost" aria-hidden="true"></div>
     <div class="drawer-panel receiver-panel">
       <div class="drawer-top"><button id="receiver-close" type="button" aria-label="Закрыть демонстрацию">×</button></div>
@@ -1373,7 +1373,7 @@ function ticketPdf(jpeg, width, height) {
   let target=0,value=0,modeTarget=15,modeValue=15,locked=false,rangeFound=false,hand=0,raf=0,prev=0,ready=false,enterTimer=0,contactAt=0,blend=0,fineProgress=0,videoTarget=0,videoProgress=0;
   video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=0});
   video.addEventListener('error',()=>{ready=false;});
-  video.src='assets/receiver-contact.mp4';
+  video.src='assets/receiver-contact-clean.mp4';
   function frame(now){
     raf=0;if(!dialog.open){prev=0;return}
     const dt=prev?Math.min(now-prev,50):16.7;prev=now;
@@ -1393,7 +1393,7 @@ function ticketPdf(jpeg, width, height) {
         if(!contactAt)contactAt=now;
         blend=reduced.matches?1:smooth((now-contactAt-700)/1200);
       }
-      video.style.opacity=(hand*(1-blend)).toFixed(3);
+      video.style.opacity=(video.readyState>=2?hand*(1-blend):0).toFixed(3);
     }else video.style.opacity='0';
     const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.65),w=r.width,h=r.height;
     if(w>0&&h>0){
