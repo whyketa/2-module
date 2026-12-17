@@ -988,6 +988,45 @@ body.resonance-journey #demo-open{visibility:hidden;pointer-events:none}
 main #booking .booking-end .stack{transform:translateY(38px)}
 @media(max-width:720px){main #booking .booking-end .stack{transform:translateY(24px)}}
 </style>
+<style>
+/* Quiet motion, with the transition attached to the preparation or the actual ending. */
+.prep-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;position:relative;z-index:2}
+.prep-launch p{font-size:var(--type-body);line-height:1.35;max-width:67ch;color:#fff}
+.prep-panel #demo-open{width:min(100%,var(--launch-width,254px));max-width:100%;min-height:44px;white-space:nowrap;transition:width .20s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+body.resonance-journey .prep-launch{visibility:hidden}
+.prep-panel{height:auto;min-height:100svh}
+.prep-tile{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .prep-tile:hover{transform:perspective(1050px) translateY(-4px) scale(.981) rotateX(var(--tile-rx,0deg)) rotateY(var(--tile-ry,0deg));box-shadow:0 12px 30px #00000023}
+ .terms-main dl>div dt,.terms-main dl>div dd,.terms-main>p{transform:translate3d(var(--text-x,0px),var(--text-y,0px),0);transition:transform .26s cubic-bezier(.22,1,.36,1)}
+}
+#visit .terms-notes,#visit #faq.information-faq{position:relative;z-index:5}
+#visit .terms-notes .session-safety-emphasis{color:#b4d2ff}
+#visit .terms-main dl>div dt,#visit .terms-main dl>div dd,#visit .terms-main>p{position:relative;z-index:4}
+main #room .audience-pinned::before{opacity:0}
+.prep-panel::after,#demo.session-finished .res-end::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;background:linear-gradient(180deg,transparent 0%,rgba(35,37,38,.22) 10%,#647b9b 40%,#a7c3ed 76%,#a7c3ed 100%);height:145%;transform:translateY(var(--rise-y,100%));will-change:transform,opacity}
+.prep-panel{overflow:hidden}
+#demo.session-finished .res-end{overflow:hidden}
+@media(min-width:721px) and (min-height:800px) and (prefers-reduced-motion:no-preference){
+ body:not(:has(#demo.receiver-active)) main #session.prep-cards{height:160svh;min-height:160svh;overflow:clip}
+ body:not(:has(#demo.receiver-active)) main #session.prep-cards .prep-panel{position:sticky;top:0;height:100svh;min-height:100svh}
+ body:not(:has(#demo.receiver-active)) .prep-panel::after{opacity:1}
+ body:not(:has(#demo.receiver-active)) .prep-panel:focus-within::after{opacity:0}
+ #demo:not(.receiver-active)+.demo-tail{height:12svh;background:#a7c3ed}
+ main #demo.session-finished{height:160svh;min-height:160svh;overflow:clip;isolation:isolate}
+ #demo.session-finished #receiver-drawer.immersive-receiver{position:sticky;inset:auto;top:0;width:100%;height:100svh;max-height:100svh}
+ #demo.session-finished .res-end::after{opacity:1}
+ #demo.session-finished+.demo-tail{height:24svh;background:linear-gradient(180deg,#a7c3ed,#a7c3ed)}
+}
+@media(max-width:720px),(max-height:799px),(prefers-reduced-motion:reduce){
+ .prep-panel{height:auto;min-height:0}
+ .prep-launch{padding-block:8px;gap:12px}
+ .prep-launch p{font-size:var(--type-body);max-width:50ch}
+ .prep-panel #demo-open{white-space:normal}
+ #demo:not(.receiver-active)+.demo-tail{height:24svh}
+}
+@media(prefers-reduced-motion:reduce){.prep-panel #demo-open,.prep-tile{transition:none}}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo-launch">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -1009,7 +1048,7 @@ main #booking .booking-end .stack{transform:translateY(38px)}
 <article class="guide-row guide-left"><div class="guide-card"><h3>Настраиваем резонанс</h3><p>Сосредотачиваемся на&nbsp;человеке, которого хотим услышать, и&nbsp;настраиваемся на&nbsp;его звучание.</p></div><div class="guide-number" aria-hidden="true"><span>3</span></div></article>
 <article class="guide-row guide-right"><div class="guide-card"><h3>Садимся за&nbsp;стол</h3><p>Занимаем место перед приёмником и&nbsp;с&nbsp;помощью грубой настройки находим нужный диапазон частот.</p></div><div class="guide-number" aria-hidden="true"><span>4</span></div></article>
 <article class="guide-row guide-left"><div class="guide-card"><h3>Ловим волну</h3><p>С&nbsp;помощью тонкой настройки подключаемся к&nbsp;нужному каналу.</p></div><div class="guide-number" aria-hidden="true"><span>5</span></div></article>
-<article class="guide-row guide-right"><div class="guide-card"><h3>Начинаем диалог</h3><p>Произносим обращение. Если слышно эхо, то резонанс состоялся.</p></div><div class="guide-number" aria-hidden="true"><span>6</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card"><h3>Начинаем диалог</h3><p>Произносим обращение. Если слышно эхо,<br>то резонанс состоялся.</p></div><div class="guide-number" aria-hidden="true"><span>6</span></div></article>
     </div>
   </div>
 </section>
@@ -1038,11 +1077,11 @@ main #booking .booking-end .stack{transform:translateY(38px)}
    <div class="prep-heading"><h2 id="session-title">Памятка перед сеансом</h2><p>Успех резонанса зависит от&nbsp;вашего настроя.</p></div>
    <div class="prep-grid">
      <article class="prep-tile"><span>01</span><h3>Сосредоточьтесь</h3><p>Перед входом в&nbsp;зеркальный шлюз дайте себе время успокоиться и&nbsp;сосредоточиться.</p></article>
-     <article class="prep-tile"><span>02</span><h3>Вспомните близкого</h3><p>Вспомните человека, которого хотите услышать.</p></article>
+     <article class="prep-tile"><span>02</span><h3>Вспомните важные детали о&nbsp;человеке</h3><p>Вспомните его голос, привычки и&nbsp;моменты, проведённые вместе.</p></article>
      <article class="prep-tile"><span>03</span><h3>Подумайте об&nbsp;обращении</h3><p>Подумайте, о&nbsp;чём хотели бы поговорить с&nbsp;этим человеком.</p></article>
      <article class="prep-tile"><span>04</span><h3>Не торопитесь</h3><p>Резонанс может возникнуть не&nbsp;сразу. Иногда для&nbsp;этого потребуется время или несколько сеансов.</p></article>
    </div>
-   <div class="prep-launch" id="demo-launch"><button id="demo-open" type="button">Попробовать демонстрацию</button></div>
+   <div class="prep-launch" id="demo-launch"><p>Перед сеансом важно морально подготовиться. Демонстрация поможет понять, что вас ждёт, и&nbsp;оценить свою готовность.</p><button id="demo-open" type="button">Попробовать демонстрацию</button></div>
  </div>
 </section>
 </div>
@@ -1058,7 +1097,7 @@ main #booking .booking-end .stack{transform:translateY(38px)}
   <div class="res-response" id="res-response" hidden role="status"><p>«Я тебя слышу»</p></div><div class="res-end" aria-hidden="true"><div><h2>Демонстрация сеанса завершена</h2><p>Вы можете ещё немного побыть в&nbsp;тишине.</p></div></div>
  </div>
 </dialog></section><div class="demo-tail" aria-hidden="true"></div>
-<section class="visit-terms information-block" id="visit" aria-labelledby="visit-title"><div class="information-body"><div class="information-terms"><h2 id="visit-title">Условия и&nbsp;стоимость</h2><div class="terms-grid"><div class="terms-notes stack"><h3>Что важно знать</h3><p>Ответ собеседника не гарантирован. Иногда для настройки необходимо больше одного сеанса.</p><p>В кабине вы остаётесь наедине с приёмником. Знакомый голос может усилить тоску — сеанс можно прервать в любой момент.</p><p>После сеанса можно остаться в тишине или сразу выйти.</p></div><div class="terms-main"><dl><div><dt>Стоимость сеанса</dt><dd>Зависит от&nbsp;загрязнения ауры</dd></div><div><dt>Продолжительность</dt><dd>1,5 часа</dd></div><div><dt>Возрастные ограничения</dt><dd>18+</dd></div><div><dt>Формат</dt><dd>Индивидуальный сеанс</dd></div></dl><p>В&nbsp;сеанс входит подготовка к&nbsp;прохождению зеркального шлюза, настройка приёмника и&nbsp;сопровождение после сеанса.</p></div></div></div><div class="information-faq" id="faq"><h2>Вопросы о&nbsp;сеансе</h2><div><details><summary>Что, если не получается выделить голос?</summary><p>Можно пройти шлюз ещё раз или завершить сеанс.</p></details><details><summary>Почему после эха бывает тихо?</summary><p>Эхо подтверждает передачу обращения, но не&nbsp;гарантирует ответ.</p></details><details><summary>В&nbsp;какой одежде лучше приходить на&nbsp;сеанс?</summary><p>Одежда не должна сковывать движения, вам должно быть в&nbsp;ней комфортно.</p></details><details><summary>Нужно ли что-то приносить с&nbsp;собой?</summary><p>Нет. Всё необходимое для&nbsp;сеанса уже находится в&nbsp;помещении.</p></details><details><summary>Можно ли заранее подготовить обращение?</summary><p>Да. Вы можете продумать слова заранее или сформулировать их во&nbsp;время сеанса.</p></details></div></div></div></section>
+<section class="visit-terms information-block" id="visit" aria-labelledby="visit-title"><div class="information-body"><div class="information-terms"><h2 id="visit-title">Условия и&nbsp;стоимость</h2><div class="terms-grid"><div class="terms-notes stack"><h3>Что важно знать</h3><p>Ответ собеседника не гарантирован. Иногда для настройки необходимо больше одного сеанса.</p><p>В кабине вы остаётесь наедине с приёмником. Знакомый голос может усилить тоску — <span class="session-safety-emphasis">сеанс можно прервать в&nbsp;любой момент.</span></p><p>После сеанса можно остаться в тишине или сразу выйти.</p></div><div class="terms-main"><dl><div><dt>Стоимость сеанса</dt><dd>Зависит от&nbsp;загрязнения ауры</dd></div><div><dt>Продолжительность</dt><dd>1,5 часа</dd></div><div><dt>Возрастные ограничения</dt><dd>18+</dd></div><div><dt>Формат</dt><dd>Индивидуальный сеанс</dd></div></dl><p>В&nbsp;сеанс входит подготовка к&nbsp;прохождению зеркального шлюза, настройка приёмника и&nbsp;сопровождение после сеанса.</p></div></div></div><div class="information-faq" id="faq"><h2>Вопросы о&nbsp;сеансе</h2><div><details><summary>Что, если не получается выделить голос?</summary><p>Можно пройти шлюз ещё раз или завершить сеанс.</p></details><details><summary>Почему после эха бывает тихо?</summary><p>Эхо подтверждает передачу обращения, но не&nbsp;гарантирует ответ.</p></details><details><summary>В&nbsp;какой одежде лучше приходить на&nbsp;сеанс?</summary><p>Одежда не должна сковывать движения, вам должно быть в&nbsp;ней комфортно.</p></details><details><summary>Нужно ли что-то приносить с&nbsp;собой?</summary><p>Нет. Всё необходимое для&nbsp;сеанса уже находится в&nbsp;помещении.</p></details><details><summary>Можно ли заранее подготовить обращение?</summary><p>Да. Вы можете продумать слова заранее или сформулировать их во&nbsp;время сеанса.</p></details></div></div></div></section>
 <section id="booking"><div class="booking-end"><canvas id="booking-resonance" aria-hidden="true"></canvas><div class="stack"><h2>Время для разговора</h2><button class="button booking-cta" data-book="" type="button">Записаться на сеанс</button></div><div class="end-wordmark">Telemortis</div></div></section>
 </main><footer><a class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><small>Дизайн-фикция создана в&nbsp;рамках учебного проекта. Выполнила Дарина Ломухина.</small></footer>
 
@@ -1981,7 +2020,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
      photo.style.setProperty('--photo-x',((reduce.matches?0:x-ax)*w).toFixed(2)+'px');
      photo.style.setProperty('--photo-y',((reduce.matches?0:y-ay)*vh).toFixed(2)+'px');
    });
-   room.style.setProperty('--audience-blue',(reduce.matches?1:smooth((p-.66)/.34)).toFixed(3));
+   room.style.setProperty('--audience-blue','0');
    room.style.setProperty('--audience-text-scale',(reduce.matches?1:1+.055*smooth((p-.45)/.55)).toFixed(3));
  }
  function queue(){if(!raf)raf=requestAnimationFrame(paint)}
@@ -2012,17 +2051,17 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
  const normal=()=>Math.sqrt(-2*Math.log(Math.max(.000001,rand())))*Math.cos(TAU*rand());
  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
  let grains=null,frameId=0;
- function mode(x,y,k,strength){
-   for(let j=0;j<12;j++){
-     const rr=Math.max(.035,Math.hypot(x,y));
-     const u=k*x+.45*Math.sin(k*y*.32),v=k*(-.5*x+.8660254*y)+.35,z=k*(-.5*x-.8660254*y)-.42,radial=k*rr*1.12+.55;
-     const f=Math.cos(u)+Math.cos(v)+Math.cos(z)+1.55*Math.cos(radial);
-     const gx=-Math.sin(u)+.5*(Math.sin(v)+Math.sin(z))-1.736*Math.sin(radial)*x/rr;
-     const gy=.8660254*(Math.sin(z)-Math.sin(v))-1.736*Math.sin(radial)*y/rr;
-     const step=.065/k*strength*Math.tanh(f*1.3);
-     x+=gx*step;y+=gy*step;const len=Math.hypot(x,y);if(len>.98){x*=.98/len;y*=.98/len}
-   }
-   return [x,y];
+ // The last resonance is not a replay of the opening geometry: a five-fold,
+ // rotating interference rosette, with grains clustered around warped rings.
+ function mode(x,y,phase,strength){
+   const r=Math.hypot(x,y),theta=Math.atan2(y,x);
+   const modulation=.078*Math.sin(theta*5+r*8+phase)*Math.sin(Math.PI*r);
+   const warp=r+modulation;
+   const node=Math.round(warp*5.7+.13*Math.cos(theta*5+phase))/5.7;
+   const pull=.39+.43*strength;
+   const radius=clamp(r+(node-warp)*pull,0,.98);
+   const angle=theta+.19*(1-r)+.085*Math.sin(5*theta+7*r+phase)*strength;
+   return [Math.cos(angle)*radius,Math.sin(angle)*radius];
  }
  function init(){
    if(grains)return;
@@ -2030,7 +2069,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    grains=Array.from({length:N},()=>{
      const a=rand()*TAU,r=Math.sqrt(rand())*.96,theta=a+.065*Math.sin(3*a+1.1)*r;
      const x=Math.cos(theta)*r,y=Math.sin(theta)*r,strength=.15+.85*rand(),spread=.009+.018*(1-strength);
-     const A=mode(x,y,9.75,strength),B=mode(x,y,14.75,strength),dx=normal()*spread,dy=normal()*spread;
+     const A=mode(x,y,.2,strength),B=mode(x,y,1.35,strength),dx=normal()*spread,dy=normal()*spread;
      return {ax:A[0]+dx,ay:A[1]+dy,bx:B[0]+dx,by:B[1]+dy,p:rand()*TAU,s:.70+rand()*1.04,
        u:rand(),cross:Math.max(-3.3,Math.min(3.3,normal())),f:rand(),m:.45+.9*rand(),weight:.30+.70*rand()};
    });
@@ -2051,21 +2090,23 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    const dpr=Math.min(devicePixelRatio||1,1.5);
    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-   if(tr.top>=h||bookingRect.bottom<=0)return;
-   const R=w<720?Math.min(w*.49,h*.37):Math.min(w*.33,h*.48),cx=br.left+br.width*.55,cy=br.top+br.height*.52;
-   const start=tr.top+tr.height*.20,finish=cy+R*.10,length=Math.max(h*.7,finish-start);
+   const rising=matchMedia('(min-width:721px) and (min-height:800px) and (prefers-reduced-motion:no-preference)').matches;
+   const streamTop=tr.top-(rising?h*.32:0);
+   if(streamTop>=h||bookingRect.bottom<=0)return;
+   const R=w<720?Math.min(w*.49,h*.37):Math.min(w*.33,h*.48),cx=br.left+br.width*.55,cy=br.top+br.height*.52-(w<720?38:76);
+   const start=streamTop+tr.height*.15,finish=cy+R*.10,length=Math.max(h*.7,finish-start);
    const arrival=still?1:smooth((h*.94-bookingRect.top)/(h*.74));
    const currentVisible=!still&&start<h&&finish+R*.12>0;
    if(!currentVisible&&!arrival)return;
    init();
    const t=still?0:now/1000,change=.5+.5*Math.sin(t*.16),pulse=.2+.8*Math.abs(Math.sin(t*2.7)),span=h*1.24;
-   const widthBase=Math.min(w*.116,h*.167);
-   const darkRects=currentVisible?[...document.querySelectorAll('#visit .terms-notes,#visit #faq')].map(e=>e.getBoundingClientRect()).filter(r=>r.bottom>0&&r.top<h):[];
-   // Preserve the same grain path over graphite panels, without white particles
-   // on the separate quiet completion screen.
-   g.save();g.beginPath();g.rect(0,Math.max(0,tr.top),w,Math.max(0,Math.min(h,bookingRect.bottom)-Math.max(0,tr.top)));g.clip();
+   const widthBase=Math.min(w*.146,h*.206);
+   const darkRects=[...document.querySelectorAll('#visit .terms-notes,#visit #faq')].map(e=>({r:e.getBoundingClientRect(),radius:parseFloat(getComputedStyle(e).borderTopLeftRadius)||0})).filter(({r})=>r.bottom>0&&r.top<h);
+   // Cut the opaque panel silhouettes out of the particle layer: the stream passes behind them.
+   g.save();g.beginPath();g.rect(0,Math.max(0,streamTop),w,Math.max(0,Math.min(h,bookingRect.bottom)-Math.max(0,streamTop)));g.clip();
+   if(darkRects.length){g.beginPath();g.rect(0,0,w,h);for(const {r,radius} of darkRects)g.roundRect(r.left,r.top,r.width,r.height,radius);g.clip('evenodd')}
    for(let band=0;band<3;band++){
-     const darkInk=['#12191e','#1b252c','#23364a'][band],lightInk=['#7b8ca5','#8299b6','#879db8'][band];let ink=darkInk;g.fillStyle=ink;
+     g.fillStyle=['#12191e','#1b252c','#23364a'][band];
      const bandAlpha=[.86,.64,.41][band];
      for(let i=band;i<grains.length;i+=3){
        const q=grains[i];
@@ -2080,9 +2121,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
          // Fade the current only inside the forming resonance. Before that,
          // the same soft-edged field continues through every screen.
          const fadeIntoRing=1-smooth((sy-finish+R*.22)/(R*.36));
-         const fringe=Math.exp(-q.cross*q.cross*.18);
-         const alpha=fadeIn*fadeIntoRing*fringe*(.50+.50*q.weight)*(.74+.26*Math.sin(q.p+t*.39+u*12))*bandAlpha*.54;
-         if(alpha>.012&&sx>-4&&sx<w+4&&sy>=tr.top&&sy<h+4){const overDark=darkRects.some(r=>sx>=r.left&&sx<=r.right&&sy>=r.top&&sy<=r.bottom);const color=overDark?lightInk:darkInk;if(ink!==color){g.fillStyle=color;ink=color}g.globalAlpha=alpha*(overDark?.77:1);g.fillRect(sx,sy,q.s,q.s)}
+         const fringe=Math.exp(-q.cross*q.cross*.13);
+         const alpha=fadeIn*fadeIntoRing*fringe*(.50+.50*q.weight)*(.74+.26*Math.sin(q.p+t*.39+u*12))*bandAlpha*.75;
+         if(alpha>.012&&sx>-4&&sx<w+4&&sy>=streamTop&&sy<h+4){g.globalAlpha=alpha;g.fillRect(sx,sy,q.s,q.s)}
        }
        if(arrival>0){
          let x=mix(q.ax,q.bx,change),y=mix(q.ay,q.by,change),r=Math.hypot(x,y),theta=Math.atan2(y,x);
@@ -2099,7 +2140,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
          const scale=(i%7===0?1.19:1)*(1.19-.19*arrival);
          const fx=cx+x*R*scale,fy=cy+y*R*scale;
          const alpha=arrival*(1-edge*(.16+.67*fray))*(.82+.18*q.weight)*bandAlpha*smooth((fy-bookingRect.top)/(h*.12));
-         if(alpha>.012&&fx>-4&&fx<w+4&&fy>tr.top&&fy<h+4){if(ink!==darkInk){g.fillStyle=darkInk;ink=darkInk}g.globalAlpha=alpha;g.fillRect(fx,fy,q.s,q.s)}
+         if(alpha>.012&&fx>-4&&fx<w+4&&fy>streamTop&&fy<h+4){g.globalAlpha=alpha;g.fillRect(fx,fy,q.s,q.s)}
        }
      }
    }
@@ -2144,5 +2185,48 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
 })();
 </script>
 
+<script>
+/* Scroll-driven transition: hold the current screen in place while the gradient rises. */
+(()=>{
+ const section=document.querySelector('#session'),panel=section?.querySelector('.prep-panel'),launch=document.querySelector('.prep-launch'),demo=document.querySelector('#demo'),quiet=demo?.querySelector('.res-end');
+ if(!section||!panel||!launch||!demo||!quiet)return;
+ const media=matchMedia('(min-width:721px) and (min-height:800px) and (prefers-reduced-motion:no-preference)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+ let scheduled=0;
+ function progress(el,stage){const r=el.getBoundingClientRect(),h=stage.getBoundingClientRect().height;return clamp(-r.top/Math.max(1,r.height-h))}
+ function paint(){
+   scheduled=0;
+   const h=innerHeight,prepared=!demo.classList.contains('receiver-active')&&media.matches,completed=demo.classList.contains('session-finished')&&media.matches;
+   const memo=prepared?progress(section,panel):0,end=completed?progress(demo,demo.querySelector('#receiver-drawer')):0;
+   panel.style.setProperty('--rise-y',(100-130*smooth((memo-.16)/.84)).toFixed(2)+'%');
+   quiet.style.setProperty('--rise-y',(100-130*smooth((end-.10)/.90)).toFixed(2)+'%');
+   const l=launch.getBoundingClientRect(),enter=smooth((h-l.top)/(h*.34));
+   const grow=reduce.matches?0:Math.max(enter,smooth(memo/.26));
+   const width=254+(Math.max(254,Math.min(620,panel.clientWidth*.76))-254)*grow;
+   panel.style.setProperty('--launch-width',width.toFixed(1)+'px');
+ }
+ function queue(){if(!scheduled)scheduled=requestAnimationFrame(paint)}
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});
+ media.addEventListener('change',queue);reduce.addEventListener('change',queue);
+ new MutationObserver(queue).observe(demo,{attributes:true,attributeFilter:['class']});
+ new ResizeObserver(queue).observe(panel);queue();
+ /* The memo keeps its traveling gradient and gains a light perspective response. */
+ for(const tile of panel.querySelectorAll('.prep-tile')){
+   tile.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;
+     const r=tile.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);
+     tile.style.setProperty('--tile-rx',((.5-y)*6).toFixed(2)+'deg');tile.style.setProperty('--tile-ry',((x-.5)*8).toFixed(2)+'deg');
+   },{passive:true});
+   tile.addEventListener('pointerleave',()=>{tile.style.removeProperty('--tile-rx');tile.style.removeProperty('--tile-ry')});
+ }
+ /* The cost labels gently lift away from the pointer, without shifting their layout. */
+ for(const row of document.querySelectorAll('#visit .terms-main dl>div,#visit .terms-main>p')){
+   row.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;
+     const r=row.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);
+     row.style.setProperty('--text-x',((.5-x)*10).toFixed(2)+'px');row.style.setProperty('--text-y',(-3-5*(1-Math.abs(y-.5)*2)).toFixed(2)+'px');
+   },{passive:true});
+   row.addEventListener('pointerleave',()=>{row.style.removeProperty('--text-x');row.style.removeProperty('--text-y')});
+ }
+})();
+</script>
 </body>
 </html>
