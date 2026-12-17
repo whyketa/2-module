@@ -479,13 +479,7 @@ main .guide-scene{background:transparent;position:relative;z-index:6;border:0;pa
 <style>
 /* A continuous progression of the identity's blue light through six cards. */
 .guide-heading h2{font-size:clamp(23px,2.1vw,32px);font-weight:700;line-height:1.13;color:#fff;letter-spacing:-.035em}
-.guide-card{background:radial-gradient(ellipse at var(--card-light-x,var(--glow-x,90%)) var(--card-light-y,var(--glow-y,85%)),#92bcfa 0%,#c9ddfc 37%,transparent 76%),#fff;color:#171717}
-.guide-row:nth-child(1){--glow-x:96%;--glow-y:90%}
-.guide-row:nth-child(2){--glow-x:5%;--glow-y:100%}
-.guide-row:nth-child(3){--glow-x:100%;--glow-y:46%}
-.guide-row:nth-child(4){--glow-x:0%;--glow-y:40%}
-.guide-row:nth-child(5){--glow-x:90%;--glow-y:0%}
-.guide-row:nth-child(6){--glow-x:0%;--glow-y:5%}
+.guide-card{background:radial-gradient(ellipse var(--field-rx,550px) var(--field-ry,460px) at var(--card-light-x,0px) var(--card-light-y,0px),rgba(112,164,248,var(--field-alpha,0)) 0%,rgba(173,205,252,calc(var(--field-alpha,0)*.86)) 36%,rgba(222,235,255,calc(var(--field-alpha,0)*.42)) 69%,transparent 100%),#fff;color:#171717}
 </style>
 </head>
 <body>
@@ -1035,52 +1029,62 @@ function ticketPdf(jpeg, width, height) {
 
 </script>
 <script>
-/* Gentle, local movement of the existing blue glow in each guide card. */
+/* One continuous light field shared by all six cards, clipped to their surfaces. */
 (() => {
+  const sheet=document.querySelector('.guide-sheet');
+  if(!sheet)return;
+  const cards=[...sheet.querySelectorAll('.guide-card')];
   const enabled=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const clamp=v=>Math.max(0,Math.min(100,v));
-  for(const card of document.querySelectorAll('.guide-card')){
-    const css=getComputedStyle(card);
-    const bx=parseFloat(css.getPropertyValue('--glow-x'))||0;
-    const by=parseFloat(css.getPropertyValue('--glow-y'))||0;
-    let x=bx,y=by,tx=bx,ty=by,raf=0,last=0;
-    function frame(now){
-      raf=0;
-      const dt=last?Math.min(now-last,50):16.7;
-      last=now;
-      const ease=1-Math.exp(-dt/155);
-      x+=(tx-x)*ease;
-      y+=(ty-y)*ease;
-      const settled=Math.abs(tx-x)+Math.abs(ty-y)<.05;
-      if(settled){x=tx;y=ty;last=0}
-      card.style.setProperty('--card-light-x',x.toFixed(2)+'%');
-      card.style.setProperty('--card-light-y',y.toFixed(2)+'%');
-      if(!settled)raf=requestAnimationFrame(frame);
+  let x=0,y=0,tx=0,ty=0,alpha=0,targetAlpha=0,raf=0,last=0;
+  let pointer=null;
+  function paint(now){
+    raf=0;
+    const dt=last?Math.min(now-last,50):16.7;
+    last=now;
+    const rect=sheet.getBoundingClientRect();
+    if(pointer){
+      tx=pointer.x-rect.left;ty=pointer.y-rect.top;
+      targetAlpha=pointer.x>=rect.left&&pointer.x<=rect.right&&pointer.y>=rect.top&&pointer.y<=rect.bottom?1:0;
     }
-    function wake(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
-    card.addEventListener('pointermove',e=>{
-      if(!enabled.matches||e.pointerType==='touch')return;
-      const r=card.getBoundingClientRect();
-      if(!r.width||!r.height)return;
-      const px=clamp(100*(e.clientX-r.left)/r.width);
-      const py=clamp(100*(e.clientY-r.top)/r.height);
-      // Preserve the original composition: follow most of the cursor travel with soft inertia.
-      tx=bx+(px-bx)*.92;
-      ty=by+(py-by)*.92;
-      wake();
-    },{passive:true});
-    function reset(){tx=bx;ty=by;if(enabled.matches)wake()}
-    card.addEventListener('pointerleave',reset,{passive:true});
-    card.addEventListener('pointercancel',reset,{passive:true});
-    enabled.addEventListener('change',()=>{
-      if(!enabled.matches){
-        if(raf)cancelAnimationFrame(raf);
-        raf=last=0;x=tx=bx;y=ty=by;
-        card.style.removeProperty('--card-light-x');
-        card.style.removeProperty('--card-light-y');
-      }
-    });
+    const ease=1-Math.exp(-dt/155);
+    x+=(tx-x)*ease;y+=(ty-y)*ease;
+    alpha+=(targetAlpha-alpha)*(1-Math.exp(-dt/190));
+    const moving=Math.abs(tx-x)+Math.abs(ty-y)>.15||Math.abs(targetAlpha-alpha)>.002;
+    if(!moving){x=tx;y=ty;alpha=targetAlpha}
+    // Every card samples the exact same global ellipse. No clamping or
+    // resetting at the edges of an individual card.
+    const rx=Math.min(570,Math.max(300,rect.width*.40));
+    const ry=Math.min(500,Math.max(330,innerHeight*.54));
+    for(const card of cards){
+      const box=card.getBoundingClientRect();
+      card.style.setProperty('--card-light-x',(x-(box.left-rect.left)).toFixed(2)+'px');
+      card.style.setProperty('--card-light-y',(y-(box.top-rect.top)).toFixed(2)+'px');
+      card.style.setProperty('--field-rx',rx.toFixed(1)+'px');
+      card.style.setProperty('--field-ry',ry.toFixed(1)+'px');
+      card.style.setProperty('--field-alpha',alpha.toFixed(4));
+    }
+    if(moving)raf=requestAnimationFrame(paint);else last=0;
   }
+  function wake(){if(!raf){last=0;raf=requestAnimationFrame(paint)}}
+  sheet.addEventListener('pointermove',e=>{
+    if(!enabled.matches||e.pointerType==='touch')return;
+    const rect=sheet.getBoundingClientRect();
+    pointer={x:e.clientX,y:e.clientY};
+    if(alpha<.005){x=tx=e.clientX-rect.left;y=ty=e.clientY-rect.top}
+    targetAlpha=1;wake();
+  },{passive:true});
+  function reset(){pointer=null;targetAlpha=0;if(enabled.matches)wake()}
+  sheet.addEventListener('pointerleave',reset,{passive:true});
+  sheet.addEventListener('pointercancel',reset,{passive:true});
+  addEventListener('scroll',()=>{if(pointer&&enabled.matches)wake()},{passive:true});
+  addEventListener('resize',()=>{if(pointer&&enabled.matches)wake()});
+  enabled.addEventListener('change',()=>{
+    if(!enabled.matches){
+      if(raf)cancelAnimationFrame(raf);
+      raf=last=0;alpha=targetAlpha=0;pointer=null;
+      for(const card of cards)card.style.removeProperty('--field-alpha');
+    }
+  });
 })();
 </script>
 </body>
