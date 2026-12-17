@@ -666,8 +666,8 @@ main #visit.information-block{background:#232526}
 </style>
 <style>
 .guide-sheet{clip-path:inset(0 round 32px)}
-.guide-resonance{position:absolute;top:var(--guide-y,0px);left:0;width:100%;height:100svh;pointer-events:none;z-index:0;opacity:.72}
-.guide-resonance canvas{width:100%;height:100%;display:block;filter:invert(1) brightness(1.35)}
+
+
 .guide-heading,.guide-steps{z-index:1}
 .guide-number span{background:#232526b0}
 #receiver-drawer .res-dial{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
@@ -677,22 +677,28 @@ main #visit.information-block{background:#232526}
 .res-center #voice-question{animation:res-prompt-in .5s ease both}
 @keyframes res-prompt-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:720px){.guide-sheet{clip-path:inset(0 round 24px)}}
-@media(prefers-reduced-motion:reduce){.guide-resonance{display:none}#receiver-drawer .res-dial{transition:none}.res-center #voice-question{animation:none}}
+@media(prefers-reduced-motion:reduce){#receiver-drawer .res-dial{transition:none}.res-center #voice-question{animation:none}}
 </style>
 <style>
-/* The six light openings reveal one live field behind an opaque graphite sheet. */
+/* Restore clean gradient card surfaces. */
 .guide-sheet{background:#232526}
 .guide-card{isolation:isolate;overflow:hidden}
-.guide-window{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.76}
+
 .guide-card h3,.guide-card p{position:relative;z-index:1}
 .guide-number span{background:#232526}
-.guide-resonance{display:none!important}
+
 #receiver-drawer .res-knob input{cursor:grab}
 #receiver-drawer .res-knob input:active{cursor:grabbing}
 @media(prefers-reduced-motion:no-preference){
  .audience-photo{opacity:var(--photo-reveal,1);transform:translate(-50%,-50%) scale(var(--photo-scale,1));will-change:opacity,transform}
 }
-@media(prefers-reduced-motion:reduce){.guide-window{display:none}}
+
+</style>
+<style>
+/* Clean white-blue cards with independent entrances. */
+@media(prefers-reduced-motion:no-preference){
+ .guide-card{opacity:var(--guide-enter,1);transform:translateY(var(--guide-rise,0px)) scale(var(--guide-scale,1));transform-origin:center;will-change:opacity,transform}
+}
 </style>
 </head>
 <body>
@@ -710,12 +716,12 @@ main #visit.information-block{background:#232526}
       <h2 id="gateway-title">Сеанс проходит в&nbsp;специально оборудованном помещении.</h2>
     </div>
     <div class="guide-steps">
-      <article class="guide-row guide-left"><div class="guide-card"><canvas class="guide-window" aria-hidden="true"></canvas><h3>Проходим зеркальный шлюз</h3><p>Перед работой с&nbsp;приёмником необходимо пройти через зеркальный шлюз. Он помогает подготовиться к&nbsp;связи.</p></div><div class="guide-number" aria-hidden="true"><span>1</span></div></article>
-<article class="guide-row guide-right"><div class="guide-card"><canvas class="guide-window" aria-hidden="true"></canvas><h3>Очищаемся от&nbsp;шума</h3><p>Избавляем вашу ауру от&nbsp;лишнего шума, чтобы вы могли слышать нужные волны.</p></div><div class="guide-number" aria-hidden="true"><span>2</span></div></article>
-<article class="guide-row guide-left"><div class="guide-card"><canvas class="guide-window" aria-hidden="true"></canvas><h3>Настраиваем резонанс</h3><p>Сосредотачиваемся на&nbsp;человеке, которого хотим услышать, и&nbsp;настраиваемся на&nbsp;его звучание.</p></div><div class="guide-number" aria-hidden="true"><span>3</span></div></article>
-<article class="guide-row guide-right"><div class="guide-card"><canvas class="guide-window" aria-hidden="true"></canvas><h3>Садимся за&nbsp;стол</h3><p>Занимаем место перед приёмником и&nbsp;с&nbsp;помощью грубой настройки находим нужный диапазон частот.</p></div><div class="guide-number" aria-hidden="true"><span>4</span></div></article>
-<article class="guide-row guide-left"><div class="guide-card"><canvas class="guide-window" aria-hidden="true"></canvas><h3>Ловим волну</h3><p>С&nbsp;помощью тонкой настройки подключаемся к&nbsp;нужному каналу.</p></div><div class="guide-number" aria-hidden="true"><span>5</span></div></article>
-<article class="guide-row guide-right"><div class="guide-card"><canvas class="guide-window" aria-hidden="true"></canvas><h3>Начинаем диалог</h3><p>Произносим обращение. И&nbsp;если слышно эхо, переключаем приёмник в&nbsp;режим приёма.</p></div><div class="guide-number" aria-hidden="true"><span>6</span></div></article>
+      <article class="guide-row guide-left"><div class="guide-card"><h3>Проходим зеркальный шлюз</h3><p>Перед работой с&nbsp;приёмником необходимо пройти через зеркальный шлюз. Он помогает подготовиться к&nbsp;связи.</p></div><div class="guide-number" aria-hidden="true"><span>1</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card"><h3>Очищаемся от&nbsp;шума</h3><p>Избавляем вашу ауру от&nbsp;лишнего шума, чтобы вы могли слышать нужные волны.</p></div><div class="guide-number" aria-hidden="true"><span>2</span></div></article>
+<article class="guide-row guide-left"><div class="guide-card"><h3>Настраиваем резонанс</h3><p>Сосредотачиваемся на&nbsp;человеке, которого хотим услышать, и&nbsp;настраиваемся на&nbsp;его звучание.</p></div><div class="guide-number" aria-hidden="true"><span>3</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card"><h3>Садимся за&nbsp;стол</h3><p>Занимаем место перед приёмником и&nbsp;с&nbsp;помощью грубой настройки находим нужный диапазон частот.</p></div><div class="guide-number" aria-hidden="true"><span>4</span></div></article>
+<article class="guide-row guide-left"><div class="guide-card"><h3>Ловим волну</h3><p>С&nbsp;помощью тонкой настройки подключаемся к&nbsp;нужному каналу.</p></div><div class="guide-number" aria-hidden="true"><span>5</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card"><h3>Начинаем диалог</h3><p>Произносим обращение. И&nbsp;если слышно эхо, переключаем приёмник в&nbsp;режим приёма.</p></div><div class="guide-number" aria-hidden="true"><span>6</span></div></article>
     </div>
   </div>
 </section>
@@ -822,9 +828,6 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   const g=canvas.getContext('2d',{alpha:true});if(!g)return;
   const section=canvas.closest('.hero'),stage=canvas.closest('.hero-stage'),cards=stage.querySelector('.signal-stage');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const guide=document.querySelector('.guide-sheet');
-  const windowsCanvas=[...guide.querySelectorAll('.guide-window')].map(c=>({canvas:c,card:c.parentElement,ctx:c.getContext('2d')}));
-  let heroVisible=true,guideVisible=false;
   const TAU=Math.PI*2;
   const clamp=x=>Math.max(0,Math.min(1,x));
   const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u)};
@@ -902,9 +905,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--dust',disperse.toFixed(3));
     // Typography appears independently: no clouds pull toward the side copy.
     const windows=[[.23,.35],[.32,.42],[.36,.46]];
-    const guideRect=guide.getBoundingClientRect();
-    const cover=still?0:smooth(.05,.46,1-guideRect.top/innerHeight);
-    const textOpacity=windows.map(([a,b])=>still?1:smooth(a,b,scroll)*(1-cover));
+    const textOpacity=windows.map(([a,b])=>still?1:smooth(a,b,scroll));
     stage.style.setProperty('--principle-title',textOpacity[0].toFixed(3));
     stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
@@ -1040,24 +1041,10 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       }
     }
     g.globalAlpha=1;
-    // Each opening samples the same viewport-aligned live particle field.
-    // The charcoal sheet is completely opaque outside the card windows.
-    if(!still&&guideRect.top<innerHeight&&guideRect.bottom>0){
-      const vw=guide.clientWidth,vh=innerHeight;
-      for(const win of windowsCanvas){
-        const {canvas:c,card,ctx}=win;
-        const box=card.getBoundingClientRect();
-        if(!ctx||box.bottom<=0||box.top>=vh||box.width<=0||box.height<=0)continue;
-        const cw=Math.round(box.width*dpr),ch=Math.round(box.height*dpr);
-        if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
-        ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,box.width,box.height);
-        ctx.drawImage(canvas,guideRect.left-box.left,-box.top,vw,vh);
-      }
-    }
     if(!still)raf=requestAnimationFrame(draw);
   }
   function wake(){if(!raf&&visible&&!document.hidden){previous=0;raf=requestAnimationFrame(draw)}}
-  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.target===section)heroVisible=entry.isIntersecting;else guideVisible=entry.isIntersecting}visible=heroVisible||guideVisible;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}});observer.observe(section);observer.observe(guide);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}}).observe(section);
   addEventListener('resize',wake,{passive:true});addEventListener('scroll',wake,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else wake()});
   reduced.addEventListener('change',wake);wake();
@@ -1620,22 +1607,33 @@ function ticketPdf(jpeg, width, height) {
 })();
 </script>
 <script>
-/* Gentle depth reveal for the future photographs, without lateral sliding. */
+/* Individual scroll entrances; neither gallery moves sideways. */
 (()=>{
- const room=document.getElementById('room');if(!room)return;
- const photos=[...room.querySelectorAll('.audience-photo')];
+ const room=document.getElementById('room'),guide=document.querySelector('.guide-sheet');
+ if(!room||!guide)return;
+ const photos=[...room.querySelectorAll('.audience-photo')],cards=[...guide.querySelectorAll('.guide-card')];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=x=>Math.max(0,Math.min(1,x));
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+ // Alternate left and right with a unique interval for each photograph.
+ const order=[1,4,0,5,2,6,3,7];
  let raf=0;
  function paint(){
    raf=0;const r=room.getBoundingClientRect(),vh=innerHeight;
-   const progress=clamp((vh-r.top)/Math.max(1,vh*.95));
+   const progress=clamp((vh-r.top)/Math.max(1,vh*.98));
    photos.forEach((photo,i)=>{
-     const offset=(i%4)*.09;
-     const v=reduce.matches?1:smooth((progress-.08-offset)/(.86-.08-offset));
-     photo.style.setProperty('--photo-reveal',(.12+.88*v).toFixed(3));
-     photo.style.setProperty('--photo-scale',(.87+.13*v).toFixed(3));
+     const offset=order.indexOf(i)*.085;
+     const v=reduce.matches?1:smooth((progress-.06-offset)/.30);
+     photo.style.setProperty('--photo-reveal',v.toFixed(3));
+     photo.style.setProperty('--photo-scale',(.78+.22*v).toFixed(3));
+   });
+   cards.forEach(card=>{
+     // Measure the stable row instead of the animated card.
+     const box=card.closest('.guide-row').getBoundingClientRect();
+     const v=reduce.matches?1:smooth((vh*.95-box.top)/(vh*.48));
+     card.style.setProperty('--guide-enter',v.toFixed(3));
+     card.style.setProperty('--guide-rise',((1-v)*28).toFixed(2)+'px');
+     card.style.setProperty('--guide-scale',(.95+.05*v).toFixed(3));
    });
  }
  function queue(){if(!raf)raf=requestAnimationFrame(paint)}
