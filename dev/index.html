@@ -500,7 +500,7 @@ main #room.audience-scene::before{display:none}
 .preparation-content{position:relative;z-index:1}
 .preparation-pointer-light,.preparation-glass{position:absolute;inset:0;pointer-events:none}
 .preparation-pointer-light{z-index:0;background:radial-gradient(ellipse 65% 58% at var(--prep-x,85%) var(--prep-y,50%),rgba(15,107,245,.24),rgba(15,107,245,.08) 46%,transparent 100%);opacity:var(--prep-alpha,0);transition:opacity .85s ease}
-.preparation-glass{z-index:1;background:rgba(80,80,87,.43);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);opacity:0;transition:opacity .65s ease;visibility:hidden}
+.preparation-glass{z-index:1;background:rgba(255,255,255,.82);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);opacity:0;transition:opacity .65s ease;visibility:hidden}
 .preparation-glass.is-ready{visibility:visible}
 @media(hover:hover) and (pointer:fine){.preparation-scene .session-pinned:hover .preparation-glass.is-ready{opacity:1}}
 @media(max-width:720px){.preparation-content{width:calc(100% - 14px)}}
