@@ -443,7 +443,7 @@ main .preparation-scene{height:auto;min-height:100svh}
  main .guide-scene{margin-top:-100svh}
 }
 main .guide-scene{background:transparent;position:relative;z-index:6;border:0;padding:0;display:block}
-.guide-sheet{position:relative;min-height:100svh;border-radius:32px 32px 0 0;background:#232526;color:#fff;padding:clamp(110px,13vh,150px) var(--pad) 100px;display:grid;grid-template-columns:minmax(0,20%) minmax(0,80%);align-items:start;gap:0;isolation:isolate}
+.guide-sheet{position:relative;min-height:100svh;border-radius:32px;background:#232526;color:#fff;padding:clamp(110px,13vh,150px) var(--pad) 100px;display:grid;grid-template-columns:minmax(0,20%) minmax(0,80%);align-items:start;gap:0;isolation:isolate}
 .guide-heading{position:sticky;top:calc(var(--nav-height) + 60px);padding-top:90px;padding-right:24px;display:grid;gap:20px;align-content:start}
 .guide-heading h2{font-size:clamp(28px,2.7vw,42px);line-height:1.04;letter-spacing:-.04em}
 .guide-heading p{font-size:clamp(14px,1.1vw,17px);line-height:1.4;max-width:24ch;color:#fff;font-weight:700}
@@ -460,7 +460,7 @@ main .guide-scene{background:transparent;position:relative;z-index:6;border:0;pa
 .hero-stage .hero-orbit{opacity:1}
 @media(max-width:720px){
  @media(prefers-reduced-motion:no-preference){.hero{height:570vh}}
- .guide-sheet{padding:calc(var(--nav-height) + 32px) var(--pad) 64px;display:block;border-radius:24px 24px 0 0}
+ .guide-sheet{padding:calc(var(--nav-height) + 32px) var(--pad) 64px;display:block;border-radius:24px}
  .guide-heading{position:relative;top:auto;padding:0 0 32px}
  .guide-heading h2 br{display:none}
  .guide-heading p{max-width:38ch}
@@ -479,7 +479,15 @@ main .guide-scene{background:transparent;position:relative;z-index:6;border:0;pa
 <style>
 /* A continuous progression of the identity's blue light through six cards. */
 .guide-heading h2{font-size:clamp(23px,2.1vw,32px);font-weight:700;line-height:1.13;color:#fff;letter-spacing:-.035em}
-.guide-card{background:radial-gradient(ellipse var(--field-rx,550px) var(--field-ry,460px) at var(--card-light-x,0px) var(--card-light-y,0px),rgba(112,164,248,var(--field-alpha,0)) 0%,rgba(173,205,252,calc(var(--field-alpha,0)*.86)) 36%,rgba(222,235,255,calc(var(--field-alpha,0)*.42)) 69%,transparent 100%),#fff;color:#171717}
+.guide-card{background:radial-gradient(ellipse var(--field-rx,550px) var(--field-ry,460px) at var(--card-light-x,0px) var(--card-light-y,0px),rgba(112,164,248,var(--field-alpha,0)) 0%,rgba(173,205,252,calc(var(--field-alpha,0)*.86)) 36%,rgba(222,235,255,calc(var(--field-alpha,0)*.42)) 69%,transparent 100%),radial-gradient(ellipse at var(--rest-x,90%) var(--rest-y,90%),#dce9fc 0%,#edf4ff 34%,#fff 78%);color:#171717}
+</style>
+<style>
+/* Quiet resting light under the single shared interactive field. */
+.guide-row:nth-child(odd){--rest-x:100%;--rest-y:100%}
+.guide-row:nth-child(even){--rest-x:0%;--rest-y:0%}
+main .guide-scene{background:transparent}
+main #room.audience-scene{background:#f8f8f7}
+main #room.audience-scene::before{display:none}
 </style>
 </head>
 <body>
