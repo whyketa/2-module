@@ -694,11 +694,48 @@ main #visit.information-block{background:#232526}
 }
 
 </style>
+
 <style>
-/* Clean white-blue cards with independent entrances. */
+/* Gallery only: a pinned, spacious depth reveal. */
 @media(prefers-reduced-motion:no-preference){
- .guide-card{opacity:var(--guide-enter,1);transform:translateY(var(--guide-rise,0px)) scale(var(--guide-scale,1));transform-origin:center;will-change:opacity,transform}
+ main #room.audience-scene{height:185svh;overflow:clip;isolation:auto}
+ .audience-pinned{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+ .audience-photo{opacity:var(--photo-reveal,1);transform:translate(-50%,-50%) translate(var(--photo-x,0px),var(--photo-y,0px)) scale(var(--photo-scale,1));will-change:opacity,transform}
+ .audience-preparation-flow{background-size:100% 285svh}
 }
+@media(prefers-reduced-motion:reduce){.audience-pinned{position:relative;height:100svh}}
+/* The demonstration is part of the scroll, not a blocking modal. */
+main #demo{position:relative;min-height:100svh;isolation:isolate;overflow:hidden}
+main #demo .demo-cover{width:100%;max-width:none;min-height:calc(100svh - 2*var(--pad));display:grid;grid-template-columns:minmax(0,45%) minmax(0,55%);align-items:center;gap:0;text-align:left}
+.demo-copy{position:relative;z-index:1;display:grid;justify-items:start;gap:28px}
+.demo-cover h2{font-size:clamp(38px,5vw,76px)}
+#demo-preview{width:100%;height:min(76svh,740px);display:block}
+#demo.receiver-active .demo-cover{visibility:hidden}
+#demo #receiver-drawer.immersive-receiver{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;z-index:2;overscroll-behavior:auto}
+#demo #receiver-drawer:not([open]){display:none}
+#demo #receiver-drawer .res-top{top:calc(var(--nav-height) + 18px)}
+#demo #receiver-drawer .res-end{background:linear-gradient(180deg,#232526 0%,#232526 46%,#424e62 72%,#a7c3ed 100%);outline:none}
+#demo .res-space[data-phase=end] #receiver-hands{pointer-events:none}
+#demo .res-space[data-phase=echo] .res-center{visibility:hidden}
+#demo #voice-echo{display:none!important}
+#demo #voice-status:empty{display:none}
+#demo #voice-question{background:rgba(248,251,255,.82);backdrop-filter:blur(16px)}
+/* Continuous grey-blue light from the quiet scene into the visit information. */
+main #visit.information-block{background:linear-gradient(180deg,#a7c3ed 0%,#d1e1fa 26%,#f8f8f7 67%,#f8f8f7 100%);color:#171717;border-radius:0;overflow:visible}
+main #visit.information-block::before{display:none}
+#visit .information-body{padding:clamp(65px,9vh,110px) 0 0;gap:clamp(64px,11vh,125px)}
+#visit .information-terms{padding-inline:var(--pad)}
+#visit .terms-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,96px)}
+#visit .terms-notes{aspect-ratio:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.4vh,24px);padding:clamp(25px,4vw,65px);background:rgba(255,255,255,.32);backdrop-filter:blur(18px);border:1px solid #ffffff95;border-radius:28px;color:#171717}
+#visit .terms-notes h3{color:#171717;font-size:clamp(30px,3.8vw,56px);line-height:1.04;letter-spacing:-.04em}
+#visit .terms-notes p{font-size:clamp(15px,1.35vw,20px);line-height:1.42}
+#visit .terms-main dt,#visit .terms-main dd{color:#171717}
+#visit .terms-main dl>div{border-color:#17171730}
+#visit #faq.information-faq{background:#232526;color:#fff;border-radius:32px;padding:clamp(60px,9vh,110px) var(--pad);margin:0;min-height:0}
+#visit #faq details p{color:#e4e6eb}
+main #booking{background:#f8f8f7;padding-top:0}
+main #booking .booking-end{background:linear-gradient(180deg,#f8f8f7 0%,#e8effa 43%,#bac9e2 100%)}
+@media(max-width:720px){main #demo .demo-cover{grid-template-columns:1fr;min-height:calc(100svh - 2*var(--pad));align-content:center;gap:0}.demo-copy{gap:20px}#demo-preview{height:43svh}#visit .terms-grid{grid-template-columns:1fr}#visit .terms-notes{aspect-ratio:auto;min-height:360px}#visit #faq.information-faq{border-radius:24px}#demo #receiver-drawer .res-top{top:calc(var(--nav-height) + 8px)}}
 </style>
 </head>
 <body>
@@ -726,7 +763,7 @@ main #visit.information-block{background:#232526}
   </div>
 </section>
 <div class="audience-preparation-flow">
-<section class="room-text service-scene audience-scene" id="room" aria-labelledby="service-title">
+<section class="room-text service-scene audience-scene" id="room" aria-labelledby="service-title"><div class="audience-pinned">
   <div class="audience-gallery" aria-hidden="true"><div class="audience-photo audience-photo-1 media" data-src="assets/audience-01.webp"><span>Портрет посетителя</span></div>
 <div class="audience-photo audience-photo-2 media" data-src="assets/audience-02.webp"><span>Человек в пространстве</span></div>
 <div class="audience-photo audience-photo-3 media" data-src="assets/audience-03.webp"><span>Зеркальное отражение</span></div>
@@ -744,7 +781,7 @@ main #visit.information-block{background:#232526}
 <div class="audience-item" tabindex="0"><span>сказать то, что не успел</span><svg class="audience-wave audience-wave-left" viewBox="0 0 240 40" aria-hidden="true"><g fill="currentColor"><path d="M4 5 C5 16 11 19 24 20 C11 21 5 24 4 35Z"/><path d="M70 4 C71 16 83 19 110 20 C83 21 71 24 70 36Z"/><path d="M157 1 C159 15 178 19 239 20 C178 21 159 25 157 39Z"/></g></svg><svg class="audience-wave audience-wave-right" viewBox="0 0 240 40" aria-hidden="true"><g fill="currentColor" transform="translate(240 0) scale(-1 1)"><path d="M4 5 C5 16 11 19 24 20 C11 21 5 24 4 35Z"/><path d="M70 4 C71 16 83 19 110 20 C83 21 71 24 70 36Z"/><path d="M157 1 C159 15 178 19 239 20 C178 21 159 25 157 39Z"/></g></svg></div>
     </div>
   </div>
-</section>
+</div></section>
 <section class="session session-scene preparation-scene" id="session" aria-labelledby="session-title">
   <div class="session-pinned">
     <div class="preparation-pointer-light" aria-hidden="true"></div>
@@ -763,23 +800,22 @@ main #visit.information-block{background:#232526}
   </div>
 </section>
 </div>
-<section aria-label="Переход к настройке" class="ticker-section"><div class="ticker"><span>ШУМ　·　ПОИСК　·　РЕЗОНАНС　·　ПРИЁМ　·　</span><span aria-hidden="true">ШУМ　·　ПОИСК　·　РЕЗОНАНС　·　ПРИЁМ　·　</span></div></section><section id="demo" aria-labelledby="demo-title"><div class="demo-cover"><h2 id="demo-title">Попробуйте демонстрацию приёмника</h2><button id="demo-open" type="button">Начать настройку</button></div></section>
-<section class="visit-terms information-block" id="visit" aria-labelledby="visit-title"><div class="information-body"><div class="information-terms"><h2 id="visit-title">Условия и&nbsp;стоимость</h2><div class="terms-grid"><div class="terms-main"><dl><div><dt>Стоимость сеанса</dt><dd>Уточняется</dd></div><div><dt>Продолжительность</dt><dd>Уточняется</dd></div><div><dt>Возрастные ограничения</dt><dd>Уточняются</dd></div><div><dt>Формат</dt><dd>Индивидуальный сеанс</dd></div></dl><p>В сеанс входит подготовка в зеркальном шлюзе, настройка приёмника и попытка установления связи.</p></div><div class="terms-notes stack"><h3>Что важно знать</h3><p>Ответ собеседника не гарантирован. Иногда для настройки необходимо больше одного сеанса.</p><p>В кабине вы остаётесь наедине с приёмником. Знакомый голос может усилить тоску — сеанс можно прервать в любой момент.</p><p>После сеанса можно остаться в тишине или сразу выйти.</p></div></div></div>
-<div class="information-faq" id="faq"><h2>Вопросы о&nbsp;сеансе</h2><div><details><summary>Что, если не получается выделить голос?</summary><p>Можно пройти шлюз ещё раз или завершить сеанс.</p></details><details><summary>Почему после эха бывает тихо?</summary><p>По правилам вымышленного мира эхо подтверждает передачу обращения, но ответ не гарантирован.</p></details><details><summary>Можно ли прервать сеанс?</summary><p>Да, в любой момент. Если вам станет тяжело, можно отложить встречу.</p></details><details><summary>Это реальная технология?</summary><p>Нет. Telemortis — учебный проект дизайн-фикции. Демонстрация и запись на сеанс не являются реальными услугами.</p></details></div></div></div><div class="information-transition" aria-hidden="true"></div></section>
-<section id="booking"><div class="booking-end"><div class="stack"><h2>Время для разговора</h2><button class="button booking-cta" data-book="" type="button">Записаться на сеанс</button></div><div class="end-wordmark">Telemortis</div></div></section>
-</main><footer><a class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><small>Telemortis — учебный проект дизайн-фикции Дарины Ломухиной</small></footer>
-
-<dialog id="receiver-drawer" aria-labelledby="receiver-title" class="immersive-receiver">
+<section aria-label="Переход к настройке" class="ticker-section"><div class="ticker"><span>ШУМ　·　ПОИСК　·　РЕЗОНАНС　·　ПРИЁМ　·　</span><span aria-hidden="true">ШУМ　·　ПОИСК　·　РЕЗОНАНС　·　ПРИЁМ　·　</span></div></section><section id="demo" aria-labelledby="demo-title"><div class="demo-cover"><div class="demo-copy"><h2 id="demo-title">Попробуйте демонстрацию приёмника</h2><button id="demo-open" type="button">Начать настройку</button></div><canvas id="demo-preview" aria-hidden="true"></canvas></div><dialog id="receiver-drawer" aria-labelledby="receiver-title" class="immersive-receiver">
  <div class="res-space">
   <canvas id="receiver-hands" aria-hidden="true"></canvas><div id="res-point-tip" aria-hidden="true" hidden></div>
   <div class="res-top"><div><h2 id="receiver-title">Настройка приёмника</h2><span id="mode">Поиск сигнала</span><span id="receiver-percent">00%</span></div><div class="res-actions"><button id="receiver-mute" type="button" aria-pressed="false">Выключить звук</button><button id="receiver-close" type="button" aria-label="Закрыть демонстрацию">×</button></div></div>
   <div class="res-dial res-coarse"><label for="tune">Грубая настройка</label><div class="res-knob"><i></i><input id="tune" aria-label="Грубая настройка" type="range" min="0" max="100" step="1" value="15"></div><output id="coarse-value">15</output></div>
   <div class="res-dial res-fine"><label for="fine-tune">Тонкая настройка</label><div class="res-knob"><i></i><input id="fine-tune" aria-label="Тонкая настройка" type="range" min="-5" max="5" step=".1" value="0" disabled></div><output id="fine-value">0,0</output></div>
-  <div class="res-center"><p id="subtitle" aria-live="polite"></p><div id="voice-question" hidden><h3>Запишите своё обращение</h3><div class="res-record-buttons"><button id="record-question" type="button">Записать обращение</button><button id="discard-question" type="button" hidden>Удалить запись</button><button id="advance" type="button" hidden>Отправить</button></div><p id="voice-status" role="status"></p><small>Запись до 20 секунд остаётся на вашем устройстве.</small></div><div id="voice-echo" hidden><audio id="echo-player" controls aria-label="Эхо обращения"></audio></div></div>
+  <div class="res-center"><p id="subtitle" aria-live="polite"></p><div id="voice-question" hidden><h3>Запишите своё обращение</h3><div class="res-record-buttons"><button id="record-question" type="button">Записать обращение</button><button id="discard-question" type="button" hidden>Удалить запись</button><button id="advance" type="button" hidden>Отправить</button></div><p id="voice-status" role="status"></p><small id="record-privacy">Ваше обращение никуда не передаётся. Запись обрабатывается только в этой вкладке и не сохраняется после сеанса.</small></div><div id="voice-echo" hidden><audio id="echo-player" aria-label="Эхо обращения"></audio></div></div>
   <div class="res-bottom"><p id="hint"></p><small id="frequency"></small><button id="exit" type="button">Завершить сеанс</button></div>
-  <div class="res-end" aria-hidden="true"><div><h2>Сеанс завершён</h2><p>Вы можете ещё немного побыть в&nbsp;тишине.</p><button id="receiver-return" type="button">Вернуться</button></div></div>
+  <div class="res-end" aria-hidden="true"><div><h2>Сеанс завершён</h2><p>Вы можете ещё немного побыть в&nbsp;тишине.</p></div></div>
  </div>
-</dialog>
+</dialog></section>
+<section class="visit-terms information-block" id="visit" aria-labelledby="visit-title"><div class="information-body"><div class="information-terms"><h2 id="visit-title">Условия и&nbsp;стоимость</h2><div class="terms-grid"><div class="terms-notes stack"><h3>Что важно знать</h3><p>Ответ собеседника не гарантирован. Иногда для настройки необходимо больше одного сеанса.</p><p>В кабине вы остаётесь наедине с приёмником. Знакомый голос может усилить тоску — сеанс можно прервать в любой момент.</p><p>После сеанса можно остаться в тишине или сразу выйти.</p></div><div class="terms-main"><dl><div><dt>Стоимость сеанса</dt><dd>Уточняется</dd></div><div><dt>Продолжительность</dt><dd>Уточняется</dd></div><div><dt>Возрастные ограничения</dt><dd>Уточняются</dd></div><div><dt>Формат</dt><dd>Индивидуальный сеанс</dd></div></dl><p>В сеанс входит подготовка в зеркальном шлюзе, настройка приёмника и попытка установления связи.</p></div></div></div><div class="information-faq" id="faq"><h2>Вопросы о&nbsp;сеансе</h2><div><details><summary>Что, если не получается выделить голос?</summary><p>Можно пройти шлюз ещё раз или завершить сеанс.</p></details><details><summary>Почему после эха бывает тихо?</summary><p>По правилам вымышленного мира эхо подтверждает передачу обращения, но ответ не гарантирован.</p></details><details><summary>Можно ли прервать сеанс?</summary><p>Да, в любой момент. Если вам станет тяжело, можно отложить встречу.</p></details><details><summary>Это реальная технология?</summary><p>Нет. Telemortis — учебный проект дизайн-фикции. Демонстрация и запись на сеанс не являются реальными услугами.</p></details></div></div></div></section>
+<section id="booking"><div class="booking-end"><div class="stack"><h2>Время для разговора</h2><button class="button booking-cta" data-book="" type="button">Записаться на сеанс</button></div><div class="end-wordmark">Telemortis</div></div></section>
+</main><footer><a class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><small>Telemortis — учебный проект дизайн-фикции Дарины Ломухиной</small></footer>
+
+
 <dialog aria-labelledby="drawer-title" id="booking-drawer"><div class="drawer-shell"><div class="drawer-left" data-dismiss=""><div class="drawer-logo"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><span>Telemortis</span></div><div class="drawer-question"><p>Поможем прикоснуться к&nbsp;неприкасаемым</p></div><div class="drawer-wordmark">Telemortis</div></div><div class="drawer-panel"><div class="drawer-top"><button aria-label="Закрыть форму" id="drawer-close" type="button">×</button></div><div class="drawer-intro"><h2 id="drawer-title">На&nbsp;какой день назначим сеанс?</h2><p>Выберите дату и время.</p></div><form class="stack" id="booking-form"><label>Имя<input autocomplete="given-name" maxlength="45" name="name" required=""/></label><label>Фамилия<input autocomplete="family-name" maxlength="60" name="surname" required=""/></label><label>Дата сеанса<input id="date" name="date" required="" type="date"/></label><label>Время (МСК)<select name="time" required=""><option value="">Выберите время</option><option>10:00</option><option>13:00</option><option>16:00</option><option>19:00</option></select></label><button type="submit">Скачать талон</button><p hidden="" id="booking-result" role="status"></p><a id="ticket-download" class="button" download="Telemortis.pdf" hidden>Скачать ещё раз</a></form></div></div></dialog>
 <script src="../voice.js"></script>
 <script>
@@ -934,7 +970,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         // journey earlier; overlapping travel intervals avoid a sudden ball.
         const dist=Math.hypot((bgX-w*.5)/w,(bgY-h*.5)/h);
         const delay=(1-clamp(dist/.71))*.045+dust[2*i+1]*.045;
-        const pull=smooth(.265+delay,.655+delay*.35,scroll);
+        const pull=smooth(.265+delay,.610+delay*.35,scroll);
         if(pull>0){
           let x=mix(A[2*i],B[2*i],change),y=mix(A[2*i+1],B[2*i+1],change);
           const theta=Math.atan2(y,x),r2=x*x+y*y,edge=smooth(.48,.98,Math.sqrt(r2));
@@ -1396,7 +1432,7 @@ function ticketPdf(jpeg, width, height) {
 /* Immersive receiver — the former hand-video prototype remains in commit fd5a6b4. */
 (() => {
  const $=id=>document.getElementById(id),d=$('receiver-drawer'),space=d.querySelector('.res-space'),canvas=$('receiver-hands'),g=canvas.getContext('2d');
- const tune=$('tune'),fine=$('fine-tune'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const demo=$('demo'),tune=$('tune'),fine=$('fine-tune'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const clips=['station','family','keys'].map(n=>{const a=new Audio('../assets/'+n+'.wav');a.preload='auto';a.loop=true;return a});
  const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
  let phase='idle',muted=false,range=false,clarity=0,raf=0,timer=0,closeTimer=0,closing=false,lockedAt=0,prev=0;
@@ -1422,12 +1458,14 @@ function ticketPdf(jpeg, width, height) {
    $('receiver-percent').textContent=active?Math.round(clarity*100)+'%':'';
    $('mode').textContent=({idle:'',tuning:range?'Тонкая настройка':'Поиск сигнала',locked:'Резонанс установлен',echo:'Эхо обращения',end:'Сеанс завершён'})[phase];
    const showPrompt=locked&&(reduced.matches||performance.now()-lockedAt>=1800);
+   $('record-privacy').hidden=!!voice?.hasRecording||!!voice?.busy;
+   if(voice?.hasRecording&&locked)$('voice-status').textContent='';
    voice?.setPhase(showPrompt?'tuning':phase==='tuning'?'search':phase);
    $('advance').hidden=!(showPrompt&&voice?.hasRecording&&!voice?.busy);
    $('subtitle').hidden=phase==='end'||(locked&&showPrompt);
-   $('hint').textContent=phase==='tuning'?(range?'Диапазон найден. Настройте частоту точнее.':'Найдите знакомый голос в потоке сигналов.'):phase==='locked'?'':phase==='echo'?'Звучит эхо вашей записи.':'';
+   $('hint').textContent=phase==='tuning'?(range?'Диапазон найден. Настройте частоту точнее.':'Найдите знакомый голос в потоке сигналов.'):'';
    if(phase==='locked')$('subtitle').textContent='«Сейчас, я тоже встану в кадр. Подожди меня!»';
-   if(phase==='echo')$('subtitle').textContent='Ваше обращение возвращается эхом.';
+   if(phase==='echo')$('subtitle').textContent='';
    if(phase==='end')$('subtitle').textContent='';
  }
  // Reuse the earlier local-only microphone recorder and echo effect.
@@ -1462,7 +1500,8 @@ function ticketPdf(jpeg, width, height) {
  function end(){
    if(!d.open||phase==='end')return;
    clearTimeout(timer);clearTimeout(promptTimer);silence();voice.reset();phase='end';render();
-   space.querySelector('.res-end').setAttribute('aria-hidden','false');$('receiver-return').focus({preventScroll:true});
+   space.querySelector('.res-end').setAttribute('aria-hidden','false');demo.classList.add('session-finished');
+   space.querySelector('.res-end').setAttribute('tabindex','-1');space.querySelector('.res-end').focus({preventScroll:true});
  }
  function reset(){
    clearTimeout(timer);clearTimeout(promptTimer);silence();voice.reset();openedAt=performance.now();subtitleStamp=-1;space.classList.remove('dials-ready');phase='tuning';muted=false;range=false;clarity=0;lockedAt=0;tune.value=15;fine.value=0;
@@ -1471,7 +1510,7 @@ function ticketPdf(jpeg, width, height) {
    adjust();audioStart();
  }
  $('demo-open').onclick=()=>{
-   if(d.open)return;closing=false;d.showModal();document.body.classList.add('drawer-lock');
+   if(d.open)return;closing=false;demo.classList.remove('session-finished');demo.classList.add('receiver-active');d.show();demo.scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
    reset();prev=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
    requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-open')});
  };
@@ -1479,15 +1518,17 @@ function ticketPdf(jpeg, width, height) {
    if(!d.open||closing)return;closing=true;clearTimeout(timer);clearTimeout(promptTimer);silence();voice.reset();d.classList.remove('is-open');
    closeTimer=setTimeout(()=>{if(d.open)d.close()},reduced.matches?0:450);
  }
- d.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(promptTimer);clearTimeout(closeTimer);cancelAnimationFrame(raf);raf=0;silence();voice.reset();phase='idle';closing=false;document.body.classList.remove('drawer-lock');$('demo-open').focus({preventScroll:true})});
+ d.addEventListener('close',()=>{clearTimeout(timer);clearTimeout(promptTimer);clearTimeout(closeTimer);cancelAnimationFrame(raf);raf=0;silence();voice.reset();phase='idle';closing=false;demo.classList.remove('receiver-active','session-finished');$('demo-open').focus({preventScroll:true})});
  d.addEventListener('cancel',e=>{e.preventDefault();close()});
- $('receiver-close').onclick=close;$('receiver-return').onclick=close;$('exit').onclick=end;
+ $('receiver-close').onclick=close;$('exit').onclick=end;
  $('receiver-mute').onclick=()=>{muted=!muted;[...clips,$('echo-player')].forEach(a=>a.muted=muted);$('receiver-mute').textContent=muted?'Включить звук':'Выключить звук';$('receiver-mute').setAttribute('aria-pressed',String(muted))};
  $('record-question').addEventListener('click',silence,true);
  $('advance').onclick=()=>{if(phase!=='locked'||!voice.hasRecording)return;silence();phase='echo';render();voice.playEcho();timer=setTimeout(end,24000)};
  $('echo-player').addEventListener('ended',()=>{if(phase==='echo'){clearTimeout(timer);timer=setTimeout(end,1000)}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open){silence();if(voice.busy)voice.reset();$('echo-player').pause();muted=true;[...clips,$('echo-player')].forEach(a=>a.muted=true);$('receiver-mute').textContent='Включить звук';$('receiver-mute').setAttribute('aria-pressed','true')}});
  window.addEventListener('pagehide',()=>{silence();voice.reset()});
+ new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&d.open&&phase!=='end'&&!closing)end()},{threshold:0}).observe(demo);
+ d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
  for(const input of [tune,fine]){
    input.addEventListener('input',adjust);
    let drag=null;
@@ -1549,6 +1590,7 @@ function ticketPdf(jpeg, width, height) {
  canvas.addEventListener('wheel',e=>{e.preventDefault();zTarget=clamp(zTarget-e.deltaY*.0012,.68,2.7);selected=-1},{passive:false});
  function frame(now){
    if(!d.open||closing)return;
+   if(phase==='end'){g.clearRect(0,0,canvas.width,canvas.height);tip.hidden=true;return;}
    raf=requestAnimationFrame(frame);const dt=prev?Math.min(now-prev,50):16;prev=now;
    const still=reduced.matches,k=still?1:1-Math.exp(-dt/180),t=still?0:(now-openedAt)/1000;
    px+=(tx-px)*k;py+=(ty-py)*k;depth+=(td-depth)*k;zoom+=(zTarget-zoom)*k;
@@ -1579,16 +1621,16 @@ function ticketPdf(jpeg, width, height) {
      let sx=cx+X*R*perspective,sy=cy+Y*R*perspective;
      const dx=sx-(cx+px*w*.5),dy=sy-(cy+py*h*.5),dist=Math.hypot(dx,dy),push=depth*Math.exp(-dist*dist/(R*R*.065))*R*.075;
      sx+=dx/(dist+1)*push;sy+=dy/(dist+1)*push;
-     const size=q.s*(.48+near*near*2.85)*perspective*(q.accent?1.7:1)*Math.sqrt(zoom);
+     const size=Math.min(3.1,q.s*(.43+near*near*1.65)*perspective*(q.accent?1.25:1)*Math.sqrt(zoom));
      const j=i*4;points[j]=sx;points[j+1]=sy;points[j+2]=size;points[j+3]=near;
      layers[Math.min(11,Math.floor(near*12))].push(i);
      if(hover&&!drag&&near>.23){const dd=Math.hypot(sx-hover.x,sy-hover.y),score=dd-near*4;if(dd<14&&score<bestScore){best=i;bestScore=score}}
    }
    for(let l=0;l<layers.length;l++){
-     const z=l/11;g.fillStyle=l<4?'#7896ba':l<8?'#365d91':'#132d58';g.globalAlpha=(.10+.76*Math.pow(z,1.65))*(phase==='end'?.20:1);
+     const z=l/11;g.fillStyle=l<4?'#7896ba':l<8?'#23364a':'#12191e';g.globalAlpha=(.12+.66*Math.pow(z,1.65))*(phase==='end'?.20:1);
      for(const i of layers[l]){
        const j=i*4,x=points[j],y=points[j+1],sz=points[j+2];
-       if(sz>2.2){g.beginPath();g.arc(x,y,sz*.5,0,T);g.fill()}else g.fillRect(x-sz*.5,y-sz*.5,sz,sz);
+       g.fillRect(x-sz*.5,y-sz*.5,sz,sz);
      }
    }
    g.globalAlpha=1;
@@ -1607,37 +1649,56 @@ function ticketPdf(jpeg, width, height) {
 })();
 </script>
 <script>
-/* Individual scroll entrances; neither gallery moves sideways. */
+/* Photos fly forward in depth around the fixed, centered audience text. */
 (()=>{
- const room=document.getElementById('room'),guide=document.querySelector('.guide-sheet');
- if(!room||!guide)return;
- const photos=[...room.querySelectorAll('.audience-photo')],cards=[...guide.querySelectorAll('.guide-card')];
+ const room=document.getElementById('room');if(!room)return;
+ const photos=[...room.querySelectorAll('.audience-photo')];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const clamp=x=>Math.max(0,Math.min(1,x));
- const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
- // Alternate left and right with a unique interval for each photograph.
+ const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
  const order=[1,4,0,5,2,6,3,7];
  let raf=0;
  function paint(){
    raf=0;const r=room.getBoundingClientRect(),vh=innerHeight;
-   const progress=clamp((vh-r.top)/Math.max(1,vh*.98));
+   const progress=clamp((vh*.9-r.top)/(vh*.9+Math.max(0,r.height-vh)));
    photos.forEach((photo,i)=>{
-     const offset=order.indexOf(i)*.085;
-     const v=reduce.matches?1:smooth((progress-.06-offset)/.30);
+     const offset=order.indexOf(i)*.07;
+     const v=reduce.matches?1:smooth((progress-.06-offset)/.40);
+     const xy=getComputedStyle(photo);
+     const dx=(50-parseFloat(xy.getPropertyValue('--x')))*room.clientWidth*.0048*(1-v);
+     const dy=(50-parseFloat(xy.getPropertyValue('--y')))*vh*.0048*(1-v);
      photo.style.setProperty('--photo-reveal',v.toFixed(3));
-     photo.style.setProperty('--photo-scale',(.78+.22*v).toFixed(3));
-   });
-   cards.forEach(card=>{
-     // Measure the stable row instead of the animated card.
-     const box=card.closest('.guide-row').getBoundingClientRect();
-     const v=reduce.matches?1:smooth((vh*.95-box.top)/(vh*.48));
-     card.style.setProperty('--guide-enter',v.toFixed(3));
-     card.style.setProperty('--guide-rise',((1-v)*28).toFixed(2)+'px');
-     card.style.setProperty('--guide-scale',(.95+.05*v).toFixed(3));
+     photo.style.setProperty('--photo-scale',(.30+.70*v).toFixed(3));
+     photo.style.setProperty('--photo-x',dx.toFixed(2)+'px');
+     photo.style.setProperty('--photo-y',dy.toFixed(2)+'px');
    });
  }
  function queue(){if(!raf)raf=requestAnimationFrame(paint)}
  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);reduce.addEventListener('change',queue);paint();
+})();
+</script>
+<script>
+(()=>{
+ const c=document.getElementById('demo-preview'),section=document.getElementById('demo'),g=c.getContext('2d');
+ if(!g)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let seed=8129;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const grains=Array.from({length:8500},()=>({a:rand()*Math.PI*2,z:rand()*2-1,r:.32+.68*Math.cbrt(rand()),p:rand()*6.28,s:.55+rand()*.9}));
+ let raf=0,visible=false;
+ function draw(now){
+   raf=0;if(!visible||section.classList.contains('receiver-active'))return;
+   const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(devicePixelRatio||1,1.5);if(!w||!h)return;
+   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+   const t=reduce.matches?0:now/1000,R=Math.min(w*.38,h*.38);
+   for(let band=0;band<3;band++){g.fillStyle=['#12191e','#1b252c','#23364a'][band];
+    for(let i=band;i<grains.length;i+=3){const q=grains[i],a=q.a+t*.11,lat=Math.sqrt(1-q.z*q.z),r=q.r*(1+.15*Math.sin(6*a+q.z*9+t*.65)),z=Math.sin(a)*lat*r,k=2.5/(2.5-z);
+     const x=w*.5+Math.cos(a)*lat*r*R*k+Math.sin(q.p+t*16)*1.5,y=h*.5+q.z*r*R*k+Math.cos(q.p+t*15)*1.5;
+     const s=q.s*k*(.75+.48*(z+1)/2);g.globalAlpha=(.21+.40*(z+1)/2)*(band===2?.7:1);g.fillRect(x,y,s,s);}
+   }g.globalAlpha=1;if(!reduce.matches)raf=requestAnimationFrame(draw);
+ }
+ function wake(){if(visible&&!raf)raf=requestAnimationFrame(draw)}
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0}}).observe(section);
+ new MutationObserver(wake).observe(section,{attributes:true,attributeFilter:['class']});
+ addEventListener('resize',wake);reduce.addEventListener('change',wake);
 })();
 </script>
 </body>
