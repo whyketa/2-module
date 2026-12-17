@@ -436,6 +436,46 @@ main .preparation-scene{height:auto;min-height:100svh}
  .preparation-content{margin:auto}
 }
 </style>
+<style>
+/* The white guide sheet rises over the final resonance, then scrolls normally. */
+@media(prefers-reduced-motion:no-preference){
+ .hero{height:650vh}
+ main .guide-scene{margin-top:-100svh}
+}
+main .guide-scene{background:transparent;position:relative;z-index:6;border:0;padding:0;display:block}
+.guide-sheet{position:relative;min-height:100svh;border-radius:32px 32px 0 0;background:#fff;padding:clamp(110px,13vh,150px) var(--pad) 100px;display:grid;grid-template-columns:minmax(0,20%) minmax(0,80%);align-items:start;gap:0;isolation:isolate}
+.guide-heading{position:sticky;top:calc(var(--nav-height) + 60px);padding-top:90px;padding-right:24px;display:grid;gap:20px;align-content:start}
+.guide-heading h2{font-size:clamp(28px,2.7vw,42px);line-height:1.04;letter-spacing:-.04em}
+.guide-heading p{font-size:clamp(14px,1.1vw,17px);line-height:1.4;max-width:22ch;color:#535d70}
+.guide-steps{position:relative;display:grid;gap:0;padding-right:calc(20% / .8);min-width:0}
+.guide-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(90px,10vw,145px) minmax(0,1fr);align-items:center;min-height:clamp(280px,33vh,340px)}
+.guide-card{position:relative;grid-row:1;width:min(100%,300px);min-height:clamp(260px,31vh,320px);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:42px;background:#0f6bf5;color:#fff}
+.guide-left .guide-card{grid-column:1;justify-self:end}
+.guide-right .guide-card{grid-column:3;justify-self:start}
+.guide-card h3{font-size:clamp(23px,2.25vw,35px);line-height:1.04;letter-spacing:-.045em}
+.guide-card p{font-size:clamp(14px,1.14vw,17px);line-height:1.35;font-weight:500;max-width:33ch}
+.guide-number{grid-column:2;grid-row:1;position:relative;justify-self:center;display:grid;place-items:center;width:100%;height:100%;color:#171717}
+.guide-number span{position:relative;z-index:1;display:grid;place-items:center;min-width:76px;height:44px;background:white;border-left:1px solid #c9cdd4;border-right:1px solid #c9cdd4;border-radius:50%;font-weight:600;font-size:30px}
+.guide-row:not(:last-child) .guide-number::after{content:"";position:absolute;top:calc(50% + 55px);height:calc(100% - 110px);left:50%;width:1px;background:#d0d5dd}
+.hero-stage .hero-orbit{opacity:1}
+@media(max-width:720px){
+ @media(prefers-reduced-motion:no-preference){.hero{height:570vh}}
+ .guide-sheet{padding:calc(var(--nav-height) + 32px) var(--pad) 64px;display:block;border-radius:24px 24px 0 0}
+ .guide-heading{position:relative;top:auto;padding:0 0 32px}
+ .guide-heading h2 br{display:none}
+ .guide-heading p{max-width:38ch}
+ .guide-steps{padding:0}
+ .guide-row{grid-template-columns:52px minmax(0,1fr);min-height:210px;padding-block:6px}
+ .guide-left .guide-card,.guide-right .guide-card{grid-column:2;justify-self:stretch;width:100%;min-height:196px;gap:25px;padding:16px}
+ .guide-number{grid-column:1}
+ .guide-number span{min-width:40px;height:34px;font-size:21px}
+ .guide-row:not(:last-child) .guide-number::after{top:calc(50% + 34px);height:calc(100% - 68px)}
+}
+@media(prefers-reduced-motion:reduce){
+ main .guide-scene{margin-top:0}
+ .guide-heading{position:relative;top:auto}
+}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -444,30 +484,21 @@ main .preparation-scene{height:auto;min-height:100svh}
 <h2 id="principle-title" class="principle-title">Как это<br>работает?</h2>
 <p class="principle-copy principle-left">Голоса в потустороннем мире никогда не прекращают своё звучание и звучат в вечность, сливаясь в унисон.</p>
 <p class="principle-copy principle-right">Чтобы выстроить диалог, нужно очистить свою ауру от лишнего шума, чтобы иметь возможность слышать нужные волны и смочь резонировать с ними.</p>
-<div class="memory-stage" aria-label="Этапы связи">
-<div class="memory-frame memory-1" aria-label="Зеркальный шлюз"><div class="memory-photo media" data-src="assets/gateway.webp" role="img" aria-label="Зеркальный шлюз"><span>Зеркальный шлюз</span></div></div>
-<div class="memory-frame memory-2" aria-label="Приёмник"><div class="memory-photo media" data-src="assets/receiver.webp" role="img" aria-label="Приёмник"><span>Приёмник</span></div></div>
-<div class="memory-frame memory-3" aria-label="Отражения"><div class="memory-photo media" data-src="assets/reflection.webp" role="img" aria-label="Отражения"><span>Отражения</span></div></div>
-<div class="memory-frame memory-4" aria-label="Комната сеанса"><div class="memory-photo media" data-src="assets/room.webp" role="img" aria-label="Комната сеанса"><span>Комната сеанса</span></div></div>
-<div class="memory-frame memory-5" aria-label="Настройка частоты"><div class="memory-photo media" data-src="assets/hand.webp" role="img" aria-label="Настройка частоты"><span>Настройка частоты</span></div></div>
-<div class="memory-frame memory-6" aria-label="Посетитель"><div class="memory-photo media" data-src="assets/listening.webp" role="img" aria-label="Посетитель"><span>Посетитель</span></div></div>
-<div class="memory-frame memory-7" aria-label="Детали прибора"><div class="memory-photo media" data-src="assets/detail.webp" role="img" aria-label="Детали прибора"><span>Детали прибора</span></div></div>
-<div class="memory-frame memory-8" aria-label="Пространство после сеанса"><div class="memory-photo media" data-src="assets/silence.webp" role="img" aria-label="Пространство после сеанса"><span>Пространство после сеанса</span></div></div>
-<div class="memory-frame memory-9" aria-label="Вход в пространство"><div class="memory-photo media" data-src="assets/entrance.webp" role="img" aria-label="Вход в пространство"><span>Вход в пространство</span></div></div>
-<div class="memory-frame memory-10" aria-label="Деталь зеркального шлюза"><div class="memory-photo media" data-src="assets/mirror-detail.webp" role="img" aria-label="Деталь зеркального шлюза"><span>Деталь зеркального шлюза</span></div></div>
-<div class="memory-words"><span>Очищаем от шума</span><span>Настраиваем резонанс</span><span>Улавливаем волну</span><span>Начинаем диалог</span></div>
-</div>
 </div></div></section>
-<section id="gateway" class="gateway-scene" aria-labelledby="gateway-title">
-  <div class="gateway-card">
-    <div class="gateway-copy">
-      <p class="gateway-kicker">Перед настройкой приёмника</p>
-      <h2 id="gateway-title">Зеркальный шлюз</h2>
-      <p>Перед тем как приступить к работе с приёмником, необходимо пройти через зеркальный шлюз.</p>
-      <p>В течение жизни наша аура накапливает лишний шум. Шлюз помогает очиститься от него и настроиться на волну человека, которого вы хотите услышать.</p>
-      <p class="gateway-location">Сеанс проходит в нашем специально оборудованном пространстве.</p>
+<section id="gateway" class="gateway-scene guide-scene" aria-labelledby="gateway-title">
+  <div class="guide-sheet">
+    <div class="guide-heading">
+      <h2 id="gateway-title">Как проходит<br>сеанс</h2>
+      <p>Сеанс проходит в нашем специально оборудованном пространстве.</p>
     </div>
-    <div class="gateway-image media" data-src="assets/gateway.webp" role="img" aria-label="Интерьер зеркального шлюза"><span>Зеркальный шлюз</span></div>
+    <div class="guide-steps">
+      <article class="guide-row guide-left"><div class="guide-card"><h3>Проходим зеркальный шлюз</h3><p>Перед работой с приёмником необходимо пройти через зеркальный шлюз. Он помогает подготовиться к связи.</p></div><div class="guide-number" aria-hidden="true"><span>1</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card"><h3>Очищаемся от шума</h3><p>Очищаем свою ауру от лишнего шума, чтобы слышать нужные волны.</p></div><div class="guide-number" aria-hidden="true"><span>2</span></div></article>
+<article class="guide-row guide-left"><div class="guide-card"><h3>Настраиваем резонанс</h3><p>Сосредотачиваемся на человеке, которого хотим услышать, и настраиваемся на его звучание.</p></div><div class="guide-number" aria-hidden="true"><span>3</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card"><h3>Садимся за стол</h3><p>Занимаем место перед приёмником и с помощью грубой настройки находим нужный диапазон частот.</p></div><div class="guide-number" aria-hidden="true"><span>4</span></div></article>
+<article class="guide-row guide-left"><div class="guide-card"><h3>Улавливаем волну</h3><p>С помощью тонкой настройки выделяем знакомый голос среди остальных.</p></div><div class="guide-number" aria-hidden="true"><span>5</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card"><h3>Начинаем диалог</h3><p>Произносим обращение, слышим его эхо и переключаем приёмник в режим приёма.</p></div><div class="guide-number" aria-hidden="true"><span>6</span></div></article>
+    </div>
   </div>
 </section>
 <section class="room-text service-scene audience-scene" id="room" aria-labelledby="service-title">
@@ -614,9 +645,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   let visible=true,raf=0,previous=0,time=0,scroll=0;
   let oldW=0,oldH=0,oldD=0;
   // Sample the actual rendered glyphs, so scattered grains can assemble into type.
-  const galleryFrames=[...cards.querySelectorAll('.memory-frame')];
-  const galleryWords=[...cards.querySelectorAll('.memory-words span')];
-  let galleryKey='',galleryLayout=[];
+
   function draw(now){
     raf=0;if(!visible||document.hidden)return;
     const dt=previous?Math.min((now-previous)/1000,.05):0;previous=now;
@@ -629,14 +658,10 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const rect=section.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
     const stickyTop=parseFloat(getComputedStyle(stage).top)||0;
     const travel=Math.max(1,rect.height-stageRect.height-(still?0:stageRect.height));
-    const previousTravel=travel;
-    const oldTravel=Math.max(1,travel-innerHeight);
-    const split=oldTravel*.65;
     const distance=clamp((stickyTop-rect.top)/travel)*travel;
-    // Keep the first two circles and explanatory scene at their existing
-    // scroll pace; allocate the extra viewport only to the photo sequence.
-    const raw=distance<=split?distance/oldTravel:.65+.35*clamp((distance-split)/Math.max(1,previousTravel-split));
-    scroll=still?0:mix(scroll,Math.min(1,raw),dt?1-Math.exp(-dt*(raw>.64?10:17)):1);
+    // End the particle narrative at the gathered central resonance.
+    const raw=.70*clamp(distance/travel);
+    scroll=still?0:mix(scroll,raw,dt?1-Math.exp(-dt*17):1);
     const expand=smooth(.02,.19,scroll),disperse=smooth(.06,.245,scroll);
     const fade=1-smooth(.07,.22,scroll);
     stage.style.setProperty('--hero-fade',fade.toFixed(3));
@@ -649,58 +674,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--principle-title',textOpacity[0].toFixed(3));
     stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
-    const memory=still?1:smooth(.65,.705,scroll);
-    stage.style.setProperty('--memory',memory.toFixed(3));
-    const handoff=still?1:smooth(.89,1,scroll);
-    stage.style.setProperty('--service-handoff',handoff.toFixed(3));
-    const settle=still?0:smooth(.85,.96,scroll);
-    stage.style.setProperty('--gallery-end', (still?1:1-smooth(.94,1,scroll)).toFixed(3));
     cards.style.visibility=still||scroll>.20?'visible':'hidden';
-    const q=clamp((Math.min(scroll,.94)-.705)/.295);
-    const arrivals=[];
-    if(galleryKey!==w+'x'+h){
-      galleryKey=w+'x'+h;
-      galleryLayout=galleryFrames.map(el=>{
-        const css=getComputedStyle(el);
-        return {x:parseFloat(css.getPropertyValue('--x'))/100,y:parseFloat(css.getPropertyValue('--y'))/100,w:el.offsetWidth,h:el.offsetHeight};
-      });
-    }
-    // A continuous depth field. Four near images, four distant blurred
-    // images, and two initially hidden images share the same camera motion.
-    const initialDepth=[.56,.23,.19,.51,.59,.26,.49,.16,-.14,-.27];
-    for(let i=0;i<galleryFrames.length;i++){
-      const depth=initialDepth[i]+q*.88;
-      const appear=still?1:smooth(-.065,.48,depth);
-      const clear=still?1:smooth(.23,.48,depth);
-      const leave=0;
-      const distance=still?1:Math.min(1.04,.50+.86*Math.max(0,depth)+1.55*Math.max(0,depth-.55));
-      const zoom=still?1:Math.min(1.15,1.16*(.57+.83*Math.max(0,depth)+1.3*Math.max(0,depth-.55)));
-      const el=galleryFrames[i],layout=galleryLayout[i];
-      const finalPositions=[[.12,.40],[.25,.17],[.12,.71],[.70,.17],[.88,.41],[.76,.79],[.33,.81],[.92,.76],[.46,.13],[.90,.13]];
-      const [fx,fy]=finalPositions[i];
-      const mobileLayout=w<=720;
-      const tx=mobileLayout?(fx<.5?.06:.94):fx;
-      const ty=mobileLayout?fy:fy;
-      const x=mix(.5+(layout.x-.5)*distance,tx,settle),y=mix(.5+(layout.y-.5)*distance,ty,settle);
-      const finalZoom=mobileLayout?.9:1.04;
-      const finalOpacity=1;
-      if(still){el.style.removeProperty('left');el.style.removeProperty('top')}
-      else{el.style.left=(x*100)+'%';el.style.top=(y*100)+'%'}
-      el.style.zIndex=String(1+Math.round(Math.max(0,depth)*100));
-      el.style.setProperty('--appear',mix(appear*(1-leave),finalOpacity,settle).toFixed(3));
-      el.style.setProperty('--clear',clear.toFixed(3));
-      el.style.setProperty('--zoom',mix(zoom,finalZoom,settle).toFixed(3));
-      arrivals.push({appear,clear,leave,depth,x:x*w,y:y*h,width:layout.w*zoom,height:layout.h*zoom});
-    }
-    // Sequential, non-overlapping fades: finish disappearing before the next
-    // phrase appears. Each short empty beat belongs to the same scroll.
-    const phraseWindows=[[.650,.690,.718,.746],[.746,.774,.798,.825],[.825,.853,.877,.904],[.904,.932,.969,1]];
-    for(let i=0;i<galleryWords.length;i++){
-      const [a,b,c,d]=phraseWindows[i];
-      const alpha=still?(i===0?1:0):smooth(a,b,scroll)*(1-smooth(c,d,scroll));
-      galleryWords[i].style.opacity=alpha.toFixed(4);
-      galleryWords[i].style.filter='none';
-    }
     const mobile=w<=720;
     const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
     const upperBase=base;
