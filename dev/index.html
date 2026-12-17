@@ -585,7 +585,7 @@ main #demo{min-height:100svh;border:0;display:grid;place-items:center;padding:va
 @media(max-width:720px){#receiver-drawer .receiver-panel{width:calc(100% - 24px);max-height:calc(100% - 70px);padding:18px}}
 @media(prefers-reduced-motion:reduce){#receiver-drawer::backdrop,#receiver-drawer .receiver-frost,#receiver-drawer .receiver-visual{transition:none!important}}
 </style>
-<style>.receiver-local:not([hidden]){display:grid;gap:6px;font-size:12px;color:#666}.receiver-local input{width:100%;font-size:12px}.receiver-local[hidden]{display:none}</style>
+
 <style>
 /* One graphite information block flows into the final blue light field. */
 main #visit.information-block{display:block;min-height:0;padding:0;gap:0;border:0;border-radius:32px 32px 0 0;background:#232526;color:#fff;overflow:hidden}
@@ -691,7 +691,7 @@ main #booking .booking-end::before{mask-image:linear-gradient(to bottom,transpar
         <div class="stack" hidden id="question"><label>Обращение (пример, можно изменить)<input id="message" maxlength="120" value="Ты меня слышишь?"/></label></div>
         <div class="row"><button id="advance" type="button">Передать обращение</button><button id="exit" type="button">Завершить демонстрацию</button></div>
       </div>
-      <label class="receiver-local" id="receiver-local" hidden>Видео для локального предпросмотра<input id="receiver-file" type="file" accept="video/mp4,video/webm"></label><small class="receiver-disclaimer">Учебный проект дизайн-фикции. Демонстрация текстовая, без звука и микрофона; реальной связи с умершими нет.</small>
+      
     </div>
   </div>
 </dialog>
@@ -1327,11 +1327,9 @@ function ticketPdf(jpeg, width, height) {
   const g=canvas.getContext('2d');if(!g)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const nodes=[[-.90,-.20],[-.65,-.67],[-.54,-.84],[-.58,-.35],[-.71,.51],[-.13,.14],[-.08,-.38],[-.03,-.20],[.10,.42],[-.24,.68],[-.19,.86],[.17,.92],[.32,.61],[.45,-.04],[.74,.22],[.81,.11],[.94,.53],[.94,-.79],[.81,-.97]];
-  let target=0,value=0,locked=false,raf=0,prev=0,ready=false,enterTimer=0,contactAt=0,blend=0,localURL=null;
-  const local=document.getElementById("receiver-local"),file=document.getElementById("receiver-file");
-  file.addEventListener("change",()=>{const f=file.files[0];if(!f)return;if(localURL)URL.revokeObjectURL(localURL);localURL=URL.createObjectURL(f);ready=false;contactAt=blend=0;video.src=localURL;video.load()});
-  video.addEventListener('loadedmetadata',()=>{ready=true;local.hidden=true;video.pause();video.currentTime=0});
-  video.addEventListener('error',()=>{ready=false;local.hidden=false;});
+  let target=0,value=0,locked=false,raf=0,prev=0,ready=false,enterTimer=0,contactAt=0,blend=0;
+  video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=0});
+  video.addEventListener('error',()=>{ready=false;});
   // Supply an original, fixed-camera hand-contact clip at this path.
   video.src='assets/receiver-contact.mp4';
   function frame(now){
