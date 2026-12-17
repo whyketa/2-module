@@ -890,7 +890,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   // Scatter particles over the disk, sampling the field's intensity.
   const modes=[];
   const frequencies=Array.from({length:25},(_,i)=>6+i*1.25);
-  function buildMode(k){
+  for(const k of frequencies){
     const out=new Float32Array(N*2);
     // Keep sample identities consistent across frequencies using a fixed seed.
     seed=913773;
@@ -917,19 +917,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       const spread=.009+.018*(1-strength);
       out[2*i]=x+normal()*spread;out[2*i+1]=y+normal()*spread;
     }
-    return out;
+    modes.push(out);
   }
-  // Paint from the existing disk distribution without blocking the initial render.
-  // Populate the same deterministic modes incrementally while the animation runs.
-  const readyModes=[];
-  let nextMode=0;
-  function buildNext(){
-    if(nextMode>=frequencies.length)return;
-    const i=nextMode++;
-    modes[i]=buildMode(frequencies[i]);readyModes[i]=true;
-    if(nextMode<frequencies.length)setTimeout(buildNext,24);
-  }
-  for(let i=0;i<frequencies.length;i++)modes.push(noise);
   let visible=true,raf=0,previous=0,time=0,scroll=0;
   let oldW=0,oldH=0,oldD=0;
   // Sample the actual rendered glyphs, so scattered grains can assemble into type.
@@ -1021,7 +1010,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const A=modes[index],B=modes[index+1];
     const change=position-index;
     const pulse=.2+.8*Math.abs(Math.sin(t*2.7));
-    const assembly=1;
+    const assembly=still?1:smooth(.05,1.25,t);
     const low=Math.sin(t*7.5), high=Math.sin(t*19), highC=Math.cos(t*19);
     const angleT=t*8;
     const unit=Math.max(.85,Math.min(1.25,base/260));
@@ -1099,8 +1088,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}}).observe(section);
   addEventListener('resize',wake,{passive:true});addEventListener('scroll',wake,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else wake()});
-  reduced.addEventListener('change',wake);draw(performance.now());
-  setTimeout(buildNext,80);
+  reduced.addEventListener('change',wake);wake();
 })();
 </script>
 <script>
