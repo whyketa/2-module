@@ -383,21 +383,16 @@ main #room .audience-content{position:absolute;left:50%;top:50%;transform:transl
 main #room .audience-content h2{width:100%;margin:0;text-align:center}
 main #room .audience-list{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;width:100%}
 main #room .audience-item{width:max-content;max-width:none;justify-self:center;margin:0;text-align:center;isolation:auto}
-.audience-item .audience-wave{position:absolute;top:50%;width:clamp(56px,6.3vw,96px);height:clamp(24px,3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:clamp(3px,.55vw,8px);color:#171717;pointer-events:none;opacity:0;transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1);z-index:2}
-.audience-wave i{display:block;position:relative;flex:0 0 auto;aspect-ratio:1;border-radius:50%;background:currentColor}
-.audience-wave i:nth-child(1){width:11%;align-self:center}
-.audience-wave i:nth-child(2){width:21%;background:transparent;border:1.6px solid currentColor;transform:translateY(-13%)}
-.audience-wave i:nth-child(3){width:39%;background:transparent;border:2px solid currentColor;display:grid;place-items:center;transform:translateY(8%)}
-.audience-wave i:nth-child(3)::before{content:"";width:57%;aspect-ratio:1;border-radius:50%;background:currentColor}
-.audience-wave-left{right:calc(100% + 18px);transform:translate(8px,-50%) scale(.8);transform-origin:right center}
-.audience-wave-right{left:calc(100% + 18px);flex-direction:row-reverse;transform:translate(-8px,-50%) scale(.8);transform-origin:left center}
+.audience-item .audience-wave{position:absolute;top:50%;width:clamp(64px,9vw,132px);aspect-ratio:1169/543;display:block;pointer-events:none;opacity:0;transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1);z-index:2}
+.audience-wave::before{content:"";position:absolute;inset:0;background:url("data:image/webp;base64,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Hvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ycfwAD+/+sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==") center/contain no-repeat;transform:scaleX(var(--motif-direction,1))}
+.audience-wave-left{right:calc(100% + 15px);transform:translate(8px,-50%) scale(.8);transform-origin:right center}
+.audience-wave-right{left:calc(100% + 15px);--motif-direction:-1;transform:translate(-8px,-50%) scale(.8);transform-origin:left center}
 .audience-item:hover .audience-wave,.audience-item:focus-visible .audience-wave{opacity:1;transform:translate(0,-50%) scale(1)}
 @media(max-width:720px){
  main #room .audience-content{width:calc(100% - 2 * var(--pad))}
- .audience-item .audience-wave{width:clamp(24px,7vw,46px);height:20px;gap:2px}
- .audience-wave i:nth-child(2),.audience-wave i:nth-child(3){border-width:1px}
- .audience-wave-left{right:calc(100% + 5px)}
- .audience-wave-right{left:calc(100% + 5px)}
+ .audience-item .audience-wave{width:clamp(25px,8vw,52px)}
+ .audience-wave-left{right:calc(100% + 4px)}
+ .audience-wave-right{left:calc(100% + 4px)}
 }
 @media(prefers-reduced-motion:reduce){.audience-wave{transition:none}}
 </style>
@@ -879,8 +874,7 @@ body.resonance-journey #booking-resonance{visibility:hidden}
 </style>
 <style>
 /* Shared visual language and a direct, visibly moving field. */
-main #room .audience-pinned::after{inset:-18%;background:radial-gradient(ellipse 65% 88% at 91% 73%,rgba(105,155,230,.16),transparent 94%),radial-gradient(ellipse 61% 76% at 12% 10%,rgba(151,187,241,.12),transparent 94%);transform:translate3d(var(--light-x,0px),var(--light-y,0px),0)}
-main #booking .booking-end::before{inset:-18%;mask-image:none;background:radial-gradient(ellipse 68% 88% at 93% 86%,rgba(99,151,232,.16),transparent 94%),radial-gradient(ellipse 64% 77% at 13% 14%,rgba(151,187,241,.12),transparent 94%);transform:translate3d(var(--light-x,0px),var(--light-y,0px),0)}
+main #room .audience-pinned::after,main #booking .booking-end::before{inset:-12%;mask-image:none;opacity:.72;background:radial-gradient(ellipse at var(--flow-x1,79%) var(--flow-y1,71%),rgba(15,107,245,.25),transparent 51%),radial-gradient(ellipse at var(--flow-x2,90%) var(--flow-y2,94%),rgba(65,107,237,.25),transparent 57%),radial-gradient(ellipse at var(--flow-x3,16%) var(--flow-y3,12%),rgba(15,107,245,.19),transparent 38%);transform:none}
 .prep-tile,.prep-tile:nth-child(2),.prep-tile:nth-child(3),.prep-tile:nth-child(4){background:radial-gradient(ellipse 1050px 820px at var(--memo-x,-600px) var(--memo-y,-600px),rgba(110,157,230,calc(var(--memo-alpha,0)*.10)),rgba(183,207,246,calc(var(--memo-alpha,0)*.08)) 45%,transparent 90%),radial-gradient(ellipse 120% 135% at var(--memo-rest-x,85%) var(--memo-rest-y,80%),#d3e2f8 0%,#e8eff9 40%,#fafbfc 87%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .prep-tile:nth-child(2){--memo-rest-x:14%;--memo-rest-y:85%}
 .prep-tile:nth-child(3){--memo-rest-x:85%;--memo-rest-y:12%}
@@ -948,11 +942,52 @@ body.resonance-journey #demo-open{visibility:hidden;pointer-events:none}
 #booking-resonance{right:-11%;top:0;width:68%;height:88%}
 @media(max-width:720px){#booking-resonance{right:-20%;width:86%;height:52%;top:3%}}
 </style>
+<style>
+/* Shared type scale; the art-directed hero and wordmark retain their sizes. */
+:root{--type-ui:clamp(14px,1.1vw,16px);--type-body:clamp(15px,1.35vw,20px);--type-card:clamp(24px,2.4vw,36px);--type-section:clamp(36px,4.2vw,64px);--graphite:#232526}
+.guide-heading h2,.guide-card h3,.prep-tile h3,.prep-tile>span{font-size:var(--type-card)}
+.guide-card p,.guide-heading p,.prep-heading p,.prep-tile p,#visit .terms-notes p,#visit .terms-main p,#visit #faq details p{font-size:var(--type-body)}
+.prep-heading h2,.information-block h2{font-size:var(--type-section)}
+#visit .terms-main dt{font-size:var(--type-ui)}
+#visit .terms-main dd,#visit #faq summary{font-size:var(--type-body)}
+#visit .terms-notes h3{font-size:var(--type-section)}
+#booking-reminder{font-size:var(--type-body);line-height:1.4}
+#demo #receiver-drawer .res-knob{background:var(--graphite);border:0;box-shadow:none;backdrop-filter:none;opacity:1}
+#demo #receiver-drawer .res-knob:focus-within{outline:none}
+#demo #receiver-drawer .res-knob:has(input:focus-visible){outline:2px solid var(--graphite);outline-offset:6px}
+#demo #receiver-drawer .res-knob i::before{background:#f8f8f7}
+#demo #receiver-drawer .res-knob:has(input:disabled){opacity:1}
+#receiver-drawer .res-dial,#receiver-drawer .res-dial output,#receiver-drawer .res-top span,#receiver-drawer .res-bottom{font-size:var(--type-body)}
+#receiver-drawer .res-actions button,#receiver-drawer .res-bottom button{font-size:var(--type-ui)}
+#receiver-drawer .res-actions #receiver-close{font-size:24px}
+#receiver-drawer .res-bottom #frequency{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;font-size:var(--type-body);text-align:center}
+#receiver-drawer .res-bottom #exit{margin-left:auto}
+#receiver-drawer .res-bottom #hint{max-width:36ch}
+#demo #voice-question{background:var(--graphite);color:#fff;border-radius:22px;box-shadow:none;backdrop-filter:none;padding:clamp(24px,3.5vw,48px);display:grid;justify-items:center;text-align:center;gap:16px}
+#demo #voice-question h3{font-size:var(--type-card);line-height:1.08;margin:0;text-align:center}
+#demo #voice-question #record-privacy,#demo #voice-question #voice-status{font-size:var(--type-body);line-height:1.4;margin:0;color:#fff;text-align:center;max-width:38ch}
+#demo #voice-question .res-record-buttons{justify-content:center;align-items:center;margin-top:8px}
+#demo #voice-question button{font-size:var(--type-body);padding:12px 24px;background:#f8f8f7;color:#171717;border:0;border-radius:999px}
+#demo #voice-question button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#receiver-drawer .res-space[data-phase=echo] .res-dial,#receiver-drawer .res-space[data-phase=response] .res-dial{opacity:0;visibility:hidden}
+#receiver-drawer .res-space[data-phase=echo] .res-top>div:first-child,#receiver-drawer .res-space[data-phase=response] .res-top>div:first-child,#receiver-drawer .res-space[data-phase=echo] #frequency,#receiver-drawer .res-space[data-phase=response] #frequency{visibility:hidden}
+#receiver-drawer .res-space[data-phase=echo] .res-actions,#receiver-drawer .res-space[data-phase=response] .res-actions{margin-left:auto}
+@media(max-width:720px){
+ #receiver-drawer .res-bottom #frequency{display:block;bottom:calc(100% + 8px);font-size:var(--type-ui)}
+ #receiver-drawer .res-bottom #hint{font-size:var(--type-ui);max-width:55%}
+ #receiver-drawer .res-actions button,#receiver-drawer .res-bottom button{font-size:12px}
+ #receiver-drawer .res-top span{font-size:var(--type-ui)}
+ #receiver-drawer .res-dial,#receiver-drawer .res-dial output{font-size:var(--type-ui)}
+ #demo #voice-question{padding:22px 18px;gap:12px}
+ #demo #voice-question h3{font-size:clamp(22px,6vw,28px)}
+ #demo #voice-question #record-privacy,#demo #voice-question #voice-status{font-size:16px}
+}
+</style>
 </head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo-launch">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
 <main>
-<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1></div><p class="hero-side">Качественная связь<br>с потусторонним миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
+<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1></div><p class="hero-side">Прикоснитесь<br>к&nbsp;неосязаемому</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
 <h2 id="principle-title" class="principle-title">Как это<br>работает?</h2>
 <p class="principle-copy principle-left">Голоса в потустороннем мире никогда не прекращают своё звучание и звучат в вечность, сливаясь в унисон.</p>
 <p class="principle-copy principle-right">Нужно почистить свою ауру от&nbsp;лишнего шума, тогда появится возможность слышать разные волны и&nbsp;резонировать с&nbsp;ними.</p>
@@ -986,10 +1021,10 @@ body.resonance-journey #demo-open{visibility:hidden;pointer-events:none}
   <div class="audience-content">
     <h2 id="service-title">Индивидуальный сеанс связи подойдёт<br>для&nbsp;тех, кто хочет</h2>
     <div class="audience-list">
-      <div class="audience-item" tabindex="0"><span>снова услышать близкого</span><span class="audience-wave audience-wave-left" aria-hidden="true"><i></i><i></i><i></i></span><span class="audience-wave audience-wave-right" aria-hidden="true"><i></i><i></i><i></i></span></div>
-<div class="audience-item" tabindex="0"><span>задать важный вопрос</span><span class="audience-wave audience-wave-left" aria-hidden="true"><i></i><i></i><i></i></span><span class="audience-wave audience-wave-right" aria-hidden="true"><i></i><i></i><i></i></span></div>
-<div class="audience-item" tabindex="0"><span>попрощаться</span><span class="audience-wave audience-wave-left" aria-hidden="true"><i></i><i></i><i></i></span><span class="audience-wave audience-wave-right" aria-hidden="true"><i></i><i></i><i></i></span></div>
-<div class="audience-item" tabindex="0"><span>сказать то, что не успел</span><span class="audience-wave audience-wave-left" aria-hidden="true"><i></i><i></i><i></i></span><span class="audience-wave audience-wave-right" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="audience-item" tabindex="0"><span>снова услышать близкого</span><span class="audience-wave audience-wave-left" aria-hidden="true"></span><span class="audience-wave audience-wave-right" aria-hidden="true"></span></div>
+<div class="audience-item" tabindex="0"><span>задать важный вопрос</span><span class="audience-wave audience-wave-left" aria-hidden="true"></span><span class="audience-wave audience-wave-right" aria-hidden="true"></span></div>
+<div class="audience-item" tabindex="0"><span>попрощаться</span><span class="audience-wave audience-wave-left" aria-hidden="true"></span><span class="audience-wave audience-wave-right" aria-hidden="true"></span></div>
+<div class="audience-item" tabindex="0"><span>сказать то, что не успел</span><span class="audience-wave audience-wave-left" aria-hidden="true"></span><span class="audience-wave audience-wave-right" aria-hidden="true"></span></div>
     </div>
   </div>
 </div></section>
@@ -1008,23 +1043,246 @@ body.resonance-journey #demo-open{visibility:hidden;pointer-events:none}
 </div>
 <section id="demo" aria-label="Демонстрация приёмника"><dialog id="receiver-drawer" aria-labelledby="receiver-title" class="immersive-receiver">
  <div class="res-space">
-  <div class="res-intro"><div class="res-portal"><p class="intro-line intro-line-1">Сейчас мы покажем, как происходит настройка приёмника на&nbsp;сеансе.</p><p class="intro-line intro-line-2">Вы попадёте в&nbsp;поток сигналов.</p><p class="intro-line intro-line-3">С&nbsp;помощью регуляторов попробуйте настроить резонанс.</p><p class="intro-line intro-line-4">При удачной настройке вы сможете записать свой голос и&nbsp;услышать его&nbsp;эхо.</p></div></div>
+  <div class="res-intro"><div class="res-portal"><p class="intro-line intro-line-1">Визуализация работы приёмника на&nbsp;сеансе.</p><p class="intro-line intro-line-2">Вы попадёте в&nbsp;поток сигнала.</p><p class="intro-line intro-line-3">С&nbsp;помощью регуляторов попробуйте настроить резонанс.</p><p class="intro-line intro-line-4">Если настройка удачная — услышите собственное эхо.</p></div></div>
   <canvas id="receiver-hands" aria-hidden="true"></canvas><div id="res-point-tip" aria-hidden="true" hidden></div>
   <div class="res-top"><div><h2 id="receiver-title">Имитация настройки приёмника</h2><span id="mode">Поиск сигнала</span><span id="receiver-percent">00%</span></div><div class="res-actions"><button id="receiver-mute" type="button" aria-pressed="false">Выключить звук</button><button id="receiver-close" type="button" aria-label="Закрыть демонстрацию">×</button></div></div>
   <div class="res-dial res-coarse"><label for="tune">Грубая настройка</label><div class="res-knob"><i></i><input id="tune" aria-label="Грубая настройка" type="range" min="0" max="100" step="1" value="15"></div><output id="coarse-value">15</output></div>
   <div class="res-dial res-fine"><label for="fine-tune">Тонкая настройка</label><div class="res-knob"><i></i><input id="fine-tune" aria-label="Тонкая настройка" type="range" min="-5" max="5" step=".1" value="0" disabled></div><output id="fine-value">0,0</output></div>
-  <div class="res-center"><p id="subtitle" aria-live="polite"></p><div id="voice-question" hidden><h3>Запишите своё обращение</h3><div class="res-record-buttons"><button id="record-question" type="button">Записать обращение</button><button id="discard-question" type="button" hidden>Удалить запись</button><button id="advance" type="button" hidden>Отправить</button></div><p id="voice-status" role="status"></p><small id="record-privacy">Запись никуда не&nbsp;передаётся и&nbsp;не&nbsp;сохраняется после демонстрации.</small></div><div id="voice-echo" hidden><audio id="echo-player" aria-label="Эхо обращения"></audio></div></div>
+  <div class="res-center"><p id="subtitle" aria-live="polite"></p><div id="voice-question" hidden><h3 id="record-title">Запишите своё обращение</h3><p id="record-privacy">Запись никуда не&nbsp;передаётся и&nbsp;не&nbsp;сохраняется после демонстрации.</p><p id="voice-status" role="status"></p><div class="res-record-buttons"><button id="record-question" type="button">Записать обращение</button></div></div><div id="voice-echo" hidden><audio id="echo-player" aria-label="Эхо обращения"></audio></div></div>
   <div class="res-bottom"><p id="hint"></p><small id="frequency"></small><button id="exit" type="button">Завершить сеанс</button></div>
-  <div class="res-response" id="res-response" hidden role="status"><small>Смоделированный ответ</small><p>«Я тебя слышу»</p></div><div class="res-end" aria-hidden="true"><div><h2>Демонстрация сеанса завершена</h2><p>Вы можете ещё немного побыть в&nbsp;тишине.</p></div></div>
+  <div class="res-response" id="res-response" hidden role="status"><p>«Я тебя слышу»</p></div><div class="res-end" aria-hidden="true"><div><h2>Демонстрация сеанса завершена</h2><p>Вы можете ещё немного побыть в&nbsp;тишине.</p></div></div>
  </div>
 </dialog></section><div class="demo-tail" aria-hidden="true"></div>
-<section class="visit-terms information-block" id="visit" aria-labelledby="visit-title"><div class="information-body"><div class="information-terms"><h2 id="visit-title">Условия и&nbsp;стоимость</h2><div class="terms-grid"><div class="terms-notes stack"><h3>Что важно знать</h3><p>Ответ собеседника не гарантирован. Иногда для настройки необходимо больше одного сеанса.</p><p>В кабине вы остаётесь наедине с приёмником. Знакомый голос может усилить тоску — сеанс можно прервать в любой момент.</p><p>После сеанса можно остаться в тишине или сразу выйти.</p></div><div class="terms-main"><dl><div><dt>Стоимость сеанса</dt><dd>Зависит от&nbsp;степени очищения ауры</dd></div><div><dt>Продолжительность</dt><dd>1,5 часа</dd></div><div><dt>Возрастные ограничения</dt><dd>18+</dd></div><div><dt>Формат</dt><dd>Индивидуальный сеанс</dd></div></dl><p>В&nbsp;сеанс входит подготовка к&nbsp;прохождению зеркального шлюза, настройка приёмника и&nbsp;сопровождение после сеанса.</p></div></div></div><div class="information-faq" id="faq"><h2>Вопросы о&nbsp;сеансе</h2><div><details><summary>Что, если не получается выделить голос?</summary><p>Можно пройти шлюз ещё раз или завершить сеанс.</p></details><details><summary>Почему после эха бывает тихо?</summary><p>Эхо подтверждает передачу обращения, но не&nbsp;гарантирует ответ.</p></details><details><summary>В&nbsp;какой одежде лучше приходить на&nbsp;сеанс?</summary><p>Одежда не должна сковывать движения, вам должно быть в&nbsp;ней комфортно.</p></details><details><summary>Нужно ли что-то приносить с&nbsp;собой?</summary><p>Нет. Всё необходимое для&nbsp;сеанса уже находится в&nbsp;помещении.</p></details><details><summary>Можно ли заранее подготовить обращение?</summary><p>Да. Вы можете продумать слова заранее или сформулировать их во&nbsp;время сеанса.</p></details></div></div></div></section>
+<section class="visit-terms information-block" id="visit" aria-labelledby="visit-title"><div class="information-body"><div class="information-terms"><h2 id="visit-title">Условия и&nbsp;стоимость</h2><div class="terms-grid"><div class="terms-notes stack"><h3>Что важно знать</h3><p>Ответ собеседника не гарантирован. Иногда для настройки необходимо больше одного сеанса.</p><p>В кабине вы остаётесь наедине с приёмником. Знакомый голос может усилить тоску — сеанс можно прервать в любой момент.</p><p>После сеанса можно остаться в тишине или сразу выйти.</p></div><div class="terms-main"><dl><div><dt>Стоимость сеанса</dt><dd>Зависит от&nbsp;загрязнения ауры</dd></div><div><dt>Продолжительность</dt><dd>1,5 часа</dd></div><div><dt>Возрастные ограничения</dt><dd>18+</dd></div><div><dt>Формат</dt><dd>Индивидуальный сеанс</dd></div></dl><p>В&nbsp;сеанс входит подготовка к&nbsp;прохождению зеркального шлюза, настройка приёмника и&nbsp;сопровождение после сеанса.</p></div></div></div><div class="information-faq" id="faq"><h2>Вопросы о&nbsp;сеансе</h2><div><details><summary>Что, если не получается выделить голос?</summary><p>Можно пройти шлюз ещё раз или завершить сеанс.</p></details><details><summary>Почему после эха бывает тихо?</summary><p>Эхо подтверждает передачу обращения, но не&nbsp;гарантирует ответ.</p></details><details><summary>В&nbsp;какой одежде лучше приходить на&nbsp;сеанс?</summary><p>Одежда не должна сковывать движения, вам должно быть в&nbsp;ней комфортно.</p></details><details><summary>Нужно ли что-то приносить с&nbsp;собой?</summary><p>Нет. Всё необходимое для&nbsp;сеанса уже находится в&nbsp;помещении.</p></details><details><summary>Можно ли заранее подготовить обращение?</summary><p>Да. Вы можете продумать слова заранее или сформулировать их во&nbsp;время сеанса.</p></details></div></div></div></section>
 <section id="booking"><div class="booking-end"><canvas id="booking-resonance" aria-hidden="true"></canvas><div class="stack"><h2>Время для разговора</h2><button class="button booking-cta" data-book="" type="button">Записаться на сеанс</button></div><div class="end-wordmark">Telemortis</div></div></section>
-</main><footer><a class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><small>Научная фантастика, созданная в&nbsp;рамках учебного проекта. Выполнила Волмухина Дарина.</small></footer>
+</main><footer><a class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><small>Дизайн-фикция. Создана в&nbsp;рамках учебного проекта. Выполнила Дарина Ломухина.</small></footer>
 
 
-<dialog aria-labelledby="drawer-title" id="booking-drawer"><div class="drawer-shell"><div class="drawer-left" data-dismiss=""><div class="drawer-logo"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><span>Telemortis</span></div><div class="drawer-question"><p>Поможем прикоснуться к&nbsp;неосязаемому</p></div><div class="drawer-wordmark">Telemortis</div></div><div class="drawer-panel"><div class="drawer-top"><button aria-label="Закрыть форму" id="drawer-close" type="button">×</button></div><div class="drawer-intro"><h2 id="drawer-title">На&nbsp;какой день назначим сеанс?</h2><p>Выберите дату и время.</p></div><form class="stack" id="booking-form"><label>Имя<input autocomplete="given-name" maxlength="45" name="name" required=""/></label><label>Фамилия<input autocomplete="family-name" maxlength="60" name="surname" required=""/></label><div class="date-field"><label for="date">Дата сеанса</label><div class="date-control"><input id="date" name="date" required="" type="date"/><button type="button" id="calendar-toggle" aria-label="Открыть календарь" aria-expanded="false" aria-controls="booking-calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="3"/><path d="M8 3v6m8-6v6M4 11h16"/></svg></button></div><div id="booking-calendar" hidden aria-label="Выбор даты"><div class="calendar-head"><button type="button" id="calendar-prev" aria-label="Предыдущий месяц">‹</button><strong id="calendar-month"></strong><button type="button" id="calendar-next" aria-label="Следующий месяц">›</button></div><div class="calendar-grid" id="calendar-days"></div></div></div><div class="time-field"><label for="time">Время (МСК)</label><div class="time-control"><input id="time" type="text" name="time" placeholder="Выберите время" required pattern="(?:10|13|16|19):00" autocomplete="off" title="Выберите время: 10:00, 13:00, 16:00 или 19:00"/><button type="button" id="time-toggle" aria-label="Выбрать время" aria-expanded="false" aria-controls="booking-times"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></button></div><div id="booking-times" hidden aria-label="Выбор времени"><div class="time-grid"><button type="button" data-time="10:00">10:00</button><button type="button" data-time="13:00">13:00</button><button type="button" data-time="16:00">16:00</button><button type="button" data-time="19:00">19:00</button></div></div></div><button type="submit">Записаться на сеанс</button></form><div id="booking-result" hidden role="status" aria-live="polite"><p class="booking-fiction">Design Fiction</p><h2 id="booking-success-title" tabindex="-1">Готово!</h2><p id="booking-success-message"></p></div></div></div></dialog>
-<script src="../voice.js"></script>
+<dialog aria-labelledby="drawer-title" id="booking-drawer"><div class="drawer-shell"><div class="drawer-left" data-dismiss=""><div class="drawer-logo"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><span>Telemortis</span></div><div class="drawer-question"><p>Поможем прикоснуться к&nbsp;неосязаемому</p></div><div class="drawer-wordmark">Telemortis</div></div><div class="drawer-panel"><div class="drawer-top"><button aria-label="Закрыть форму" id="drawer-close" type="button">×</button></div><div class="drawer-intro"><h2 id="drawer-title">На&nbsp;какой день назначим сеанс?</h2><p>Выберите дату и время.</p></div><form class="stack" id="booking-form"><label>Имя<input autocomplete="given-name" maxlength="45" name="name" required=""/></label><label>Фамилия<input autocomplete="family-name" maxlength="60" name="surname" required=""/></label><div class="date-field"><label for="date">Дата сеанса</label><div class="date-control"><input id="date" name="date" required="" type="date"/><button type="button" id="calendar-toggle" aria-label="Открыть календарь" aria-expanded="false" aria-controls="booking-calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="3"/><path d="M8 3v6m8-6v6M4 11h16"/></svg></button></div><div id="booking-calendar" hidden aria-label="Выбор даты"><div class="calendar-head"><button type="button" id="calendar-prev" aria-label="Предыдущий месяц">‹</button><strong id="calendar-month"></strong><button type="button" id="calendar-next" aria-label="Следующий месяц">›</button></div><div class="calendar-grid" id="calendar-days"></div></div></div><div class="time-field"><label for="time">Время (МСК)</label><div class="time-control"><input id="time" type="text" name="time" placeholder="Выберите время" required pattern="(?:10|13|16|19):00" autocomplete="off" title="Выберите время: 10:00, 13:00, 16:00 или 19:00"/><button type="button" id="time-toggle" aria-label="Выбрать время" aria-expanded="false" aria-controls="booking-times"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></button></div><div id="booking-times" hidden aria-label="Выбор времени"><div class="time-grid"><button type="button" data-time="10:00">10:00</button><button type="button" data-time="13:00">13:00</button><button type="button" data-time="16:00">16:00</button><button type="button" data-time="19:00">19:00</button></div></div></div><button type="submit">Записаться на сеанс</button></form><div id="booking-result" hidden role="status" aria-live="polite"><h2 id="booking-success-title" tabindex="-1">Готово!</h2><p id="booking-success-message"></p><p id="booking-reminder">Напомним о&nbsp;записи за&nbsp;сутки.</p></div></div></div></dialog>
+<script>
+function createVoiceQuestion(onChange,onReady) {
+  const panel = document.querySelector('#voice-question');
+  const echoPanel = document.querySelector('#voice-echo');
+  const recordButton = document.querySelector('#record-question');
+  const title = document.querySelector('#record-title');
+  const status = document.querySelector('#voice-status');
+  const player = document.querySelector('#echo-player');
+  const supported = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+  const labels = {
+    idle: 'Записать обращение',
+    requesting: 'Отменить запрос',
+    recording: 'Отправить',
+    stopping: 'Подготовка записи',
+    ready: 'Отправлено'
+  };
+  const defaultMessage = supported ? '' : 'В этом браузере запись недоступна.';
+  let state = 'idle';
+  let attempt = 0;
+  let recorder;
+  let timer;
+  let recordingUrl;
+  let audioContext;
+  let microphone;
+  let analyser;
+  let samples;
+  let output;
+
+  function showState(message) {
+    recordButton.textContent = labels[state];
+    recordButton.disabled = !supported || state === 'stopping';
+    recordButton.dataset.recording = String(state === 'recording');
+    title.textContent=state==='recording'?'Идёт запись':'Запишите своё обращение';
+    if (message !== undefined) status.textContent = message;
+  }
+
+  function stopTracks(stream) {
+    stream.getTracks().forEach(track => track.stop());
+  }
+
+  function stopEcho() {
+    if (output) output.gain.value = 0;
+    player.pause();
+    if (player.hasAttribute('src')) {
+      player.removeAttribute('src');
+      player.load();
+    }
+  }
+
+  function reset() {
+    attempt += 1;
+    clearTimeout(timer);
+    stopMeter();
+    if (recorder) {
+      if (recorder.state !== 'inactive') recorder.stop();
+      stopTracks(recorder.stream);
+      recorder = undefined;
+    }
+    stopEcho();
+    if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+    recordingUrl = undefined;
+    state = 'idle';
+    showState(defaultMessage);
+  }
+
+  function update(nextState, message) {
+    state = nextState;
+    showState(message);
+    onChange();
+  }
+
+  function finishCapture() {
+    if (recorder?.state !== 'recording') return;
+    clearTimeout(timer);
+    stopMeter();
+    update('stopping', 'Готовим запись.');
+    recorder.stop();
+  }
+
+  async function record() {
+    reset();
+    const request = attempt;
+    let stream;
+    update('requesting', '');
+    try {
+      resumeAudioContext();
+    } catch {
+      // Recording is available even when Web Audio cannot start.
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (request !== attempt) {
+        stopTracks(stream);
+        return;
+      }
+
+      const capture = new MediaRecorder(stream);
+      recorder = capture;
+      const chunks = [];
+      capture.addEventListener('dataavailable', event => {
+        if (request === attempt && event.data.size) chunks.push(event.data);
+      });
+      capture.addEventListener('stop', () => {
+        stopTracks(stream);
+        if (request !== attempt) return;
+        recorder = undefined;
+        stopMeter();
+        clearTimeout(timer);
+        if (!chunks.length) {
+          update('idle', 'Запись получилась пустой. Попробуйте ещё раз.');
+          return;
+        }
+        recordingUrl = URL.createObjectURL(new Blob(chunks, { type: capture.mimeType || chunks[0].type }));
+        update('ready', '');
+        onReady?.();
+      }, { once: true });
+      capture.addEventListener('error', () => {
+        if (request !== attempt) return;
+        reset();
+        update('idle', 'Запись прервалась. Можно попробовать ещё раз.');
+      }, { once: true });
+      capture.start();
+      startMeter(stream);
+      timer = setTimeout(finishCapture, 20_000);
+      update('recording', 'Произнесите обращение и отправьте запись.');
+    } catch (error) {
+      if (stream) stopTracks(stream);
+      if (request !== attempt) return;
+      reset();
+      const message = error.name === 'NotAllowedError'
+        ? 'Доступ к микрофону закрыт.'
+        : 'Не удалось начать запись. Проверьте микрофон.';
+      update('idle', message);
+    }
+  }
+
+  function resumeAudioContext() {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!audioContext && Context) audioContext = new Context();
+    if (audioContext?.state !== 'running') audioContext?.resume().catch(() => {});
+  }
+
+  function startMeter(stream) {
+    if (!audioContext) return;
+    try {
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 512;
+      samples = new Uint8Array(analyser.fftSize);
+      microphone = audioContext.createMediaStreamSource(stream);
+      microphone.connect(analyser);
+    } catch {
+      stopMeter();
+    }
+  }
+
+  function stopMeter() {
+    microphone?.disconnect();
+    microphone = undefined;
+    analyser = undefined;
+    samples = undefined;
+  }
+
+  function preparePlayback() {
+    resumeAudioContext();
+    if (audioContext && !output) {
+      const dry = audioContext.createGain();
+      const delay = audioContext.createDelay();
+      const wet = audioContext.createGain();
+      const feedback = audioContext.createGain();
+      output = audioContext.createGain();
+      dry.gain.value = 0.62;
+      delay.delayTime.value = 0.27;
+      wet.gain.value = 0.37;
+      feedback.gain.value = 0.24;
+      const source = audioContext.createMediaElementSource(player);
+      source.connect(dry).connect(output);
+      source.connect(delay).connect(wet).connect(output);
+      delay.connect(feedback).connect(delay);
+      output.connect(audioContext.destination);
+    }
+    if (output) output.gain.value = 1;
+  }
+
+  function playEcho() {
+    if (!recordingUrl) return;
+    player.src = recordingUrl;
+    try {
+      preparePlayback();
+    } catch {
+      // The audio control can still play the recording in browsers without effects.
+    }
+    player.play().catch(() => {});
+  }
+
+  recordButton.addEventListener('click', () => {
+    if (state === 'recording') finishCapture();
+    else if (state === 'requesting') {
+      reset();
+      onChange();
+    } else if (state !== 'stopping') record();
+  });
+  player.addEventListener('play', () => {
+    if (audioContext?.state !== 'running') audioContext?.resume().catch(() => {});
+  });
+  showState(defaultMessage);
+
+  return {
+    get hasRecording() { return Boolean(recordingUrl); },
+    get busy() { return ['requesting', 'recording', 'stopping'].includes(state); },
+    getSamples() {
+      if (!analyser || audioContext.state !== 'running') return null;
+      analyser.getByteTimeDomainData(samples);
+      return samples;
+    },
+    setPhase(phase) {
+      panel.hidden = phase !== 'tuning';
+      echoPanel.hidden = phase !== 'echo' || !recordingUrl;
+    },
+    reset,
+    playEcho
+  };
+}
+
+</script>
 <script>
 const $=id=>document.getElementById(id);
 const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);$('date').min=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('-');
@@ -1079,43 +1337,56 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     phase[i]=rand()*TAU;motion[i]=.45+rand()*.9;size[i]=.62+rand()*.92;
     dust[2*i]=rand();dust[2*i+1]=rand();
   }
-  // The first mode: a dense central ring, five curved petals and a broken
-  // outer ring. Higher modes add more nodes and smaller concentric lobes.
-  // A continuous family of standing-wave interference fields.
-  // Scatter particles over the disk, sampling the field's intensity.
-  const modes=[];
-  const frequencies=Array.from({length:25},(_,i)=>6+i*1.25);
-  for(const k of frequencies){
-    const out=new Float32Array(N*2);
-    // Keep sample identities consistent across frequencies using a fixed seed.
-    seed=913773;
+  // Paint immediately from the seed cloud; solve the standing-wave shapes in a worker.
+  // This preserves the original 25 shapes without blocking initial rendering.
+  const modes=[],frequencies=Array.from({length:25},(_,i)=>6+i*1.25);
+  let visible=true,raf=0,previous=0,time=0,scroll=0,computed=0,modeReadyAt=0;
+  let oldW=0,oldH=0,oldD=0;
+  function computeMode(k,N){
+    const out=new Float32Array(N*2),TAU=Math.PI*2;
+    let seed=913773;
+    const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+    const normal=()=>Math.sqrt(-2*Math.log(Math.max(.000001,rand())))*Math.cos(TAU*rand());
     for(let i=0;i<N;i++){
-      const a=rand()*TAU,r=Math.sqrt(rand())*.96;
-      const theta=a+.065*Math.sin(3*a+1.1)*r;
+      const a=rand()*TAU,r=Math.sqrt(rand())*.96,theta=a+.065*Math.sin(3*a+1.1)*r;
       let x=Math.cos(theta)*r,y=Math.sin(theta)*r;
-      // Standing waves from three directions, plus a circular wave.
-      // Move grains toward local interference ridges, not predefined shapes.
       const strength=.15+.85*rand();
       for(let j=0;j<12;j++){
         const rr=Math.max(.035,Math.hypot(x,y));
-        const u=k*x+.45*Math.sin(k*y*.32);
-        const v=k*(-.5*x+.8660254*y)+.35;
-        const z=k*(-.5*x-.8660254*y)-.42;
-        const radial=k*rr*1.12+.55;
+        const u=k*x+.45*Math.sin(k*y*.32),v=k*(-.5*x+.8660254*y)+.35,z=k*(-.5*x-.8660254*y)-.42,radial=k*rr*1.12+.55;
         const f=Math.cos(u)+Math.cos(v)+Math.cos(z)+1.55*Math.cos(radial);
         const gx=-Math.sin(u)+.5*(Math.sin(v)+Math.sin(z))-1.736*Math.sin(radial)*x/rr;
         const gy=.8660254*(Math.sin(z)-Math.sin(v))-1.736*Math.sin(radial)*y/rr;
         const step=.065/k*strength*Math.tanh(f*1.3);
-        x+=gx*step;y+=gy*step;
-        const len=Math.hypot(x,y);if(len>.98){x*=.98/len;y*=.98/len;}
+        x+=gx*step;y+=gy*step;const len=Math.hypot(x,y);if(len>.98){x*=.98/len;y*=.98/len}
       }
       const spread=.009+.018*(1-strength);
       out[2*i]=x+normal()*spread;out[2*i+1]=y+normal()*spread;
     }
-    modes.push(out);
+    return out;
   }
-  let visible=true,raf=0,previous=0,time=0,scroll=0;
-  let oldW=0,oldH=0,oldD=0;
+  function acceptMode(index,out){
+    if(computed===0)modeReadyAt=time;
+    modes[index]=out;
+    while(modes[computed])computed++;
+    wake();
+  }
+  function fallbackModes(){
+    // Schedule one form at a time instead of a monolithic startup task.
+    let index=0;
+    function next(){while(modes[index])index++;if(index>=frequencies.length)return;acceptMode(index,computeMode(frequencies[index],N));index++;setTimeout(next,60)}
+    setTimeout(next,80);
+  }
+  function startModes(){
+    let worker,url;
+    try{
+      const code=computeMode.toString()+"\nself.onmessage=({data})=>{for(let index=0;index<data.frequencies.length;index++){const out=computeMode(data.frequencies[index],data.N);self.postMessage({index,out},[out.buffer])}};";
+      url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));worker=new Worker(url);
+      worker.onmessage=({data})=>{acceptMode(data.index,data.out);if(computed===frequencies.length){worker.terminate();URL.revokeObjectURL(url)}};
+      worker.onerror=()=>{worker.terminate();URL.revokeObjectURL(url);fallbackModes()};
+      worker.postMessage({frequencies,N});
+    }catch{worker?.terminate();if(url)URL.revokeObjectURL(url);fallbackModes()}
+  }
   // Sample the actual rendered glyphs, so scattered grains can assemble into type.
 
   function draw(now){
@@ -1200,12 +1471,12 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const t=still?2:time;
     const cycle=t%32;
     const rise=cycle<27?cycle/27:1-(cycle-27)/5;
-    const position=still?5:rise*(modes.length-1);
-    const index=Math.min(modes.length-2,Math.floor(position));
-    const A=modes[index],B=modes[index+1];
+    const position=Math.min(still?5:rise*(frequencies.length-1),Math.max(0,computed-1));
+    const index=Math.floor(position);
+    const A=modes[index]||noise,B=modes[index+1]||A;
     const change=position-index;
     const pulse=.2+.8*Math.abs(Math.sin(t*2.7));
-    const assembly=still?1:smooth(.05,1.25,t);
+    const assembly=still?1:computed?smooth(.03,.85,Math.max(0,t-modeReadyAt)):0;
     const low=Math.sin(t*7.5), high=Math.sin(t*19), highC=Math.cos(t*19);
     const angleT=t*8;
     const unit=Math.max(.85,Math.min(1.25,base/260));
@@ -1283,51 +1554,26 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}}).observe(section);
   addEventListener('resize',wake,{passive:true});addEventListener('scroll',wake,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else wake()});
-  reduced.addEventListener('change',wake);wake();
-})();
-</script>
-<script>
-/* Soft, inertial pointer parallax for the first and final light fields. */
-(() => {
-  const enabled=matchMedia('(prefers-reduced-motion: no-preference)');
-  for(const el of document.querySelectorAll('.booking-end,.audience-pinned')){
-    let x=0,y=0,tx=0,ty=0,raf=0,last=0;
-    function frame(now){
-      raf=0;
-      const dt=last?Math.min(now-last,50):16.7;
-      last=now;
-      const ease=1-Math.exp(-dt/480);
-      x+=(tx-x)*ease;y+=(ty-y)*ease;
-      if(Math.abs(tx-x)+Math.abs(ty-y)<.15){x=tx;y=ty;last=0;}
-      el.style.setProperty('--light-x',x.toFixed(2)+'px');
-      el.style.setProperty('--light-y',y.toFixed(2)+'px');
-      if(last)raf=requestAnimationFrame(frame);
-    }
-    function wake(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
-    function reset(){tx=ty=0;wake()}
-    el.addEventListener('pointermove',event=>{
-      if(!enabled.matches||event.pointerType==='touch')return;
-      const r=el.getBoundingClientRect();
-      if(!r.width||!r.height)return;
-      const nx=Math.max(-1,Math.min(1,2*(event.clientX-r.left)/r.width-1));
-      const ny=Math.max(-1,Math.min(1,2*(event.clientY-r.top)/r.height-1));
-      tx=nx*Math.min(42,r.width*.035);
-      ty=ny*Math.min(30,r.height*.035);
-      wake();
-    },{passive:true});
-    el.addEventListener('pointerleave',reset,{passive:true});
-    enabled.addEventListener('change',()=>{
-      if(!enabled.matches){cancelAnimationFrame(raf);raf=0;last=0;x=y=tx=ty=0;el.style.removeProperty('--light-x');el.style.removeProperty('--light-y');}
-    });
-    new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)reset()}).observe(el);
+  // Menu navigation jumps to the fully assembled resonance, not an early blank interval.
+  const anchor=document.getElementById('principle'),link=document.querySelector('header a[href="#principle"]');
+  function principleY(){
+    const rect=section.getBoundingClientRect(),sh=stage.getBoundingClientRect().height,sticky=parseFloat(getComputedStyle(stage).top)||0;
+    if(reduced.matches)return cards.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight||0);
+    return rect.top+scrollY+Math.max(1,rect.height-2*sh)*(.65/.70)-sticky;
   }
+  function positionAnchor(){if(reduced.matches){anchor.style.removeProperty('top');return}const top=section.getBoundingClientRect().top+scrollY;anchor.style.top=Math.max(0,principleY()-top)+'px';anchor.style.scrollMarginTop='0px'}
+  link?.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#principle');window.scrollTo({top:principleY(),behavior:reduced.matches?'instant':'smooth'})});
+  addEventListener('resize',positionAnchor);reduced.addEventListener('change',positionAnchor);positionAnchor();
+  if(location.hash==='#principle')requestAnimationFrame(()=>window.scrollTo({top:principleY(),behavior:'instant'}));
+  reduced.addEventListener('change',wake);wake();setTimeout(startModes,0);
 })();
 </script>
+
 <script>
 /* Flowing gradient centers with independent inertia. */
 (() => {
-  const el=document.querySelector('.hero-stage');if(!el)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  for(const el of document.querySelectorAll('.hero-stage,.audience-pinned,.booking-end')){
   const base=[[79,71],[90,94],[16,12]],depth=[.88,.54,.48],delay=[185,310,390];
   const current=base.map(p=>p.slice()),target=base.map(p=>p.slice());
   let raf=0,last=0;
@@ -1362,6 +1608,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   el.addEventListener('pointerleave',reset,{passive:true});
   new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)reset()}).observe(el);
   reduced.addEventListener('change',()=>{if(reduced.matches){cancelAnimationFrame(raf);raf=0;last=0;for(let i=0;i<3;i++){current[i]=base[i].slice();target[i]=base[i].slice();el.style.removeProperty('--flow-x'+(i+1));el.style.removeProperty('--flow-y'+(i+1))}}});
+  }
 })();
 </script><script>
 /* A single header, with a scroll-dependent glass surface. */
@@ -1481,7 +1728,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    $('record-privacy').hidden=!!voice?.hasRecording||!!voice?.busy;
    if(voice?.hasRecording&&locked)$('voice-status').textContent='';
    voice?.setPhase(showPrompt?'tuning':phase==='tuning'?'search':phase);
-   $('advance').hidden=!(showPrompt&&voice?.hasRecording&&!voice?.busy);
+   
    $('subtitle').hidden=phase==='end'||(locked&&showPrompt);
    $('hint').textContent=phase==='tuning'?(range?'Диапазон найден. Настройте частоту точнее.':'Найдите знакомый голос в потоке сигналов.'):'';
    if(phase==='locked')$('subtitle').textContent='«Сейчас, я тоже встану в кадр. Подожди меня!»';
@@ -1489,7 +1736,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    if(phase==='end')$('subtitle').textContent='';
  }
  // Reuse the earlier local-only microphone recorder and echo effect.
- voice=createVoiceQuestion(render);
+ voice=createVoiceQuestion(render,beginEcho);
  function adjust(){
    if(phase!=='tuning'&&phase!=='locked')return;
    range=Math.abs(+tune.value-63)<=5;
@@ -1546,6 +1793,12 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    }
    requestAnimationFrame(()=>{if(d.open&&!closing)d.classList.add('is-open')});
  };
+ document.querySelector('header a[href="#demo-launch"]').addEventListener('click',e=>{
+   e.preventDefault();
+   history.replaceState(null,'','#demo-launch');
+   if(d.open){if(phase==='end')demo.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});return;}
+   $('demo-open').click();
+ });
  function close(){
    if(!d.open||closing||phase==='end')return;closing=true;document.body.classList.remove('resonance-journey');cancelResponse();unlockScroll();clearTimeout(timer);clearTimeout(promptTimer);clearTimeout(introTimer);introActive=false;space.classList.remove('intro-active');silence();voice.reset();d.classList.remove('is-open');
    closeTimer=setTimeout(()=>{if(d.open)d.close()},reduced.matches?0:450);
@@ -1555,9 +1808,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
  $('receiver-close').onclick=close;$('exit').onclick=end;
  $('receiver-mute').onclick=()=>{muted=!muted;[...clips,$('echo-player')].forEach(a=>a.muted=muted);$('receiver-mute').textContent=muted?'Включить звук':'Выключить звук';$('receiver-mute').setAttribute('aria-pressed',String(muted))};
  $('record-question').addEventListener('click',silence,true);
- $('advance').onclick=()=>{if(phase!=='locked'||!voice.hasRecording)return;silence();phase='echo';render();voice.playEcho();timer=setTimeout(response,24000)};
+ function beginEcho(){if(phase!=='locked'||!voice.hasRecording)return;silence();phase='echo';render();voice.playEcho();timer=setTimeout(response,24000)}
  $('echo-player').addEventListener('ended',()=>{if(phase==='echo'){clearTimeout(timer);timer=setTimeout(response,850)}});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open){silence();if(voice.busy)voice.reset();$('echo-player').pause();muted=true;[...clips,$('echo-player')].forEach(a=>a.muted=true);$('receiver-mute').textContent='Включить звук';$('receiver-mute').setAttribute('aria-pressed','true')}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open){silence();if(voice.busy){voice.reset();render();}$('echo-player').pause();muted=true;[...clips,$('echo-player')].forEach(a=>a.muted=true);$('receiver-mute').textContent='Включить звук';$('receiver-mute').setAttribute('aria-pressed','true')}});
  window.addEventListener('pagehide',()=>{cancelResponse();silence();voice.reset()});
  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&d.open&&phase!=='end'&&!closing)end()},{threshold:0}).observe(demo);
  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
@@ -1671,15 +1924,15 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
      }
    }
    g.globalAlpha=1;
-   if(hover&&!drag&&!introActive&&phase!=='end'){
+   if(hover&&!drag&&!introActive&&phase==='tuning'){
      if(selected>=0){const j=selected*4;if(!Number.isFinite(points[j])||Math.hypot(points[j]-hover.x,points[j+1]-hover.y)>20)selected=-1}
      if(selected<0)selected=best;
    }else selected=-1;
    if(selected>=0){
      const j=selected*4,x=points[j],y=points[j+1];
      g.strokeStyle='#171717';g.lineWidth=1;g.beginPath();g.arc(x,y,7,0,T);g.stroke();g.fillStyle='#171717';g.beginPath();g.arc(x,y,2.7,0,T);g.fill();
-     g.beginPath();g.moveTo(x+5,y-5);g.lineTo(x+19,y-22);g.lineTo(x+33,y-22);g.stroke();
-     tip.hidden=false;tip.textContent='Сигнал '+String(selected+1).padStart(5,'0');tip.style.left=Math.max(8,Math.min(w-145,x+36))+'px';tip.style.top=Math.max(8,y-37)+'px';
+     
+     tip.hidden=false;tip.textContent='Сигнал '+String(selected+1).padStart(5,'0');tip.style.left=Math.max(8,Math.min(w-145,x+12))+'px';tip.style.top=Math.max(8,y-24)+'px';
    }else tip.hidden=true;
  }
  render();
@@ -1775,14 +2028,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
        u:rand(),cross:Math.max(-3.3,Math.min(3.3,normal())),f:rand(),m:.45+.9*rand(),weight:.30+.70*rand()};
    });
  }
- // Broad S-shaped flow anchored in the page: out of the gradient,
- // toward the left, around to the right, and into the final resonance.
- function pathX(u){
-   u=clamp(u);
-   if(u<.28)return mix(.51,.12,smooth(u/.28));
-   if(u<.80)return mix(.12,.77,smooth((u-.28)/.52));
-   return mix(.77,.805,smooth((u-.80)/.20));
- }
+ // Ambient particles, with no outlined or directional stream.
  function draw(now){
    frameId=0;
    if(!document.body.classList.contains('resonance-journey')||document.hidden)return;
@@ -1790,32 +2036,26 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    const dpr=Math.min(devicePixelRatio||1,1.5);
    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-   const start=tr.top+tr.height*.20,finish=br.top+br.height*.49,length=Math.max(h*.7,finish-start);
-   if(start>=h||bookingRect.bottom<=0)return;
-   // The completion screen is entirely clear, including when scrolling back.
-   const arrival=still?1:smooth((h*.94-bookingRect.top)/(h*.90));
-   if(still&&bookingRect.top>=h)return;
+   if(tr.top>=h||bookingRect.bottom<=0)return;
+   const arrival=still?1:smooth((h*.94-bookingRect.top)/(h*.74));
+   const dustVisible=!still&&tr.bottom+h*.62>0&&tr.top<h;
+   if(!dustVisible&&!arrival)return;
    init();
-   const R=w<720?Math.min(w*.45,h*.34):Math.min(w*.31,h*.46),cx=br.left+br.width*.55,cy=finish;
-   const t=still?0:now/1000,change=.5+.5*Math.sin(t*.16),pulse=.2+.8*Math.abs(Math.sin(t*2.7));
-   const widthBase=Math.min(w*.153,h*.215),span=h*1.24;
-   g.save();g.beginPath();g.rect(0,Math.max(0,start),w,Math.max(0,Math.min(h,bookingRect.bottom)-Math.max(0,start)));g.clip();
+   const R=w<720?Math.min(w*.49,h*.37):Math.min(w*.33,h*.48),cx=br.left+br.width*.55,cy=br.top+br.height*.52;
+   const t=still?0:now/1000,change=.5+.5*Math.sin(t*.16),pulse=.2+.8*Math.abs(Math.sin(t*2.7)),span=h*1.24;
+   g.save();g.beginPath();g.rect(0,Math.max(0,tr.top),w,Math.max(0,Math.min(h,bookingRect.bottom)-Math.max(0,tr.top)));g.clip();
    for(let band=0;band<3;band++){
      g.fillStyle=['#12191e','#1b252c','#23364a'][band];
      const bandAlpha=[.86,.64,.41][band];
      for(let i=band;i<grains.length;i+=3){
        const q=grains[i];
-       let sx=0,sy=0,streamAlpha=0,fx=0,fy=0,ringAlpha=0;
-       if(arrival<1){
-         sy=(q.u*span+t*(18+22*q.f))%span-h*.12;
-         const u=(sy-start)/length,clamped=clamp(u);
-         const envelope=.75+.25*Math.sin(Math.PI*clamped),breath=.8+.2*Math.sin(clamped*18-t*.8),width=widthBase*envelope*breath;
-         const wave=Math.sin(clamped*18-t*.87)+.5*Math.cos(clamped*38+t*.56);
-         const centerX=w*pathX(clamped)+wave*w*.022;
-         sx=centerX+q.cross*width+Math.sin(q.p+t*.8+clamped*17)*width*.19;
-         const fringe=Math.exp(-q.cross*q.cross*.29),presence=.70+.30*Math.sin(clamped*21+t*.7+q.p);
-         streamAlpha=smooth(u*length/Math.max(60,h*.20))*(1-smooth((u-1)*length/(h*.35)))*
-           fringe*presence*(.54+.46*q.weight)*.78;
+       if(dustVisible&&i%3===0){
+         const sy=(q.u*span+t*(5+10*q.f))%span-h*.12;
+         const sx=w*(.50+q.cross*.36)+Math.sin(q.p+t*.15)*w*.065;
+         const fadeIn=smooth((sy-tr.top)/Math.max(80,tr.height*.95)),
+           fadeOut=1-smooth((sy-tr.bottom-h*.10)/(h*.52));
+         const alpha=fadeIn*fadeOut*(.45+.55*q.weight)*(.7+.3*Math.sin(q.p+t*.35))*bandAlpha*.23;
+         if(alpha>.012&&sx>-4&&sx<w+4&&sy>=tr.top&&sy<h+4){g.globalAlpha=alpha;g.fillRect(sx,sy,q.s,q.s)}
        }
        if(arrival>0){
          let x=mix(q.ax,q.bx,change),y=mix(q.ay,q.by,change),r=Math.hypot(x,y),theta=Math.atan2(y,x);
@@ -1829,14 +2069,11 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
          const vibration=still?0:(.009+.014*pulse)*q.m;
          x=x*(1+radial)+vibration*Math.sin(q.p+t*19);
          y=y*(1+radial)+vibration*Math.cos(q.p+t*16+q.m);
-         const halo=i%7===0?1.19:1;
-         fx=cx+x*R*halo;fy=cy+y*R*halo;
-         ringAlpha=(1-edge*(.16+.67*fray))*(.82+.18*q.weight);
+         const scale=(i%7===0?1.19:1)*(1.36-.36*arrival);
+         const fx=cx+x*R*scale,fy=cy+y*R*scale;
+         const alpha=arrival*(1-edge*(.16+.67*fray))*(.82+.18*q.weight)*bandAlpha*smooth((fy-bookingRect.top)/(h*.12));
+         if(alpha>.012&&fx>-4&&fx<w+4&&fy>tr.top&&fy<h+4){g.globalAlpha=alpha;g.fillRect(fx,fy,q.s,q.s)}
        }
-       const curl=(1-arrival)*arrival*Math.min(w,h)*.095*Math.sin(q.p);
-       const x=mix(sx,fx,arrival)+curl,y=mix(sy,fy,arrival)+curl*.38,alpha=mix(streamAlpha,ringAlpha,arrival)*bandAlpha;
-       if(alpha<.012||x<-4||x>w+4||y<start||y>h+4)continue;
-       g.globalAlpha=alpha;g.fillRect(x,y,q.s,q.s);
      }
    }
    g.restore();g.globalAlpha=1;
