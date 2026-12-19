@@ -2115,17 +2115,17 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
  const room=document.getElementById('room');if(!room)return;
  const photos=[...room.querySelectorAll('.audience-photo')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
- // Distinct approach intervals and long departures. At the end, photos
- // still intersect the viewport; the next section takes them out of sight.
+ // Separate arrival and departure windows with genuine stationary holds.
+ // The late photographs remain in frame until the next section scrolls them away.
  const paths=[
-  [.05,.31,.55,1.10,-.025,.23,-.025,1.58],
-  [-.12,.14,.42,1.04,.16,-.025,.025,1.52],
-  [.22,.49,.70,1.18,-.025,.80,.022,1.48],
-  [.13,.40,.65,1.15,.12,1.01,-.025,1.48],
-  [-.02,.23,.49,1.10,.83,-.025,-.025,1.55],
-  [.31,.56,.77,1.25,1.025,.23,.02,1.55],
-  [.10,.34,.60,1.17,1.025,.79,-.025,1.50],
-  [.25,.51,.73,1.23,.88,1.015,.025,1.50]
+  [0.07,0.24,0.7,0.88,-0.025,0.23,-0.025,1.58],
+  [-0.1,0.08,0.52,0.7,0.16,-0.025,0.025,1.52],
+  [0.25,0.42,0.82,1.03,-0.025,0.8,0.022,1.48],
+  [0.19,0.36,0.64,0.84,0.12,1.01,-0.025,1.48],
+  [-0.01,0.16,0.58,0.77,0.83,-0.025,-0.025,1.55],
+  [0.37,0.54,0.76,0.96,1.025,0.23,0.02,1.55],
+  [0.13,0.3,0.94,1.15,1.025,0.79,-0.025,1.5],
+  [0.31,0.48,0.88,1.1,0.88,1.015,0.025,1.5]
  ];
  let raf=0,anchors=[];
  function measure(){anchors=photos.map(photo=>{const c=getComputedStyle(photo);return [parseFloat(c.getPropertyValue('--x'))/100,parseFloat(c.getPropertyValue('--y'))/100]})}
@@ -2134,11 +2134,11 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    const p=clamp((vh*.65-r.top)/(vh*.65+Math.max(0,r.height-vh)));
    photos.forEach((photo,i)=>{
      const [ax,ay]=anchors[i],[start,arrive,leave,end,ex,ey,bend,maxScale]=paths[i];
-     const enter=smooth((p-start)/(arrive-start)),exit=smooth((p-leave)/(end-leave)),drift=smooth((p-arrive)/(leave-arrive));
+     const enter=smooth((p-start)/(arrive-start)),exit=smooth((p-leave)/(end-leave));
      const sx=.5+(ax-.5)*.81,sy=.5+(ay-.5)*.85;
-     const x=mix(mix(sx,ax,enter)+(ax-.5)*.035*drift,ex,exit)+bend*Math.sin(Math.PI*exit)-Math.sign(ax-.5)*Math.min(19/w,Math.abs(ax-.5))*(1-.65*exit);
-     const y=mix(mix(sy,ay,enter)+(ay-.5)*.035*drift,ey,exit)-bend*.3*Math.sin(Math.PI*enter)-Math.sign(ay-.5)*Math.min(19/vh,Math.abs(ay-.5))*(1-.65*exit);
-     const scale=mix(mix(.58,1.13,enter)+.07*drift,maxScale,exit);
+     const x=mix(mix(sx,ax+(ax-.5)*.035,enter),ex,exit)+bend*Math.sin(Math.PI*exit)-Math.sign(ax-.5)*Math.min(19/w,Math.abs(ax-.5))*(1-.65*exit);
+     const y=mix(mix(sy,ay+(ay-.5)*.035,enter),ey,exit)-bend*.3*Math.sin(Math.PI*enter)-Math.sign(ay-.5)*Math.min(19/vh,Math.abs(ay-.5))*(1-.65*exit);
+     const scale=mix(mix(.58,1.20,enter),maxScale,exit);
      const alpha=smooth((p-start)/.18);
      photo.style.setProperty('--photo-reveal',(reduce.matches?1:alpha).toFixed(3));
      photo.style.setProperty('--photo-scale',(reduce.matches?1:scale).toFixed(3));
