@@ -2110,41 +2110,43 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
 </script>
 
 <script>
-/* Independently timed arrivals and departures; no synchronized drift. */
+/* A slower irregular photographic field with a prolonged readable plateau. */
 (()=>{
  const room=document.getElementById('room');if(!room)return;
  const photos=[...room.querySelectorAll('.audience-photo')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
- // Arrival order and exit order differ. Each departure has its own direction, speed and arc.
+ // Distinct approach intervals and long departures. At the end, photos
+ // still intersect the viewport; the next section takes them out of sight.
  const paths=[
-  [-.14,.11,.73,.96,-.13,-.09,-.25,.04,1.04],
-  [-.03,.22,.46,.64,.04,-.16,-.05,-.27,.98],
-  [.15,.34,.86,1.10,-.18,.08,-.24,.20,1.09],
-  [.04,.27,.54,.76,-.07,.17,.12,.26,.95],
-  [-.10,.14,.82,1.06,.10,-.15,.22,-.17,1.06],
-  [.20,.39,.62,.83,.18,.04,.27,-.11,1.06],
-  [.08,.29,.91,1.17,.16,.12,.15,.25,1.02],
-  [.28,.45,.68,.94,.06,.18,-.08,.29,.96]
+  [.05,.31,.55,1.10,-.025,.23,-.025,1.58],
+  [-.12,.14,.42,1.04,.16,-.025,.025,1.52],
+  [.22,.49,.70,1.18,-.025,.80,.022,1.48],
+  [.13,.40,.65,1.15,.12,1.01,-.025,1.48],
+  [-.02,.23,.49,1.10,.83,-.025,-.025,1.55],
+  [.31,.56,.77,1.25,1.025,.23,.02,1.55],
+  [.10,.34,.60,1.17,1.025,.79,-.025,1.50],
+  [.25,.51,.73,1.23,.88,1.015,.025,1.50]
  ];
  let raf=0,anchors=[];
  function measure(){anchors=photos.map(photo=>{const c=getComputedStyle(photo);return [parseFloat(c.getPropertyValue('--x'))/100,parseFloat(c.getPropertyValue('--y'))/100]})}
  function paint(){
    raf=0;const r=room.getBoundingClientRect(),vh=innerHeight,w=room.clientWidth;
-   const p=clamp((vh*.68-r.top)/(vh*.68+Math.max(0,r.height-vh)));
+   const p=clamp((vh*.65-r.top)/(vh*.65+Math.max(0,r.height-vh)));
    photos.forEach((photo,i)=>{
-     const [ax,ay]=anchors[i],[start,arrive,leave,end,ix,iy,ex,ey,maxScale]=paths[i];
-     const enter=smooth((p-start)/(arrive-start)),exit=smooth((p-leave)/(end-leave));
-     // Deliberate individual rests between arrival and departure.
-     const x=ax+ix*(1-enter)+ex*exit+(i%2?1:-1)*.025*Math.sin(Math.PI*exit);
-     const y=ay+iy*(1-enter)+ey*exit+(i%3===0?1:-1)*.018*Math.sin(Math.PI*enter);
-     const scale=mix(mix(.78,1,enter),maxScale,exit),alpha=smooth((p-start)/.10)*(1-smooth((p-leave)/(end-leave)));
+     const [ax,ay]=anchors[i],[start,arrive,leave,end,ex,ey,bend,maxScale]=paths[i];
+     const enter=smooth((p-start)/(arrive-start)),exit=smooth((p-leave)/(end-leave)),drift=smooth((p-arrive)/(leave-arrive));
+     const sx=.5+(ax-.5)*.81,sy=.5+(ay-.5)*.85;
+     const x=mix(mix(sx,ax,enter)+(ax-.5)*.035*drift,ex,exit)+bend*Math.sin(Math.PI*exit)-Math.sign(ax-.5)*Math.min(19/w,Math.abs(ax-.5))*(1-.65*exit);
+     const y=mix(mix(sy,ay,enter)+(ay-.5)*.035*drift,ey,exit)-bend*.3*Math.sin(Math.PI*enter)-Math.sign(ay-.5)*Math.min(19/vh,Math.abs(ay-.5))*(1-.65*exit);
+     const scale=mix(mix(.58,1.13,enter)+.07*drift,maxScale,exit);
+     const alpha=smooth((p-start)/.18);
      photo.style.setProperty('--photo-reveal',(reduce.matches?1:alpha).toFixed(3));
      photo.style.setProperty('--photo-scale',(reduce.matches?1:scale).toFixed(3));
      photo.style.setProperty('--photo-x',((reduce.matches?0:x-ax)*w).toFixed(2)+'px');
      photo.style.setProperty('--photo-y',((reduce.matches?0:y-ay)*vh).toFixed(2)+'px');
    });
    room.style.setProperty('--audience-blue','0');
-   room.style.setProperty('--audience-text-scale',(reduce.matches?1:1+.045*smooth((p-.45)/.55)).toFixed(3));
+   room.style.setProperty('--audience-text-scale',(reduce.matches?1:1+.055*smooth((p-.45)/.55)).toFixed(3));
  }
  function queue(){if(!raf)raf=requestAnimationFrame(paint)}
  addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{measure();queue()});reduce.addEventListener('change',queue);measure();paint();
