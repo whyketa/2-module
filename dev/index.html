@@ -1288,14 +1288,83 @@ body:has(#demo.receiver-active) main #demo-launch.demo-transition{background:#23
 }
 @media(max-width:360px){body>header .brand-link svg{width:23px}body>header strong{font-size:16px}body>header .nav-book{font-size:11px}.hero-copy h1{font-size:25px}#receiver-drawer .res-top h2{font-size:17px}#receiver-drawer .res-actions #receiver-mute{max-width:86px;padding-inline:5px}#receiver-drawer .res-actions #receiver-close{width:36px}}
 @media(prefers-reduced-motion:reduce){.hero-stage{height:auto;min-height:0}}
+</style><style>
+/* Compact cover and touch controls: keep the desktop composition intact. */
+.nav-short,.hero-mobile-subtitle{display:none}
+.principle-paragraphs{display:contents}
+@media(max-width:1100px), (max-width:1366px) and (hover:none) and (pointer:coarse){
+ body>header .nav-full,.hero-side{display:none}
+ body>header .nav-short{display:inline}
+ body>header .nav-book{font-weight:700;font-size:16px}
+ .hero-copy{top:max(calc(var(--nav-height) + 18px),17.5%);width:calc(100% - 2*var(--pad));gap:15px;justify-items:start}
+ .hero-copy h1{font-size:clamp(35px,5.5vw,62px);line-height:1.04}
+ .hero-mobile-subtitle{display:block;font-size:clamp(19px,2.6vw,27px);font-weight:500;line-height:1.25;letter-spacing:-.02em;max-width:100%}
+ .principle-title{top:max(calc(var(--nav-height) + 22px),16%);width:calc(100% - 2*var(--pad));transform:translate(-50%,0);font-size:clamp(43px,6.6vw,70px);line-height:1.04}
+ .principle-title br{display:none}
+ .principle-paragraphs{display:grid;position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(24px,6vh,64px);justify-items:center;gap:clamp(14px,2.4vh,24px)}
+ .principle-paragraphs .principle-copy{position:relative;inset:auto;transform:none;width:min(100%,58ch);max-width:100%;text-align:center;font-size:clamp(17px,2.3vw,22px);line-height:1.36}
+ .guide-sheet{padding-top:calc(var(--nav-height) + 20px)}
+ #demo #receiver-drawer .res-top{top:max(22px,env(safe-area-inset-top))}
+ #receiver-drawer .res-dial{width:clamp(150px,21vw,212px);gap:12px}
+ #receiver-drawer .res-knob{width:clamp(132px,18.3vw,182px)}
+ #receiver-drawer .res-dial,#receiver-drawer .res-dial output,#receiver-drawer .res-top span,#receiver-drawer .res-bottom{font-size:clamp(17px,2.1vw,21px)}
+ #receiver-drawer .res-top h2{font-size:clamp(25px,3.2vw,34px)}
+ #receiver-drawer .res-center #subtitle{font-size:clamp(29px,4vw,43px)}
+ #receiver-drawer .res-portal .intro-line{font-size:clamp(31px,4.7vw,50px)}
+}
+@media(max-width:720px){
+ body>header .nav-book{font-weight:700;font-size:clamp(16px,4.5vw,18px)}
+ .hero-copy{top:max(calc(var(--nav-height) + 12px),15.5%);gap:12px}
+ .hero-copy h1{font-size:clamp(25px,7.2vw,46px);line-height:1.06}
+ .hero-mobile-subtitle{font-size:clamp(16px,4.4vw,20px)}
+ .principle-title{top:max(calc(var(--nav-height) + 15px),15.5%);font-size:clamp(33px,8.5vw,48px)}
+ .principle-paragraphs{bottom:clamp(20px,5vh,42px);gap:14px}
+ .principle-paragraphs .principle-copy{font-size:clamp(15px,4vw,18px);line-height:1.35}
+ .guide-sheet{padding-top:calc(var(--nav-height) + 16px)}
+ #demo #receiver-drawer .res-top{top:max(16px,env(safe-area-inset-top))}
+ #receiver-drawer .res-top h2{font-size:clamp(18px,4.8vw,24px)}
+ #receiver-drawer .res-dial{width:43%;gap:8px}
+ #receiver-drawer .res-knob{width:clamp(108px,32vw,136px)}
+ #receiver-drawer .res-dial,#receiver-drawer .res-dial output,#receiver-drawer .res-top span{font-size:14px}
+ #receiver-drawer .res-center #subtitle{font-size:clamp(22px,6.4vw,31px)}
+ #receiver-drawer .res-portal .intro-line{font-size:clamp(25px,6.6vw,38px)}
+}
+@media(max-width:720px) and (max-height:650px){
+ .hero-copy{top:calc(var(--nav-height) + 8px);gap:9px}
+ .hero-mobile-subtitle{font-size:16px}
+ .principle-title{top:calc(var(--nav-height) + 10px);font-size:clamp(30px,8vw,40px)}
+ .principle-paragraphs{bottom:18px;gap:10px}
+ #receiver-drawer .res-knob{width:clamp(96px,29vw,116px)}
+ #receiver-drawer .res-dial{gap:5px}
+}
+@media(max-width:1366px) and (max-height:520px) and (orientation:landscape){
+ .hero-copy{top:max(calc(var(--nav-height) + 14px),23%);width:55%;gap:8px}
+ .hero-copy h1{font-size:clamp(24px,4vw,38px)}
+ .hero-mobile-subtitle{font-size:16px}
+ .principle-title{top:calc(var(--nav-height) + 6px);font-size:clamp(28px,4.6vw,42px)}
+ .principle-paragraphs{bottom:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .principle-paragraphs .principle-copy{font-size:clamp(12px,1.9vw,16px);line-height:1.25}
+ #demo #receiver-drawer .res-top{top:10px}
+ #receiver-drawer .res-top h2{font-size:20px}
+ #receiver-drawer .res-top span{font-size:13px}
+ #receiver-drawer .res-dial{width:23%;gap:5px;font-size:13px}
+ #receiver-drawer .res-dial output{font-size:13px}
+ #receiver-drawer .res-knob{width:clamp(82px,24vh,110px)}
+ #receiver-drawer .res-center #subtitle{font-size:clamp(18px,4.5vh,26px)}
+ #receiver-drawer .res-portal .intro-line{font-size:clamp(19px,6vh,28px)}
+}
+@media(max-width:1100px) and (prefers-reduced-motion:reduce){
+ .hero-stage .principle-stage{min-height:100svh}
+ .principle-paragraphs{bottom:15%;gap:24px}
+}
 </style></head>
 <body>
-<header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo-launch">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
+<header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session"><span class="nav-full">Памятка перед сеансом</span><span class="nav-short">Памятка</span></a><a href="#demo-launch">Демонстрация</a><button class="nav-book" data-book="" type="button"><span class="nav-full">Записаться на сеанс</span><span class="nav-short">Записаться</span></button></nav></header>
 <main>
-<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1></div><p class="hero-side">Качественная&nbsp;связь&nbsp;с<br>потусторонним&nbsp;миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
-<h2 id="principle-title" class="principle-title">Как это<br>работает?</h2>
-<p class="principle-copy principle-left">Голоса в потустороннем мире никогда не прекращают своё звучание и звучат в вечность, сливаясь в унисон.</p>
-<p class="principle-copy principle-right">Нужно очистить ауру от&nbsp;лишнего шума, чтобы появилась возможность слышать разные волны&nbsp;и резонировать с&nbsp;ними.</p>
+<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage"><div class="hero-intro"><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1><p class="hero-mobile-subtitle">Качественная связь с&nbsp;потусторонним миром</p></div><p class="hero-side">Качественная&nbsp;связь&nbsp;с<br>потусторонним&nbsp;миром</p><div aria-label="Посетитель перед приёмником" class="hero-photo media" data-src="assets/hero.webp" role="img"><div class="media-label">01 / Кадр первого экрана<br/>Человек рядом с прибором</div></div><div aria-hidden="true" class="hero-brand">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
+<h2 id="principle-title" class="principle-title">Как это <br>работает?</h2>
+<div class="principle-paragraphs"><p class="principle-copy principle-left">Голоса в потустороннем мире никогда не прекращают своё звучание и звучат в вечность, сливаясь в унисон.</p>
+<p class="principle-copy principle-right">Нужно очистить ауру от&nbsp;лишнего шума, чтобы появилась возможность слышать разные волны&nbsp;и резонировать с&nbsp;ними.</p></div>
 </div></div></section>
 <section id="gateway" class="gateway-scene guide-scene" aria-labelledby="gateway-title">
   <div class="guide-sheet">
@@ -1639,7 +1708,8 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   let seed=127941;
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   const normal=()=>Math.sqrt(-2*Math.log(Math.max(.000001,rand())))*Math.cos(TAU*rand());
-  const N=innerWidth<720?7500:20000;
+  const touchLayout=matchMedia("(hover: none) and (pointer: coarse)");
+  const N=innerWidth<=720?10000:innerWidth<=1100||touchLayout.matches?15500:20000;
   const noise=new Float32Array(N*2),phase=new Float32Array(N),motion=new Float32Array(N),dust=new Float32Array(N*2),size=new Float32Array(N);
   for(let i=0;i<N;i++){
     const a=rand()*TAU,r=Math.sqrt(rand());
@@ -1727,12 +1797,12 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
     cards.style.visibility=still||scroll>.20?'visible':'hidden';
-    const mobile=w<=720||(w<=1100&&h>w);
-    const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
-    const upperBase=base;
-    // Fixed anchors: the two fields expand in place, never travel to the center.
-    const lowerX=w*(mobile?.50:.82),lowerY=h*(mobile?.57:.91);
-    const upperX=w*.17-76,upperY=h*.10;
+    const mobile=w<=1100||(w<=1366&&touchLayout.matches),short=mobile&&h<=520&&w>h;
+    const base=mobile?(short?Math.min(w*.21,h*.23):Math.min(w*.38,h*.173)):Math.min(w*.30,h*.49);
+    const upperBase=base*(mobile?.94:1);
+    // Keep both fields and the connecting current on narrow screens.
+    const lowerX=w*(short?.86:mobile?.85:.82),lowerY=h*(short?.73:mobile?.74:.91);
+    const upperX=mobile?w*(short?.69:.14):w*.17-76,upperY=h*(short?.28:mobile?.46:.10);
     const lowerRadius=mix(base,Math.hypot(w,h)*.63,expand);
     const upperRadius=mix(upperBase,Math.hypot(w,h)*.63,expand);
     const cloudTime=time;
@@ -1765,9 +1835,9 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
           x=x*(1+radial)+vibration*Math.sin(phase[i]+cloudTime*19);
           y=y*(1+radial)+vibration*Math.cos(phase[i]+cloudTime*16+motion[i]);
           // Preserve the irregular, pulsating central shape approved in the gallery.
-          const radius=Math.min(w*(mobile?.43:.26),h*(mobile?.26:.39));
+          const radius=mobile?Math.min(w*(short?.20:.37),h*(short?.16:.205)):Math.min(w*.26,h*.39);
           const halo=i%7===0?1.19:1;
-          const targetX=w*.5+x*radius*halo,targetY=h*.50+y*radius*halo;
+          const targetX=w*.5+x*radius*halo,targetY=h*(mobile?(short?.46:.44):.50)+y*radius*halo;
           // A gentle sideways curl, vanishing at both ends of the trajectory.
           const arc=(1-pull)*pull*Math.min(w,h)*.15*Math.sin(phase[i]);
           px=mix(px,targetX,pull)+arc;
@@ -1796,7 +1866,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       g.globalAlpha=bandAlpha;
       for(let i=band;i<N;i+=3){
         const a=phase[i],m=motion[i];
-        const upper=!mobile&&i%2===0;
+        const upper=i%2===0;
         const cx=upper?upperX:lowerX,cy=upper?upperY:lowerY;
         const radius=upper?upperRadius:lowerRadius;
         let x=mix(noise[2*i],mix(A[2*i],B[2*i],change),assembly);
@@ -1804,7 +1874,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         const r2=x*x+y*y;
         // A broad, rounded S-shaped current connecting the two resonance fields.
         // Overlapping grain clouds form soft edges, never a drawn line.
-        if(!mobile && i%5===0){
+        if(i%5===0){
           const u=(dust[2*i]+(still?0:t*.045*m))%1;
           const v=1-u;
           const cross=(dust[2*i+1]-.5)*2;
@@ -1813,14 +1883,14 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
           const breath=.5+.5*Math.sin(t*.85+u*5);
           const presence=(.28+.72*smooth(.18,.84,gap))*(.50+.50*breath);
           // Cubic centerline: curved departures, a soft horizontal bend in the middle.
-          const c1x=w*.32,c1y=h*.65,c2x=w*.61,c2y=h*.38;
+          const c1x=w*(short?.66:.32),c1y=h*(mobile?.70:.65),c2x=w*(short?.95:.61),c2y=h*(mobile?.48:.38);
           const bx=v*v*v*upperX+3*v*v*u*c1x+3*v*u*u*c2x+u*u*u*lowerX;
           const by=v*v*v*upperY+3*v*v*u*c1y+3*v*u*u*c2y+u*u*u*lowerY;
           const dx=3*v*v*(c1x-upperX)+6*v*u*(c2x-c1x)+3*u*u*(lowerX-c2x);
           const dy=3*v*v*(c1y-upperY)+6*v*u*(c2y-c1y)+3*u*u*(lowerY-c2y);
           const length=Math.hypot(dx,dy)||1;
           const bend=still?0:Math.min(w,h)*.021*Math.sin(u*10-t*1.1);
-          const width=Math.min(w,h)*(.085+.12*envelope);
+          const width=Math.min(w,h)*(mobile?(.053+.077*envelope):(.085+.12*envelope));
           const offset=cross*width+bend;
           const nx=-dy/length,ny=dx/length;
           const edge=1-smooth(.40,1,Math.abs(cross));
@@ -1862,7 +1932,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   }
   function wake(){if(!raf&&visible&&!document.hidden){previous=0;raf=requestAnimationFrame(draw)}}
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;previous=0}}).observe(section);
-  addEventListener('resize',wake,{passive:true});addEventListener('scroll',wake,{passive:true});
+  addEventListener('resize',wake,{passive:true});touchLayout.addEventListener('change',wake);addEventListener('scroll',wake,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else wake()});
   // Menu navigation jumps to the fully assembled resonance, not an early blank interval.
   const anchor=document.getElementById('principle'),link=document.querySelector('header a[href="#principle"]');
@@ -1940,7 +2010,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
   const sheet=document.querySelector('.guide-sheet');
   if(!sheet)return;
   const cards=[...sheet.querySelectorAll('.guide-card')];
-  const enabled=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const enabled=matchMedia('(prefers-reduced-motion: no-preference)');
   let x=0,y=0,tx=0,ty=0,alpha=0,targetAlpha=0,raf=0,last=0;
   let pointer=null;
   function paint(now){
@@ -1972,13 +2042,17 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     if(moving)raf=requestAnimationFrame(paint);else last=0;
   }
   function wake(){if(!raf){last=0;raf=requestAnimationFrame(paint)}}
-  sheet.addEventListener('pointermove',e=>{
-    if(!enabled.matches||e.pointerType==='touch')return;
+  function track(e){
+    if(!enabled.matches)return;
     const rect=sheet.getBoundingClientRect();
     pointer={x:e.clientX,y:e.clientY};
     if(alpha<.002){x=tx=e.clientX-rect.left;y=ty=e.clientY-rect.top}
+    if(e.pointerType==='touch')alpha=Math.max(alpha,.32);
     targetAlpha=1;wake();
-  },{passive:true});
+  }
+  sheet.addEventListener('pointermove',track,{passive:true});
+  sheet.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')track(e)},{passive:true});
+  sheet.addEventListener('pointerup',e=>{if(e.pointerType==='touch')reset()},{passive:true});
   function reset(){pointer=null;targetAlpha=0;if(enabled.matches)wake()}
   sheet.addEventListener('pointerleave',reset,{passive:true});
   sheet.addEventListener('pointercancel',reset,{passive:true});
@@ -2169,13 +2243,15 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    };
    input.addEventListener('pointerdown',e=>{
      if(input.disabled)return;
-     const a=angleAt(e);if(a===null)return;
+     const a=angleAt(e);if(a===null&&e.pointerType!=='touch')return;
      e.preventDefault();input.focus({preventScroll:true});input.setPointerCapture(e.pointerId);
-     drag={last:a,angle:a};valueAt(a);
+     const current=(+input.value- +input.min)/(+input.max- +input.min)*270-135;
+     drag={last:a,angle:a===null?current:a};if(a!==null)valueAt(a);
    });
    input.addEventListener('pointermove',e=>{
      if(!drag||input.disabled)return;
      const a=angleAt(e);if(a===null)return;
+     if(drag.last===null){drag.last=a;return}
      const delta=((a-drag.last+540)%360)-180;
      drag.last=a;drag.angle+=delta;
      // Absolute polar angle from the knob center; no horizontal/vertical
@@ -2500,12 +2576,18 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
  new ResizeObserver(queue).observe(panel);queue();
  /* The memo keeps its traveling gradient and gains a light perspective response. */
  for(const tile of panel.querySelectorAll('.prep-tile')){
-   tile.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;
+   function reflect(e){
+     if(reduce.matches)return;
      const r=tile.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);
-     tile.style.setProperty('--tile-rx',((.5-y)*6).toFixed(2)+'deg');tile.style.setProperty('--tile-ry',((x-.5)*8).toFixed(2)+'deg');
-     tile.style.setProperty('--glint-x',((x-.5)*58).toFixed(1)+'%');tile.style.setProperty('--glint-y',((y-.5)*12).toFixed(1)+'%');tile.style.setProperty('--glint-alpha','.88');
-   },{passive:true});
-   tile.addEventListener('pointerleave',()=>{tile.style.removeProperty('--tile-rx');tile.style.removeProperty('--tile-ry');tile.style.removeProperty('--glint-alpha');tile.style.removeProperty('--glint-x');tile.style.removeProperty('--glint-y')});
+     if(e.pointerType!=='touch'){tile.style.setProperty('--tile-rx',((.5-y)*6).toFixed(2)+'deg');tile.style.setProperty('--tile-ry',((x-.5)*8).toFixed(2)+'deg')}
+     tile.style.setProperty('--glint-x',((x-.5)*58).toFixed(1)+'%');tile.style.setProperty('--glint-y',((y-.5)*12).toFixed(1)+'%');tile.style.setProperty('--glint-alpha',e.pointerType==='touch'?'.62':'.88');
+   }
+   function clear(){tile.style.removeProperty('--tile-rx');tile.style.removeProperty('--tile-ry');tile.style.removeProperty('--glint-alpha');tile.style.removeProperty('--glint-x');tile.style.removeProperty('--glint-y')}
+   tile.addEventListener('pointermove',reflect,{passive:true});
+   tile.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')reflect(e)},{passive:true});
+   tile.addEventListener('pointerup',e=>{if(e.pointerType==='touch')clear()},{passive:true});
+   tile.addEventListener('pointercancel',clear,{passive:true});
+   tile.addEventListener('pointerleave',clear,{passive:true});
  }
 
 })();
