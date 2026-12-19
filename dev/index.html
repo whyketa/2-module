@@ -1117,6 +1117,177 @@ main #room .audience-photo{border-radius:16px;overflow:hidden;background-size:co
  .demo-transition-inner{gap:30px}
  main #room .audience-photo{border-radius:12px}
 }
+</style><style>
+/* Spacing and alternate compositions for touch screens. */
+main #session.prep-cards .prep-panel{padding-top:calc(var(--nav-height) + 38px);gap:clamp(34px,4.6vh,48px)}
+main #demo-launch.demo-transition{padding-top:calc(clamp(44px,6.2vh,70px) + 68px)}
+body.resonance-journey main #demo-launch.demo-transition{display:none!important}
+body.resonance-journey #demo-launch #demo-open{display:none}
+
+#demo #receiver-drawer .res-end>div{max-width:100%;margin-top:0}
+main #demo.session-finished{height:100svh;min-height:100svh;overflow:hidden}
+main #demo.session-finished #receiver-drawer.immersive-receiver{position:absolute;inset:0;height:100%;max-height:100%}
+#demo.session-finished .res-end::after{display:none}
+#demo.session-finished+.demo-tail{height:clamp(170px,24svh,240px);background:linear-gradient(180deg,#232526 0%,#282e36 22%,#414f62 44%,#7f9abd 77%,#a7c3ed 100%);margin:-1px 0 0}
+body:has(#demo.receiver-active) main #demo-launch.demo-transition{background:#232526}
+@media(prefers-reduced-motion:no-preference){#visit .information-terms.signal-type-ready .cost-resonance-canvas{display:block}#visit .information-terms.signal-type-ready .signal-type-text{opacity:var(--signal-clarity,1)}}
+@media(max-width:1100px){
+ :root{--pad:clamp(22px,4.2vw,48px)}
+ body>header nav{gap:clamp(12px,1.55vw,24px)}
+ .guide-sheet{grid-template-columns:1fr;padding:calc(var(--nav-height) + 42px) var(--pad) 70px;gap:32px}
+ .guide-heading{position:relative;top:auto;padding:0;max-width:650px}
+ .guide-heading h2{font-size:clamp(29px,4vw,42px)}
+ .guide-steps{padding:0}
+ .guide-row{grid-template-columns:minmax(0,1fr) clamp(58px,10vw,110px) minmax(0,1fr)}
+ .guide-card{width:100%;max-width:340px}
+ main #session.prep-cards .prep-panel{height:auto;min-height:0;grid-template-rows:auto auto}
+ .prep-grid{grid-auto-rows:1fr}
+ .prep-tile{min-height:clamp(180px,23vh,260px)}
+ #visit .terms-grid{gap:clamp(24px,4vw,54px)}
+ #visit .terms-notes{aspect-ratio:auto;min-height:0;padding:clamp(24px,4vw,40px)}
+ #booking-drawer .drawer-shell{grid-template-columns:minmax(0,1fr) minmax(0,62%);gap:8px}
+ .drawer-panel{padding:clamp(24px,4vw,40px)}
+}
+@media(min-width:721px) and (max-width:1100px) and (orientation:portrait){
+ .hero-copy{top:26%;width:calc(100% - 2*var(--pad))}
+ .hero-copy h1{font-size:clamp(36px,5.4vw,58px)}
+ .hero-side{top:77%;width:auto;max-width:50%;font-size:clamp(19px,2.4vw,25px)}
+ .principle-title{top:24%;width:94%;font-size:clamp(52px,8vw,78px)}
+ .principle-copy{top:42%;width:36%;max-width:none;font-size:clamp(16px,2.2vw,21px)}
+ .principle-right{top:72%}
+ .principle-left{top:48%}
+ main #room .audience-content{width:calc(100% - 2*var(--pad));max-width:680px}
+ .audience-photo-1{--x:17%;--y:23%;--w:16%}
+ .audience-photo-2{--x:39%;--y:14%;--w:15%}
+ .audience-photo-3{--x:13%;--y:73%;--w:12%}
+ .audience-photo-4{--x:30%;--y:86%;--w:21%}
+ .audience-photo-5{--x:64%;--y:17%;--w:16%}
+ .audience-photo-6{--x:84%;--y:29%;--w:17%}
+ .audience-photo-7{--x:87%;--y:72%;--w:12%}
+ .audience-photo-8{--x:72%;--y:87%;--w:19%}
+ #visit .terms-grid{grid-template-columns:1fr;gap:52px}
+ #visit .terms-main{padding:0 12px}
+ #visit .terms-main dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 26px}
+ #booking-drawer .drawer-shell{grid-template-columns:minmax(0,1fr) minmax(0,76%)}
+}
+@media(max-width:720px){
+ :root{--pad:clamp(16px,4.6vw,32px);--type-section:clamp(30px,7.8vw,43px);--type-card:clamp(23px,5.8vw,30px);--type-body:16px;--type-ui:14px}
+ body>header,body>header.is-scrolled{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px var(--pad);gap:3px 8px;align-items:center}
+ body>header .brand-link{grid-row:1;grid-column:1/3;justify-self:start;gap:5px}
+ body>header .brand-link svg{width:29px;height:20px}
+ body>header strong{font-size:18px}
+ body>header nav{display:contents}
+ body>header nav a{grid-row:2;display:grid;place-items:center;min-height:38px;text-align:center;line-height:1.2;font-size:12px}
+ body>header nav a:nth-child(1){grid-column:1}
+ body>header nav a:nth-child(2){grid-column:2}
+ body>header nav a:nth-child(3){grid-column:3}
+ body>header .nav-book{grid-column:2/4;grid-row:1;justify-self:end;min-height:36px;font-size:12px}
+ .hero-stage{min-height:0;height:100svh}
+ .hero-copy{top:max(20%,calc(var(--nav-height) + 42px));width:calc(100% - 2*var(--pad))}
+ .hero-copy h1{font-size:clamp(26px,7.2vw,46px);line-height:1.06}
+ .hero-side{top:79%;font-size:clamp(16px,4.6vw,21px);line-height:1.22}
+ .hero-brand,.end-wordmark{font-size:17vw;bottom:4%}
+ .principle-title{top:calc(var(--nav-height) + 13%);font-size:clamp(37px,10vw,62px)}
+ .principle-copy{max-width:calc(100% - 2*var(--pad));width:auto;font-size:clamp(15px,4vw,18px);line-height:1.32}
+ .principle-left{top:49%;right:var(--pad)}
+ .principle-right{top:76%;left:var(--pad)}
+ .guide-sheet{display:block;padding:calc(var(--nav-height) + 34px) var(--pad) 48px;gap:0}
+ .guide-heading{padding:0 0 34px}
+ .guide-heading h2{font-size:var(--type-card)}
+ .guide-row{grid-template-columns:48px minmax(0,1fr);min-height:0;padding-block:6px}
+ .guide-left .guide-card,.guide-right .guide-card{width:100%;max-width:none;min-height:190px;height:auto;gap:28px;padding:18px}
+ .guide-number span{min-width:42px;width:42px;height:38px;font-size:23px}
+ .guide-row:not(:last-child) .guide-number::after{top:calc(50% + 33px);height:calc(100% - 66px)}
+ main #room .audience-content{width:calc(100% - 2*var(--pad));gap:14px}
+ main #room .audience-content h2{font-size:15px;line-height:1.25}
+ main #room .audience-item{font-size:clamp(21px,5.85vw,33px);white-space:normal;max-width:100%;overflow-wrap:normal;line-height:1.18}
+ main #room .audience-photo{width:var(--w)}
+ .audience-photo-1{--x:16%;--y:24%;--w:20%}
+ .audience-photo-2{--x:39%;--y:16%;--w:19%}
+ .audience-photo-3{--x:13%;--y:76%;--w:17%}
+ .audience-photo-4{--x:36%;--y:86%;--w:25%}
+ .audience-photo-5{--x:67%;--y:17%;--w:19%}
+ .audience-photo-6{--x:83%;--y:29%;--w:23%}
+ .audience-photo-7{--x:88%;--y:75%;--w:18%}
+ .audience-photo-8{--x:70%;--y:88%;--w:25%}
+ main #session.prep-cards .prep-panel{padding:calc(var(--nav-height) + 30px) var(--pad) 30px;gap:28px;grid-template-rows:auto auto}
+ .prep-grid{grid-template-columns:1fr;grid-template-rows:auto;grid-auto-rows:auto;gap:12px}
+ .prep-tile{min-height:185px;gap:10px;padding:20px}
+ .prep-tile p{line-height:1.4}
+ main #demo-launch.demo-transition{padding:clamp(84px,12vh,122px) var(--pad) clamp(100px,17vh,155px)}
+ .demo-transition-inner{gap:30px}
+ .demo-transition-inner>p{font-size:clamp(29px,7.4vw,42px);line-height:1.16}
+ #demo-launch #demo-open{gap:12px;padding:8px}
+ #demo #receiver-drawer .res-top{top:max(16px,env(safe-area-inset-top));left:var(--pad);right:var(--pad)}
+ #receiver-drawer .res-top>div:first-child{max-width:54%}
+ #receiver-drawer .res-top h2{font-size:clamp(18px,4.8vw,24px)}
+ #receiver-drawer .res-actions{gap:6px;flex-shrink:0}
+ #receiver-drawer .res-actions button{min-height:42px}
+ #receiver-drawer .res-actions #receiver-mute{max-width:102px;white-space:normal;line-height:1.1}
+ #receiver-drawer .res-actions #receiver-close{width:42px;padding:4px}
+ #receiver-drawer .res-dial{bottom:max(116px,15%);width:43%;gap:8px}
+ #receiver-drawer .res-knob{width:clamp(76px,23vw,100px)}
+ #receiver-drawer .res-center{top:40%;width:calc(100% - 2*var(--pad))}
+ #receiver-drawer .res-center #subtitle{font-size:clamp(22px,6.4vw,31px)}
+ #receiver-drawer .res-bottom{bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+ #receiver-drawer .res-bottom #hint{max-width:none;font-size:13px;line-height:1.25}
+ #receiver-drawer .res-bottom #frequency{bottom:calc(100% + 10px)}
+ #receiver-drawer .res-bottom #exit{min-height:44px;max-width:145px;white-space:normal;line-height:1.15}
+ #demo #voice-question{max-width:460px;width:100%;max-height:62svh;overflow:auto}
+ #demo #voice-question button{min-height:44px}
+ #demo #receiver-drawer .res-end>div{margin-top:0;gap:18px}
+ .res-end h2{font-size:clamp(32px,8.5vw,48px)}
+ .res-end p{font-size:18px}
+ #visit .information-body{padding-top:56px;gap:58px}
+ #visit .terms-grid{grid-template-columns:1fr;gap:32px}
+ #visit .terms-notes{padding:24px;min-height:0;aspect-ratio:auto;gap:16px}
+ #visit .terms-main dl{grid-template-columns:1fr;gap:24px}
+ #visit #faq.information-faq{padding:42px var(--pad);border-radius:24px}
+ #visit #faq summary{font-size:16px;line-height:1.3}
+ #visit #faq details p{font-size:16px}
+ main #booking .booking-end .stack{max-width:85%;margin-bottom:70px}
+ #booking .booking-end h2{font-size:clamp(36px,10vw,58px)}
+ #booking-drawer .drawer-shell{display:block;padding:0}
+ #booking-drawer .drawer-panel{height:100%;height:100dvh;padding:20px var(--pad) max(24px,env(safe-area-inset-bottom));gap:24px}
+ #booking-drawer .drawer-panel form{grid-template-columns:minmax(0,1fr);gap:20px}
+ #booking-drawer .drawer-panel form label{font-size:14px}
+ #booking-drawer #booking-calendar,#booking-drawer #booking-times{width:min(100%,340px);left:0;right:auto}
+ #booking-drawer #booking-calendar button{min-height:36px}
+ #booking-drawer #calendar-toggle,#booking-drawer #time-toggle{width:44px;min-width:44px;height:44px}
+ #booking-drawer .drawer-top button{min-width:44px;min-height:44px}
+ footer{padding:24px var(--pad);gap:14px}
+}
+@media(max-width:1100px) and (max-height:520px) and (orientation:landscape){
+ .hero-stage{height:100svh;min-height:0}
+ .hero-copy{top:31%;width:55%}
+ .hero-copy h1{font-size:clamp(24px,4.5vw,38px)}
+ .hero-side{top:40%;left:auto;right:var(--pad);width:33%;font-size:16px}
+ .hero-brand{font-size:12vw;bottom:4%}
+ .principle-title{top:54%;width:37%;font-size:clamp(32px,6vw,55px)}
+ .principle-left,.principle-right{top:55%;width:27%;font-size:clamp(12px,2vw,16px);line-height:1.25}
+ .principle-left{right:auto}.principle-right{left:auto}
+ main #room .audience-content{width:70%;gap:7px}
+ main #room .audience-item{font-size:clamp(18px,3.8vw,27px);line-height:1.1;padding:2px 0}
+ .audience-item svg{max-width:90px}
+ #demo #receiver-drawer .res-top{top:10px}
+ #receiver-drawer .res-top h2{font-size:20px}
+ #receiver-drawer .res-top span{font-size:13px}
+ #receiver-drawer .res-dial{top:54%;bottom:auto;transform:translateY(-50%);width:23%;gap:5px;font-size:13px}
+ #receiver-drawer .res-knob{width:clamp(56px,17vh,88px)}
+ #receiver-drawer .res-center{width:48%;top:51%;gap:6px}
+ #receiver-drawer .res-center #subtitle{font-size:clamp(18px,4.5vh,26px)}
+ #receiver-drawer .res-bottom{bottom:10px}
+ #receiver-drawer .res-bottom #hint{font-size:12px;max-width:34ch}
+ #receiver-drawer .res-bottom #frequency{bottom:0;font-size:12px}
+ #receiver-drawer .res-bottom #exit{font-size:12px;padding:8px 12px}
+ #demo #voice-question{max-height:64svh;overflow:auto;padding:14px;gap:8px}
+ #demo #voice-question h3{font-size:22px}
+ #demo #voice-question #record-privacy,#demo #voice-question #voice-status{font-size:14px}
+ #demo #voice-question button{font-size:14px;padding:8px 18px}
+ .res-portal .intro-line{font-size:clamp(19px,6vh,28px)}
+}
+@media(max-width:360px){body>header .brand-link svg{width:23px}body>header strong{font-size:16px}body>header .nav-book{font-size:11px}.hero-copy h1{font-size:25px}#receiver-drawer .res-top h2{font-size:17px}#receiver-drawer .res-actions #receiver-mute{max-width:86px;padding-inline:5px}#receiver-drawer .res-actions #receiver-close{width:36px}}
+@media(prefers-reduced-motion:reduce){.hero-stage{height:auto;min-height:0}}
 </style></head>
 <body>
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session">Памятка перед сеансом</a><a href="#demo-launch">Демонстрация</a><button class="nav-book" data-book="" type="button">Записаться на сеанс</button></nav></header>
@@ -1556,11 +1727,11 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     stage.style.setProperty('--principle-left',textOpacity[1].toFixed(3));
     stage.style.setProperty('--principle-right',textOpacity[2].toFixed(3));
     cards.style.visibility=still||scroll>.20?'visible':'hidden';
-    const mobile=w<=720;
+    const mobile=w<=720||(w<=1100&&h>w);
     const base=mobile?Math.min(w*.46,h*.235):Math.min(w*.30,h*.49);
     const upperBase=base;
     // Fixed anchors: the two fields expand in place, never travel to the center.
-    const lowerX=w*(mobile?.50:.82),lowerY=h*(mobile?.58:.91);
+    const lowerX=w*(mobile?.50:.82),lowerY=h*(mobile?.57:.91);
     const upperX=w*.17-76,upperY=h*.10;
     const lowerRadius=mix(base,Math.hypot(w,h)*.63,expand);
     const upperRadius=mix(upperBase,Math.hypot(w,h)*.63,expand);
@@ -1594,7 +1765,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
           x=x*(1+radial)+vibration*Math.sin(phase[i]+cloudTime*19);
           y=y*(1+radial)+vibration*Math.cos(phase[i]+cloudTime*16+motion[i]);
           // Preserve the irregular, pulsating central shape approved in the gallery.
-          const radius=Math.min(w*.26,h*.39);
+          const radius=Math.min(w*(mobile?.43:.26),h*(mobile?.26:.39));
           const halo=i%7===0?1.19:1;
           const targetX=w*.5+x*radius*halo,targetY=h*.50+y*radius*halo;
           // A gentle sideways curl, vanishing at both ends of the trajectory.
@@ -2276,6 +2447,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
  const input=document.getElementById('date'),toggle=document.getElementById('calendar-toggle'),panel=document.getElementById('booking-calendar'),grid=document.getElementById('calendar-days'),caption=document.getElementById('calendar-month');
  let shown=new Date();
  const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ function ensureVisible(popover){requestAnimationFrame(()=>{if(popover.hidden)return;const r=popover.getBoundingClientRect(),p=popover.closest('.drawer-panel').getBoundingClientRect();if(r.bottom>p.bottom-8||r.top<p.top+8)popover.scrollIntoView({block:'nearest',behavior:'instant'})})}
  function close(){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}
  function paint(){
    const y=shown.getFullYear(),m=shown.getMonth();
@@ -2285,14 +2457,14 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    for(let day=1;day<=new Date(y,m+1,0).getDate();day++){const d=new Date(y,m,day),v=iso(d),btn=document.createElement('button');btn.type='button';btn.textContent=day;btn.disabled=v<input.min;btn.setAttribute('aria-label',d.toLocaleDateString('ru-RU',{dateStyle:'long'}));btn.setAttribute('aria-pressed',String(v===input.value));btn.onclick=()=>{input.value=v;input.dispatchEvent(new Event('change',{bubbles:true}));close();input.focus()};grid.append(btn)}
    document.getElementById('calendar-prev').disabled=iso(new Date(y,m,0))<input.min;
  }
- toggle.onclick=()=>{if(!panel.hidden){close();return}shown=new Date((input.value||input.min)+'T12:00:00');panel.hidden=false;toggle.setAttribute('aria-expanded','true');paint()};
+ toggle.onclick=()=>{if(!panel.hidden){close();return}shown=new Date((input.value||input.min)+'T12:00:00');panel.hidden=false;toggle.setAttribute('aria-expanded','true');paint();ensureVisible(panel)};
  document.getElementById('calendar-prev').onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()-1,1);paint()};
  document.getElementById('calendar-next').onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()+1,1);paint()};
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.date-field'))close()});
  document.getElementById('booking-drawer').addEventListener('close',close);
  const time=document.getElementById('time'),timeToggle=document.getElementById('time-toggle'),times=document.getElementById('booking-times'),slots=[...times.querySelectorAll('[data-time]')];
  function closeTime(){times.hidden=true;timeToggle.setAttribute('aria-expanded','false')}
- function openTime(){close();times.hidden=false;timeToggle.setAttribute('aria-expanded','true');for(const btn of slots)btn.setAttribute('aria-pressed',String(btn.dataset.time===time.value))}
+ function openTime(){close();times.hidden=false;timeToggle.setAttribute('aria-expanded','true');for(const btn of slots)btn.setAttribute('aria-pressed',String(btn.dataset.time===time.value));ensureVisible(times)}
  timeToggle.onclick=()=>{if(times.hidden)openTime();else closeTime()};
  time.addEventListener('click',()=>{if(times.hidden)openTime()});
  for(const btn of slots)btn.onclick=()=>{time.value=btn.dataset.time;time.dispatchEvent(new Event('change',{bubbles:true}));closeTime();time.focus()};
@@ -2344,7 +2516,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
 (()=>{
  const scene=document.querySelector('#visit .information-terms'),block=scene?.querySelector('.terms-main');
  if(!block||!window.IntersectionObserver||!window.ResizeObserver)return;
- const media=matchMedia('(min-width:721px) and (prefers-reduced-motion:no-preference)');
+ const media=matchMedia('(prefers-reduced-motion:no-preference)');
  const canvas=document.createElement('canvas');canvas.className='cost-resonance-canvas';canvas.setAttribute('aria-hidden','true');scene.appendChild(canvas);
  const ctx=canvas.getContext('2d'),mask=document.createElement('canvas'),mc=mask.getContext('2d',{willReadFrequently:true});if(!ctx||!mc)return;
  const fields=[...block.querySelectorAll('dd')].map((dd,index)=>{const span=document.createElement('span');span.className='signal-type-text';span.textContent=dd.textContent;dd.replaceChildren(span);return {dd,span,index,points:[]}});
