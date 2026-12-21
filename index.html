@@ -1003,7 +1003,8 @@ body.resonance-journey .prep-launch{visibility:hidden}
 #visit .terms-notes,#visit #faq.information-faq{position:relative;z-index:5}
 #visit .terms-notes .session-safety-emphasis{color:inherit;font-weight:700}
 #visit .terms-main dl>div dt,#visit .terms-main dl>div dd,#visit .terms-main>p{position:relative;z-index:4}
-main #room .audience-pinned::before{opacity:0}
+main #room .audience-pinned::before{opacity:1;background:radial-gradient(ellipse 42% 39% at 0% 100%,rgba(255,176,199,.46) 0%,rgba(255,197,216,.37) 28%,rgba(255,220,235,.22) 54%,rgba(255,242,249,.075) 77%,rgba(255,249,252,0) 100%);z-index:1;pointer-events:none}
+@media(max-width:720px){main #room .audience-pinned::before{background:radial-gradient(ellipse 62% 35% at 0% 100%,rgba(255,176,199,.37) 0%,rgba(255,203,220,.28) 34%,rgba(255,236,245,.13) 65%,rgba(255,249,252,0) 100%)}}
 #demo.session-finished .res-end::after{content:"";position:absolute;inset:auto 0 0;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(180deg,transparent 0%,rgba(50,62,79,.32) 39%,#414b5b 100%);height:clamp(150px,29svh,280px);transform:translateY(var(--rise-y,100%));will-change:transform,opacity}
 .prep-panel>.prep-heading,.prep-panel>.prep-grid,.prep-panel>.prep-launch,#demo.session-finished .res-end>div{position:relative;z-index:2}
 .prep-panel{overflow:hidden}
@@ -1501,15 +1502,15 @@ body:has(#demo.receiver-active) main #demo-launch.demo-transition::before{conten
 #visit .information-body{position:relative;isolation:isolate}
 #visit .information-terms{z-index:2}
  .visit-interlude{position:absolute;left:0;right:0;top:var(--interlude-y,50%);height:0;z-index:1;pointer-events:none}
-.visit-interlude::before{content:"";position:absolute;left:var(--interlude-x,7%);top:var(--interlude-local-y,0px);width:clamp(720px,98vw,1560px);height:clamp(500px,108vh,1050px);
+.visit-interlude::before{content:"";position:absolute;left:var(--interlude-x,7%);top:var(--interlude-local-y,0px);width:clamp(900px,126vw,1960px);height:clamp(620px,132vh,1310px);
  transform:translate(-50%,-50%);
- background:radial-gradient(ellipse closest-side,rgba(255,158,186,.81) 0%,rgba(255,180,205,.65) 24%,rgba(255,205,224,.40) 46%,rgba(255,227,239,.17) 69%,rgba(255,241,247,.035) 87%,rgba(255,244,250,0) 100%);
- opacity:.86;transition:left 1.15s cubic-bezier(.22,1,.36,1),top 1.15s cubic-bezier(.22,1,.36,1);
+ background:radial-gradient(ellipse closest-side,rgba(255,151,181,.92) 0%,rgba(255,178,203,.79) 24%,rgba(255,203,222,.53) 46%,rgba(255,226,239,.26) 69%,rgba(255,241,247,.065) 87%,rgba(255,244,250,0) 100%);
+ opacity:.96;transition:left 1.15s cubic-bezier(.22,1,.36,1),top 1.15s cubic-bezier(.22,1,.36,1);
  animation:visit-light-wander 17s ease-in-out infinite alternate;animation-play-state:paused}
 .visit-interlude::after{content:"";position:absolute;left:103%;top:calc(-1 * clamp(120px,24vh,250px));width:clamp(350px,57vw,850px);height:clamp(350px,64vh,650px);transform:translate(-50%,-50%);background:var(--rose-light);opacity:.37}
 #visit .information-body.is-light-visible .visit-interlude::before{animation-play-state:running}
 @keyframes visit-light-wander{from{transform:translate(-50%,-50%)}to{transform:translate(-36%,-35%)}}
-@media(max-width:720px){.visit-interlude::before{width:160vw;height:clamp(410px,88vh,720px);opacity:.72}.visit-interlude::after{width:110vw;height:46vh;opacity:.28}}
+@media(max-width:720px){.visit-interlude::before{width:188vw;height:clamp(500px,105vh,900px);opacity:.87}.visit-interlude::after{width:110vw;height:46vh;opacity:.28}}
 /* Booking: the primary reflection starts outside the left side, level
    with the CTA, then grows down onto the letters and flows up to the right.
    It does not start moving until a meaningful part of the screen is visible. */
@@ -1522,10 +1523,10 @@ main #booking .booking-end .stack,.end-wordmark{z-index:2}
 .booking-end.can-shine-drift.is-light-visible{animation-play-state:running}
 @keyframes booking-flight{
  0%{--shine-x:-19%;--shine-y:43%;--shine-a:.035;--shine-rx:22%;--shine-ry:26%;--shine2-x:96%;--shine2-y:5%;--shine2-a:.48;--shine3-a:0}
- 4.3%{--shine-x:-7%;--shine-y:46%;--shine-a:.17;--shine-rx:28%;--shine-ry:32%;--shine2-x:96%;--shine2-y:5%;--shine2-a:.46;--shine3-a:0}
- 17.3%{--shine-x:1%;--shine-y:68%;--shine-a:.42;--shine-rx:37%;--shine-ry:40%;--shine2-x:94%;--shine2-y:6%;--shine2-a:.42;--shine3-a:0}
- 30.3%{--shine-x:16%;--shine-y:90%;--shine-a:.84;--shine-rx:49%;--shine-ry:51%;--shine2-x:92%;--shine2-y:5%;--shine2-a:.34;--shine3-a:.12}
- 54%{--shine-x:50%;--shine-y:92%;--shine-a:.96;--shine-rx:52%;--shine-ry:54%;--shine2-x:90%;--shine2-y:2%;--shine2-a:.17;--shine3-a:.25}
+ 2.1%{--shine-x:-7%;--shine-y:46%;--shine-a:.17;--shine-rx:28%;--shine-ry:32%;--shine2-x:96%;--shine2-y:5%;--shine2-a:.46;--shine3-a:0}
+ 11.6%{--shine-x:1%;--shine-y:68%;--shine-a:.42;--shine-rx:37%;--shine-ry:40%;--shine2-x:94%;--shine2-y:6%;--shine2-a:.42;--shine3-a:0}
+ 24.6%{--shine-x:16%;--shine-y:90%;--shine-a:.84;--shine-rx:49%;--shine-ry:51%;--shine2-x:92%;--shine2-y:5%;--shine2-a:.34;--shine3-a:.12}
+ 48.3%{--shine-x:50%;--shine-y:92%;--shine-a:.96;--shine-rx:52%;--shine-ry:54%;--shine2-x:90%;--shine2-y:2%;--shine2-a:.17;--shine3-a:.25}
  69%{--shine-x:76%;--shine-y:58%;--shine-a:.9;--shine-rx:51%;--shine-ry:52%;--shine2-x:104%;--shine2-y:-5%;--shine2-a:0;--shine3-a:.38}
  84%{--shine-x:99%;--shine-y:15%;--shine-a:.5;--shine-rx:44%;--shine-ry:46%;--shine2-x:103%;--shine2-y:0%;--shine2-a:0;--shine3-a:.38}
  94%{--shine-x:122%;--shine-y:-13%;--shine-a:0;--shine-rx:28%;--shine-ry:30%;--shine2-x:98%;--shine2-y:4%;--shine2-a:.15;--shine3-a:.19}
@@ -2049,22 +2050,22 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
       // Resting first scene: enter from the left at heading level, descend,
       // light the letters from left to right, then leave below the screen.
       if(heroLightEpoch<0&&opening>=.76)heroLightEpoch=time;
-      const phase=heroLightEpoch<0?0:((time-heroLightEpoch)%32+32)%32;
+      const phase=heroLightEpoch<0?0:((time-heroLightEpoch)%27+27)%27;
       const interpolate=(points,t)=>{
         let i=1;while(i<points.length-1&&t>points[i][0])i++;
         const a=points[i-1],b=points[i],f=smooth(a[0],b[0],t);
         return a.slice(1).map((v,j)=>mix(v,b[j+1],f));
       };
       const primary=interpolate([
-        [0,-15,33,.05,23,26],[4,-3,34,.21,27,30],
-        [8,2,49,.34,31,34],[12,4,75,.48,34,38],
-        [17,19,90,.63,38,42],[22,47,97,.58,39,42],
-        [27,64,123,0,30,30],[28,-15,33,0,23,26],[32,-15,33,.05,23,26]
+        [0,-15,33,.05,23,26],[1.5,-3,34,.21,27,30],
+        [4,2,49,.34,31,34],[7,4,75,.48,34,38],
+        [12,19,90,.63,38,42],[17,47,97,.58,39,42],
+        [22,64,123,0,30,30],[23,-15,33,0,23,26],[27,-15,33,.05,23,26]
       ],phase);
       const upper=interpolate([
-        [0,104,4,.23,28,32],[8,97,5,.36,34,36],
-        [16,84,7,.28,35,34],[24,77,-14,0,31,30],
-        [25,111,-8,0,28,30],[32,104,4,.23,28,32]
+        [0,104,4,.23,28,32],[3,97,5,.36,34,36],
+        [11,84,7,.28,35,34],[19,77,-14,0,31,30],
+        [20,111,-8,0,28,30],[27,104,4,.23,28,32]
       ],phase);
       // Do not move those same blobs back to the corner on scroll.
       // Fade them in place; new corner reflections arrive separately
