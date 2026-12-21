@@ -1003,8 +1003,8 @@ body.resonance-journey .prep-launch{visibility:hidden}
 #visit .terms-notes,#visit #faq.information-faq{position:relative;z-index:5}
 #visit .terms-notes .session-safety-emphasis{color:inherit;font-weight:700}
 #visit .terms-main dl>div dt,#visit .terms-main dl>div dd,#visit .terms-main>p{position:relative;z-index:4}
-main #room .audience-pinned::before{opacity:1;background:radial-gradient(ellipse 42% 39% at 0% 100%,rgba(255,176,199,.46) 0%,rgba(255,197,216,.37) 28%,rgba(255,220,235,.22) 54%,rgba(255,242,249,.075) 77%,rgba(255,249,252,0) 100%);z-index:1;pointer-events:none}
-@media(max-width:720px){main #room .audience-pinned::before{background:radial-gradient(ellipse 62% 35% at 0% 100%,rgba(255,176,199,.37) 0%,rgba(255,203,220,.28) 34%,rgba(255,236,245,.13) 65%,rgba(255,249,252,0) 100%)}}
+main #room .audience-pinned::before{opacity:1;background:radial-gradient(ellipse 42% 39% at 0% 100%,rgba(255,176,199,.46) 0%,rgba(255,197,216,.37) 28%,rgba(255,220,235,.22) 54%,rgba(255,242,249,.075) 77%,rgba(255,249,252,0) 100%),radial-gradient(ellipse 44% 41% at 100% 0%,rgba(255,176,199,.40) 0%,rgba(255,197,216,.31) 29%,rgba(255,220,235,.17) 56%,rgba(255,242,249,.055) 78%,rgba(255,249,252,0) 100%);z-index:1;pointer-events:none}
+@media(max-width:720px){main #room .audience-pinned::before{background:radial-gradient(ellipse 62% 35% at 0% 100%,rgba(255,176,199,.37) 0%,rgba(255,203,220,.28) 34%,rgba(255,236,245,.13) 65%,rgba(255,249,252,0) 100%),radial-gradient(ellipse 60% 35% at 100% 0%,rgba(255,176,199,.33) 0%,rgba(255,203,220,.25) 34%,rgba(255,236,245,.11) 65%,rgba(255,249,252,0) 100%)}}
 #demo.session-finished .res-end::after{content:"";position:absolute;inset:auto 0 0;pointer-events:none;z-index:0;opacity:0;background:linear-gradient(180deg,transparent 0%,rgba(50,62,79,.32) 39%,#414b5b 100%);height:clamp(150px,29svh,280px);transform:translateY(var(--rise-y,100%));will-change:transform,opacity}
 .prep-panel>.prep-heading,.prep-panel>.prep-grid,.prep-panel>.prep-launch,#demo.session-finished .res-end>div{position:relative;z-index:2}
 .prep-panel{overflow:hidden}
@@ -1395,11 +1395,11 @@ body, button, input, select, textarea, output{font-family:Helvetica,"Helvetica N
 @property --prep-x{syntax:"<percentage>";inherits:true;initial-value:43%}
 /* The wordmark follows the two dissolving fronts; no duplicate text. */
 .hero-stage{--intro-copy:0;--ink-color:#dfe0e1;
- --ink-field:radial-gradient(ellipse 108% 115% at 8% 18%,#171717 var(--wipe-clear),#171717 var(--wipe-soft1),rgba(23,23,23,.32) var(--wipe-soft2),rgba(23,23,23,0) var(--wipe-edge)),radial-gradient(ellipse 112% 118% at 100% 100%,#171717 var(--wipe2-clear),#171717 var(--wipe2-soft1),rgba(23,23,23,.32) var(--wipe2-soft2),rgba(23,23,23,0) var(--wipe2-edge)),linear-gradient(#dfe0e1,#dfe0e1);
+ --ink-field:radial-gradient(ellipse 132% 142% at 8% 18%,#171717 var(--wipe-clear),#171717 var(--wipe-soft1),rgba(23,23,23,.32) var(--wipe-soft2),rgba(23,23,23,0) var(--wipe-edge)),radial-gradient(ellipse 91% 104% at 100% 100%,#171717 var(--wipe2-clear),#171717 var(--wipe2-soft1),rgba(23,23,23,.32) var(--wipe2-soft2),rgba(23,23,23,0) var(--wipe2-edge)),linear-gradient(#dfe0e1,#dfe0e1);
  --film-visible:1;--wipe-clear:-90%;--wipe-soft1:-70%;--wipe-soft2:-30%;--wipe-edge:0%;
  --wipe2-clear:-100%;--wipe2-soft1:-80%;--wipe2-soft2:-40%;--wipe2-edge:0%;
  --subject-blur:0px;--shine-a:0;--shine2-a:0;--shine-rx:27%;--shine-ry:29%;--shine2-rx:30%;--shine2-ry:35%;
- --film-glow-x:79%;--film-glow-y:54%;--film-white:.14;--principle-a:0;--principle-a2:0}
+ --film-glow-x:79%;--film-glow-y:54%;--film-left-x:2%;--film-left-y:48%;--film-floor-x:30%;--film-floor-y:102%;--film-frost-x:59%;--film-frost-y:79%;--film-white:.14;--principle-a:0;--principle-a2:0}
 .hero-stage::before{inset:0;opacity:1;transform:none;background:radial-gradient(ellipse at var(--flow-x1,79%) var(--flow-y1,71%),#b5d0f9 0%,#d7e7ff 40%,#edf4ff 71%,#f8f8f7 100%)}
 .hero-light-field,.booking-light-field{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;
  background:
@@ -1409,25 +1409,25 @@ body, button, input, select, textarea, output{font-family:Helvetica,"Helvetica N
    purple/brown mixtures. Two feathered fronts open from top and bottom. */
 .hero-film-scene{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
  background:
- radial-gradient(ellipse 42% 60% at var(--film-glow-x) var(--film-glow-y),rgba(255,172,196,.58) 0%,rgba(255,193,213,.43) 25%,rgba(255,219,232,.16) 56%,rgba(255,238,247,0) 100%),
- radial-gradient(ellipse 35% 51% at 2% 48%,rgba(255,179,204,.42) 0%,rgba(255,207,225,.26) 33%,rgba(255,232,242,.075) 69%,rgba(255,240,247,0) 100%),
+ radial-gradient(ellipse 70% 76% at var(--film-glow-x) var(--film-glow-y),rgba(255,172,196,.64) 0%,rgba(255,193,213,.46) 25%,rgba(255,219,232,.18) 56%,rgba(255,238,247,0) 100%),
+ radial-gradient(ellipse 62% 66% at var(--film-left-x) var(--film-left-y),rgba(255,179,204,.50) 0%,rgba(255,207,225,.31) 33%,rgba(255,232,242,.09) 69%,rgba(255,240,247,0) 100%),
  radial-gradient(ellipse 46% 52% at 40% 15%,rgba(185,215,253,.37) 0%,rgba(216,235,255,.25) 30%,rgba(231,241,255,.08) 64%,rgba(236,245,255,0) 100%),
  radial-gradient(ellipse 47% 54% at 102% 100%,rgba(193,220,255,.44) 0%,rgba(215,232,252,.26) 37%,rgba(235,244,255,.08) 73%,rgba(237,245,255,0) 100%),
- radial-gradient(ellipse 37% 45% at 30% 102%,rgba(255,213,229,.34) 0%,rgba(255,235,244,.14) 47%,rgba(255,244,250,0) 100%),
+ radial-gradient(ellipse 53% 52% at var(--film-floor-x) var(--film-floor-y),rgba(255,213,229,.38) 0%,rgba(255,235,244,.14) 47%,rgba(255,244,250,0) 100%),
  #232526;
  opacity:var(--film-visible);
- -webkit-mask-image:radial-gradient(ellipse 108% 115% at 8% 18%,transparent var(--wipe-clear),rgba(0,0,0,.06) var(--wipe-soft1),rgba(0,0,0,.68) var(--wipe-soft2),#000 var(--wipe-edge)),radial-gradient(ellipse 112% 118% at 100% 100%,transparent var(--wipe2-clear),rgba(0,0,0,.06) var(--wipe2-soft1),rgba(0,0,0,.68) var(--wipe2-soft2),#000 var(--wipe2-edge));
+ -webkit-mask-image:radial-gradient(ellipse 132% 142% at 8% 18%,transparent var(--wipe-clear),rgba(0,0,0,.06) var(--wipe-soft1),rgba(0,0,0,.68) var(--wipe-soft2),#000 var(--wipe-edge)),radial-gradient(ellipse 91% 104% at 100% 100%,transparent var(--wipe2-clear),rgba(0,0,0,.06) var(--wipe2-soft1),rgba(0,0,0,.68) var(--wipe2-soft2),#000 var(--wipe2-edge));
  -webkit-mask-composite:source-in;
- mask-image:radial-gradient(ellipse 108% 115% at 8% 18%,transparent var(--wipe-clear),rgba(0,0,0,.06) var(--wipe-soft1),rgba(0,0,0,.68) var(--wipe-soft2),#000 var(--wipe-edge)),radial-gradient(ellipse 112% 118% at 100% 100%,transparent var(--wipe2-clear),rgba(0,0,0,.06) var(--wipe2-soft1),rgba(0,0,0,.68) var(--wipe2-soft2),#000 var(--wipe2-edge));
+ mask-image:radial-gradient(ellipse 132% 142% at 8% 18%,transparent var(--wipe-clear),rgba(0,0,0,.06) var(--wipe-soft1),rgba(0,0,0,.68) var(--wipe-soft2),#000 var(--wipe-edge)),radial-gradient(ellipse 91% 104% at 100% 100%,transparent var(--wipe2-clear),rgba(0,0,0,.06) var(--wipe2-soft1),rgba(0,0,0,.68) var(--wipe2-soft2),#000 var(--wipe2-edge));
  mask-composite:intersect;
 }
 /* A localized milk-white/pink frosted reflection at the lower furniture,
    under the original wordmark. The receiver itself stays sharp. */
 .hero-film-scene::after{content:"";position:absolute;right:-5%;bottom:-9%;width:84%;height:43%;pointer-events:none;
- background:radial-gradient(ellipse 66% 56% at 59% 79%,rgba(255,249,252,.72) 0%,rgba(255,241,247,.57) 24%,rgba(255,200,218,.40) 43%,rgba(255,225,238,.18) 68%,rgba(255,243,250,0) 100%);
+ background:radial-gradient(ellipse 66% 56% at var(--film-frost-x) var(--film-frost-y),rgba(255,249,252,.72) 0%,rgba(255,241,247,.57) 24%,rgba(255,200,218,.40) 43%,rgba(255,225,238,.18) 68%,rgba(255,243,250,0) 100%);
  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
- -webkit-mask-image:radial-gradient(ellipse 66% 56% at 59% 79%,#000 0%,rgba(0,0,0,.92) 32%,rgba(0,0,0,.5) 63%,transparent 100%);
- mask-image:radial-gradient(ellipse 66% 56% at 59% 79%,#000 0%,rgba(0,0,0,.92) 32%,rgba(0,0,0,.5) 63%,transparent 100%);}
+ -webkit-mask-image:radial-gradient(ellipse 66% 56% at var(--film-frost-x) var(--film-frost-y),#000 0%,rgba(0,0,0,.92) 32%,rgba(0,0,0,.5) 63%,transparent 100%);
+ mask-image:radial-gradient(ellipse 66% 56% at var(--film-frost-x) var(--film-frost-y),#000 0%,rgba(0,0,0,.92) 32%,rgba(0,0,0,.5) 63%,transparent 100%);}
 @media(max-width:720px){.hero-film-scene::after{width:128%;right:-17%;height:34%;bottom:-5%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}
 /* Separate scroll-driven pools: the first screen's traveling spot never
    reverses toward a corner. These new reflections arrive independently. */
@@ -1514,19 +1514,19 @@ body:has(#demo.receiver-active) main #demo-launch.demo-transition::before{conten
 /* Booking: the primary reflection starts outside the left side, level
    with the CTA, then grows down onto the letters and flows up to the right.
    It does not start moving until a meaningful part of the screen is visible. */
-main #booking .booking-end{--ink-color:#171717;--shine-x:-19%;--shine-y:43%;--shine-a:.035;--shine-rx:22%;--shine-ry:26%;--shine2-x:96%;--shine2-y:5%;--shine2-a:.48;--shine2-rx:38%;--shine2-ry:40%;--shine3-a:0;background:linear-gradient(180deg,#f8f8f7 0%,#ebf3ff 43%,#c1d9ff 100%)}
+main #booking .booking-end{--ink-color:#171717;--shine-x:-19%;--shine-y:43%;--shine-a:.035;--shine-rx:22%;--shine-ry:26%;--shine2-x:96%;--shine2-y:5%;--shine2-a:.48;--shine2-rx:74%;--shine2-ry:72%;--shine3-a:0;background:linear-gradient(180deg,#f8f8f7 0%,#ebf3ff 43%,#c1d9ff 100%)}
 main #booking .booking-end::before,main #booking .booking-end::after{content:none}
-.booking-light-field::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 38% 40% at 1% 2%,rgba(255,172,196,var(--shine3-a,0)) 0%,rgba(255,196,217,calc(.82 * var(--shine3-a,0))) 25%,rgba(255,224,237,calc(.55 * var(--shine3-a,0))) 53%,rgba(255,244,249,0) 100%)}
+.booking-light-field::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 73% at 1% 2%,rgba(255,172,196,var(--shine3-a,0)) 0%,rgba(255,196,217,calc(.82 * var(--shine3-a,0))) 25%,rgba(255,224,237,calc(.55 * var(--shine3-a,0))) 53%,rgba(255,244,249,0) 100%)}
 .booking-end .stack{position:relative;z-index:4!important}
 main #booking .booking-end .stack,.end-wordmark{z-index:2}
 .booking-end.can-shine-drift{animation:booking-flight 35s ease-in-out infinite;animation-play-state:paused}
 .booking-end.can-shine-drift.is-light-visible{animation-play-state:running}
 @keyframes booking-flight{
  0%{--shine-x:-19%;--shine-y:43%;--shine-a:.035;--shine-rx:22%;--shine-ry:26%;--shine2-x:96%;--shine2-y:5%;--shine2-a:.48;--shine3-a:0}
- 2.1%{--shine-x:-7%;--shine-y:46%;--shine-a:.17;--shine-rx:28%;--shine-ry:32%;--shine2-x:96%;--shine2-y:5%;--shine2-a:.46;--shine3-a:0}
- 11.6%{--shine-x:1%;--shine-y:68%;--shine-a:.42;--shine-rx:37%;--shine-ry:40%;--shine2-x:94%;--shine2-y:6%;--shine2-a:.42;--shine3-a:0}
- 24.6%{--shine-x:16%;--shine-y:90%;--shine-a:.84;--shine-rx:49%;--shine-ry:51%;--shine2-x:92%;--shine2-y:5%;--shine2-a:.34;--shine3-a:.12}
- 48.3%{--shine-x:50%;--shine-y:92%;--shine-a:.96;--shine-rx:52%;--shine-ry:54%;--shine2-x:90%;--shine2-y:2%;--shine2-a:.17;--shine3-a:.25}
+ 1%{--shine-x:-7%;--shine-y:46%;--shine-a:.17;--shine-rx:28%;--shine-ry:32%;--shine2-x:96%;--shine2-y:5%;--shine2-a:.46;--shine3-a:0}
+ 5.9%{--shine-x:1%;--shine-y:68%;--shine-a:.42;--shine-rx:37%;--shine-ry:40%;--shine2-x:94%;--shine2-y:6%;--shine2-a:.42;--shine3-a:0}
+ 18.9%{--shine-x:16%;--shine-y:90%;--shine-a:.84;--shine-rx:49%;--shine-ry:51%;--shine2-x:92%;--shine2-y:5%;--shine2-a:.34;--shine3-a:.12}
+ 42.6%{--shine-x:50%;--shine-y:92%;--shine-a:.96;--shine-rx:52%;--shine-ry:54%;--shine2-x:90%;--shine2-y:2%;--shine2-a:.17;--shine3-a:.25}
  69%{--shine-x:76%;--shine-y:58%;--shine-a:.9;--shine-rx:51%;--shine-ry:52%;--shine2-x:104%;--shine2-y:-5%;--shine2-a:0;--shine3-a:.38}
  84%{--shine-x:99%;--shine-y:15%;--shine-a:.5;--shine-rx:44%;--shine-ry:46%;--shine2-x:103%;--shine2-y:0%;--shine2-a:0;--shine3-a:.38}
  94%{--shine-x:122%;--shine-y:-13%;--shine-a:0;--shine-rx:28%;--shine-ry:30%;--shine2-x:98%;--shine2-y:4%;--shine2-a:.15;--shine3-a:.19}
@@ -2017,7 +2017,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
     const opening=stage.classList.contains('film-done')||still?1:Math.max(readyAt?smooth(1.7,7.6,elapsed):0,smooth(.00,.09,scroll));
     if(!still&&(now-lightTick>45||lightTick===0)){
       lightTick=now;
-      const front=-69+249*smooth(.28,.99,opening),front2=-50+230*opening;
+      const front=-58+238*smooth(.06,.83,opening),front2=-50+230*opening;
       if(!stage.classList.contains('film-done')){
         if(introMeasureW!==w||introMeasureH!==h||!introPoints.length){
           introMeasureW=w;introMeasureH=h;
@@ -2034,13 +2034,25 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         stage.style.setProperty('--film-visible',filmOpacity.toFixed(3));
         stage.style.setProperty('--subject-blur',(Math.sin(Math.PI*opening)*3).toFixed(2)+'px');
         stage.style.setProperty('--intro-copy',smooth(.69,.98,opening).toFixed(3));
-        stage.style.setProperty('--film-glow-x',(79-9*opening).toFixed(2)+'%');
-        stage.style.setProperty('--film-glow-y',(54-8*opening).toFixed(2)+'%');
+        // Independent, low-frequency drift begins with the photo, not
+        // with the reveal; the existing throttled light pass drives it.
+        const drift=elapsed;
+        const photoLights=[
+          ['--film-glow-x',79+13*Math.sin(drift*.81)-6*opening],
+          ['--film-glow-y',54-10*Math.sin(drift*.63)-5*opening],
+          ['--film-left-x',2+16*Math.sin(drift*.69)],
+          ['--film-left-y',48-12*Math.sin(drift*.91)],
+          ['--film-floor-x',30+11*Math.sin(drift*.57)],
+          ['--film-floor-y',102-6*Math.sin(drift*.73)],
+          ['--film-frost-x',59+5*Math.sin(drift*.58)],
+          ['--film-frost-y',79-4*Math.sin(drift*.83)]
+        ];
+        for(const [name,value] of photoLights)stage.style.setProperty(name,value.toFixed(2)+'%');
         const ink=Math.round(mix(222,23,smooth(.24,.69,opening)));
         stage.style.setProperty('--ink-color','rgb('+ink+','+ink+','+ink+')');
         const alpha=(d,f)=>d<f-42?0:d<f-24?mix(0,.06,clamp((d-f+42)/18)):d<f+7?mix(.06,.68,clamp((d-f+24)/31)):mix(.68,1,clamp((d-f-7)/23));
         for(const {el,x,y} of introPoints){
-          const d1=100*Math.hypot((x-.08)/1.08,(y-.18)/1.15),d2=100*Math.hypot((x-1)/1.12,(y-1)/1.18);
+          const d1=100*Math.hypot((x-.08)/1.32,(y-.18)/1.42),d2=100*Math.hypot((x-1)/.91,(y-1)/1.04);
           const light=1-filmOpacity*alpha(d1,front)*alpha(d2,front2);
           const v=Math.round(mix(234,23,smooth(.42,.70,light)));
           el.style.setProperty('--intro-link-ink','rgb('+v+','+v+','+v+')');
@@ -2057,15 +2069,15 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
         return a.slice(1).map((v,j)=>mix(v,b[j+1],f));
       };
       const primary=interpolate([
-        [0,-15,33,.05,23,26],[1.5,-3,34,.21,27,30],
-        [4,2,49,.34,31,34],[7,4,75,.48,34,38],
-        [12,19,90,.63,38,42],[17,47,97,.58,39,42],
-        [22,64,123,0,30,30],[23,-15,33,0,23,26],[27,-15,33,.05,23,26]
+        [0,-15,33,.055,36,35],[1.5,-3,34,.26,43,41],
+        [4,2,49,.42,50,45],[7,4,75,.58,55,49],
+        [12,19,90,.73,62,54],[17,47,97,.67,63,54],
+        [22,64,123,0,47,40],[23,-15,33,0,36,35],[27,-15,33,.055,36,35]
       ],phase);
       const upper=interpolate([
-        [0,104,4,.23,28,32],[3,97,5,.36,34,36],
-        [11,84,7,.28,35,34],[19,77,-14,0,31,30],
-        [20,111,-8,0,28,30],[27,104,4,.23,28,32]
+        [0,104,4,.31,53,49],[3,97,5,.56,69,62],
+        [11,84,7,.45,70,60],[19,77,-14,0,60,54],
+        [20,111,-8,0,53,48],[27,104,4,.31,53,49]
       ],phase);
       // Do not move those same blobs back to the corner on scroll.
       // Fade them in place; new corner reflections arrive separately
