@@ -1399,7 +1399,7 @@ body, button, input, select, textarea, output{font-family:Helvetica,"Helvetica N
  --film-visible:1;--wipe-clear:-90%;--wipe-soft1:-70%;--wipe-soft2:-30%;--wipe-edge:0%;
  --wipe2-clear:-100%;--wipe2-soft1:-80%;--wipe2-soft2:-40%;--wipe2-edge:0%;
  --subject-blur:0px;--shine-a:0;--shine2-a:0;--shine-rx:27%;--shine-ry:29%;--shine2-rx:30%;--shine2-ry:35%;
- --film-glow-x:79%;--film-glow-y:54%;--film-left-x:2%;--film-left-y:48%;--film-floor-x:30%;--film-floor-y:102%;--film-frost-x:59%;--film-frost-y:79%;--film-white:.14;--principle-a:0;--principle-a2:0}
+ --film-glow-x:79%;--film-glow-y:54%;--film-left-x:2%;--film-left-y:48%;--film-floor-x:30%;--film-floor-y:102%;--film-frost-x:41%;--film-frost-y:79%;--film-white:.14;--principle-a:0;--principle-a2:0}
 .hero-stage::before{inset:0;opacity:1;transform:none;background:radial-gradient(ellipse at var(--flow-x1,79%) var(--flow-y1,71%),#b5d0f9 0%,#d7e7ff 40%,#edf4ff 71%,#f8f8f7 100%)}
 .hero-light-field,.booking-light-field{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;
  background:
@@ -1423,19 +1423,19 @@ body, button, input, select, textarea, output{font-family:Helvetica,"Helvetica N
 }
 /* A localized milk-white/pink frosted reflection at the lower furniture,
    under the original wordmark. The receiver itself stays sharp. */
-.hero-film-scene::after{content:"";position:absolute;right:-5%;bottom:-9%;width:84%;height:43%;pointer-events:none;
+.hero-film-scene::after{content:"";position:absolute;left:-5%;bottom:-9%;width:84%;height:43%;pointer-events:none;
  background:radial-gradient(ellipse 66% 56% at var(--film-frost-x) var(--film-frost-y),rgba(255,249,252,.72) 0%,rgba(255,241,247,.57) 24%,rgba(255,200,218,.40) 43%,rgba(255,225,238,.18) 68%,rgba(255,243,250,0) 100%);
  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
  -webkit-mask-image:radial-gradient(ellipse 66% 56% at var(--film-frost-x) var(--film-frost-y),#000 0%,rgba(0,0,0,.92) 32%,rgba(0,0,0,.5) 63%,transparent 100%);
  mask-image:radial-gradient(ellipse 66% 56% at var(--film-frost-x) var(--film-frost-y),#000 0%,rgba(0,0,0,.92) 32%,rgba(0,0,0,.5) 63%,transparent 100%);}
-@media(max-width:720px){.hero-film-scene::after{width:128%;right:-17%;height:34%;bottom:-5%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}
+@media(max-width:720px){.hero-film-scene::after{width:128%;left:-17%;height:34%;bottom:-5%;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}
 /* Separate scroll-driven pools: the first screen's traveling spot never
    reverses toward a corner. These new reflections arrive independently. */
 .principle-light-field{position:absolute;inset:0;pointer-events:none;z-index:0;
  background:
  radial-gradient(ellipse var(--principle-rx,22%) var(--principle-ry,26%) at var(--principle-x,-25%) var(--principle-y,113%),rgba(255,172,196,var(--principle-a)) 0%,rgba(255,197,215,calc(.82 * var(--principle-a))) 30%,rgba(255,225,237,calc(.44 * var(--principle-a))) 58%,rgba(255,243,250,0) 100%),
  radial-gradient(ellipse var(--principle-rx2,22%) var(--principle-ry2,24%) at var(--principle-x2,124%) var(--principle-y2,-17%),rgba(255,179,204,var(--principle-a2)) 0%,rgba(255,208,226,calc(.75 * var(--principle-a2))) 35%,rgba(255,235,244,calc(.28 * var(--principle-a2))) 70%,rgba(255,246,251,0) 100%);}
-.hero-film-scene img{position:absolute;display:block;right:0;bottom:0;width:min(calc(92vw + 56.7px),calc(150svh + 56.7px));height:calc(94% + 37.8px);object-fit:contain;object-position:right bottom;filter:blur(var(--subject-blur));pointer-events:none;transform:translateX(132.3px)}
+.hero-film-scene img{position:absolute;display:block;left:0;bottom:0;width:100%;height:90%;object-fit:contain;object-position:left bottom;filter:blur(var(--subject-blur));pointer-events:none;transform:none}
 .hero-stage.film-done .hero-film-scene{display:none}
 .hero-stage.film-done{--ink-field:linear-gradient(#171717,#171717)}
 /* Keep the top bar transparent. Its links individually become dark as
@@ -1446,13 +1446,13 @@ body.intro-film-active>header:not(.is-scrolled) :is(.brand-link,nav a,.nav-book)
 .hero-brand{z-index:3;color:var(--ink-color)}
 .hero-copy,.hero-side{z-index:6!important;opacity:calc(var(--hero-fade,1)*var(--intro-copy,1))}
 @media(max-width:1100px) and (min-height:521px){
- .hero-film-scene img{bottom:0;right:-2%;width:calc(108% + 36px);height:calc(88% + 24px);object-position:right bottom;transform:translateX(clamp(40px,6vw,72px))}
+ .hero-film-scene img{bottom:0;left:0;width:100%;height:88%;object-position:left bottom;transform:none}
 }
 @media(max-width:720px) and (orientation:portrait){
- .hero-film-scene img{right:-10%;bottom:0;width:calc(119% + 18px);height:calc(76% + 12px);object-position:right bottom;transform:translateX(clamp(14px,4.6vw,32px))}
+ .hero-film-scene img{left:-6%;bottom:0;width:112%;height:78%;object-position:center bottom;transform:none}
 }
 @media(max-height:520px) and (orientation:landscape){
- .hero-film-scene img{right:0;bottom:0;width:min(calc(84vw + 27px),calc(150svh + 27px));height:calc(94% + 18px);object-position:right bottom;transform:translateX(clamp(21px,4.6vw,63px))}
+ .hero-film-scene img{left:0;bottom:0;width:100%;height:90%;object-position:left bottom;transform:none}
 }
 /* Quiet local glass color on the ORIGINAL glyph, never a second glyph
    or stroke. Screen-space gradient coordinates are measured at resize. */
@@ -1535,7 +1535,7 @@ main #booking .booking-end .stack,.end-wordmark{z-index:2}
 }
 .drawer-wordmark{letter-spacing:-.032em}
 .drawer-logo strong{letter-spacing:-.02em;font-weight:700}
-.guide-photo-reveal img[src="assets/guide-resonance.webp"]{transform-origin:32% 45%}
+.guide-photo-reveal img[src="assets/guide-resonance.webp?v=cast2"]{transform-origin:32% 45%}
 /* Photographs are an alternate visual state of each ORIGINAL card, not more cards.
    Text remains in the accessibility tree and is always readable on focus.
    Original grid, sizes, spacing, and card gradients stay intact. */
@@ -1572,7 +1572,7 @@ main #room .audience-photo{width:calc(var(--w) + clamp(24px,2.95vw,52px))}
 <body class="intro-film-active">
 <header><a aria-label="Telemortis — начало страницы" class="brand-link" href="#top"><svg aria-hidden="true" fill="none" viewbox="0 0 120 72" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"><path d="M8.0 31.18 L9.0 32.57 L10.0 33.98 L11.0 35.40 L12.0 36.83 L13.0 38.25 L14.0 39.67 L15.0 41.08 L16.0 42.47 L17.0 43.83 L18.0 45.16 L19.0 46.46 L20.0 47.72 L21.0 48.92 L22.0 50.07 L23.0 51.17 L24.0 52.20 L25.0 53.16 L26.0 54.04 L27.0 54.85 L28.0 55.57 L29.0 56.20 L30.0 56.75 L31.0 57.20 L32.0 57.55 L33.0 57.80 L34.0 57.95 L35.0 58.00 L36.0 57.94 L37.0 57.78 L38.0 57.52 L39.0 57.15 L40.0 56.67 L41.0 56.10 L42.0 55.42 L43.0 54.65 L44.0 53.78 L45.0 52.82 L46.0 51.77 L47.0 50.63 L48.0 49.42 L49.0 48.14 L50.0 46.79 L51.0 45.38 L52.0 43.91 L53.0 42.40 L54.0 40.85 L55.0 39.26 L56.0 37.65 L57.0 36.03 L58.0 34.40 L59.0 32.77 L60.0 31.16 L61.0 29.56 L62.0 28.00 L63.0 26.47 L64.0 24.99 L65.0 23.57 L66.0 22.21 L67.0 20.93 L68.0 19.73 L69.0 18.63 L70.0 17.62 L71.0 16.72 L72.0 15.94 L73.0 15.28 L74.0 14.75 L75.0 14.36 L76.0 14.11 L77.0 14.00 L78.0 14.05 L79.0 14.26 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path><path d="M8.0 31.18 L9.0 28.71 L10.0 26.34 L11.0 24.11 L12.0 22.04 L13.0 20.16 L14.0 18.50 L15.0 17.07 L16.0 15.90 L17.0 15.01 L18.0 14.39 L19.0 14.06 L20.0 14.02 L21.0 14.27 L22.0 14.81 L23.0 15.63 L24.0 16.71 L25.0 18.04 L26.0 19.61 L27.0 21.38 L28.0 23.35 L29.0 25.47 L30.0 27.72 L31.0 30.08 L32.0 32.51 L33.0 34.98 L34.0 37.46 L35.0 39.91 L36.0 42.32 L37.0 44.63 L38.0 46.84 L39.0 48.91 L40.0 50.81 L41.0 52.53 L42.0 54.03 L43.0 55.32 L44.0 56.36 L45.0 57.16 L46.0 57.69 L47.0 57.96 L48.0 57.97 L49.0 57.71 L50.0 57.20 L51.0 56.43 L52.0 55.43 L53.0 54.19 L54.0 52.75 L55.0 51.12 L56.0 49.31 L57.0 47.36 L58.0 45.28 L59.0 43.10 L60.0 40.84 L61.0 38.54 L62.0 36.22 L63.0 33.90 L64.0 31.61 L65.0 29.38 L66.0 27.23 L67.0 25.18 L68.0 23.26 L69.0 21.48 L70.0 19.86 L71.0 18.42 L72.0 17.17 L73.0 16.12 L74.0 15.27 L75.0 14.64 L76.0 14.22 L77.0 14.02 L78.0 14.03 L79.0 14.24 L80.0 14.64 L81.0 15.20 L82.0 15.94 L83.0 16.84 L84.0 17.89 L85.0 19.10 L86.0 20.44 L87.0 21.92 L88.0 23.50 L89.0 25.19 L90.0 26.97 L91.0 28.82 L92.0 30.74 L93.0 32.69 L94.0 34.67 L95.0 36.66 L96.0 38.65 L97.0 40.62 L98.0 42.55 L99.0 44.42 L100.0 46.22 L101.0 47.94 L102.0 49.57 L103.0 51.08 L104.0 52.47 L105.0 53.72 L106.0 54.83 L107.0 55.78 L108.0 56.57 L109.0 57.19 L110.0 57.64 L111.0 57.91 L112.0 58.00"></path></g></svg><strong>Telemortis</strong></a><nav aria-label="Навигация"><a href="#principle">Принцип работы</a><a href="#session"><span class="nav-full">Памятка перед&nbsp;сеансом</span><span class="nav-short">Памятка</span></a><a href="#demo-launch">Демонстрация</a><button class="nav-book" data-book="" type="button"><span class="nav-full">Записаться на&nbsp;сеанс</span><span class="nav-short">Записаться</span></button></nav></header>
 <main>
-<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage subject-loading"><div class="hero-intro"><div class="principle-light-field" aria-hidden="true"></div><div class="hero-light-field" aria-hidden="true"></div><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-film-scene" aria-hidden="true"><img src="assets/hero-receiver-table.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="high"></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1><p class="hero-mobile-subtitle">Достоверная связь с&nbsp;потусторонним миром</p></div><p class="hero-side">Достоверная&nbsp;связь&nbsp;с<br>потусторонним&nbsp;миром</p><div aria-hidden="true" class="hero-brand gloss-wordmark">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
+<section class="hero" id="top"><span id="principle" class="signal-section principle-anchor" aria-hidden="true"></span><div class="hero-stage subject-loading"><div class="hero-intro"><div class="principle-light-field" aria-hidden="true"></div><div class="hero-light-field" aria-hidden="true"></div><div aria-hidden="true" class="hero-orbit"><canvas id="resonance-particles"></canvas></div><div class="hero-film-scene" aria-hidden="true"><img src="assets/hero-receiver-table.webp?v=portraits" alt="" width="1536" height="1024" decoding="async" fetchpriority="high"></div><div class="hero-copy stack"><h1>Приёмник для&nbsp;связи<br>с&nbsp;теми, кто ушёл из&nbsp;жизни</h1><p class="hero-mobile-subtitle">Достоверная связь с&nbsp;потусторонним миром</p></div><p class="hero-side">Достоверная&nbsp;связь&nbsp;с<br>потусторонним&nbsp;миром</p><div aria-hidden="true" class="hero-brand gloss-wordmark">Telemortis</div></div><div class="signal-stage principle-stage" aria-labelledby="principle-title">
 <h2 id="principle-title" class="principle-title">Как это <br>работает?</h2>
 <div class="principle-paragraphs"><p class="principle-copy principle-left">Голоса в&nbsp;потустороннем мире никогда не&nbsp;прекращают своё звучание и&nbsp;звучат в&nbsp;вечность, сливаясь в&nbsp;унисон.</p>
 <p class="principle-copy principle-right">Нужно очистить ауру от&nbsp;лишнего шума, чтобы появилась возможность слышать разные волны и&nbsp;резонировать с&nbsp;ними.</p></div>
@@ -1585,24 +1585,24 @@ main #room .audience-photo{width:calc(var(--w) + clamp(24px,2.95vw,52px))}
     </div>
     <div class="guide-steps">
       <article class="guide-row guide-left"><div class="guide-card" tabindex="0"><h3>Проходим зеркальный шлюз</h3><p>Перед&nbsp;работой с&nbsp;приёмником необходимо пройти через&nbsp;зеркальный шлюз. Он помогает подготовиться к&nbsp;связи.</p><div class="guide-photo-reveal" style="--guide-photo-position:50% 50%;--guide-photo-scale:1"><img src="assets/guide-mirror.webp" alt="Зеркальный шлюз — пустой проход" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>1</span></div></article>
-<article class="guide-row guide-right"><div class="guide-card" tabindex="0"><h3>Очищаемся от&nbsp;шума</h3><p>Избавляем вашу ауру от&nbsp;лишнего шума, чтобы вы могли слышать нужные волны.</p><div class="guide-photo-reveal" style="--guide-photo-position:47% 50%;--guide-photo-scale:1"><img src="assets/guide-noise.webp" alt="Посетительница у зеркала" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>2</span></div></article>
-<article class="guide-row guide-left"><div class="guide-card" tabindex="0"><h3>Настраиваем резонанс</h3><p>Сосредотачиваемся на&nbsp;человеке, которого хотим услышать, и&nbsp;настраиваемся на&nbsp;его звучание.</p><div class="guide-photo-reveal" style="--guide-photo-position:37% 44%;--guide-photo-scale:1.22"><img src="assets/guide-resonance.webp" alt="Посетительница с закрытыми глазами сосредотачивается" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>3</span></div></article>
-<article class="guide-row guide-right"><div class="guide-card" tabindex="0"><h3>Садимся за&nbsp;стол</h3><p>Занимаем место перед&nbsp;приёмником и&nbsp;с&nbsp;помощью грубой настройки находим нужный диапазон частот.</p><div class="guide-photo-reveal" style="--guide-photo-position:50% 50%;--guide-photo-scale:1"><img src="assets/guide-table.webp" alt="Посетительница за столом — ракурс в три четверти" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>4</span></div></article>
-<article class="guide-row guide-left"><div class="guide-card" tabindex="0"><h3>Ловим волну</h3><p>С&nbsp;помощью тонкой настройки подключаемся к&nbsp;нужному каналу.</p><div class="guide-photo-reveal" style="--guide-photo-position:50% 53%;--guide-photo-scale:1"><img src="assets/guide-wave.webp" alt="Пальцы на регуляторе частоты — вид спереди" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>5</span></div></article>
-<article class="guide-row guide-right"><div class="guide-card" tabindex="0"><h3>Начинаем диалог</h3><p>Произносим обращение. Если слышно эхо,<br>то резонанс состоялся.</p><div class="guide-photo-reveal" style="--guide-photo-position:65% 50%;--guide-photo-scale:1"><img src="assets/guide-dialogue.webp" alt="Посетительница обращается к приёмнику — общий план" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>6</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card" tabindex="0"><h3>Очищаемся от&nbsp;шума</h3><p>Избавляем вашу ауру от&nbsp;лишнего шума, чтобы вы могли слышать нужные волны.</p><div class="guide-photo-reveal" style="--guide-photo-position:47% 50%;--guide-photo-scale:1"><img src="assets/guide-noise.webp?v=cast2" alt="Посетительница у зеркала" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>2</span></div></article>
+<article class="guide-row guide-left"><div class="guide-card" tabindex="0"><h3>Настраиваем резонанс</h3><p>Сосредотачиваемся на&nbsp;человеке, которого хотим услышать, и&nbsp;настраиваемся на&nbsp;его звучание.</p><div class="guide-photo-reveal" style="--guide-photo-position:37% 44%;--guide-photo-scale:1.22"><img src="assets/guide-resonance.webp?v=cast2" alt="Посетительница с закрытыми глазами сосредотачивается" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>3</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card" tabindex="0"><h3>Садимся за&nbsp;стол</h3><p>Занимаем место перед&nbsp;приёмником и&nbsp;с&nbsp;помощью грубой настройки находим нужный диапазон частот.</p><div class="guide-photo-reveal" style="--guide-photo-position:50% 50%;--guide-photo-scale:1"><img src="assets/guide-table.webp?v=cast2" alt="Посетительница за столом — ракурс в три четверти" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>4</span></div></article>
+<article class="guide-row guide-left"><div class="guide-card" tabindex="0"><h3>Ловим волну</h3><p>С&nbsp;помощью тонкой настройки подключаемся к&nbsp;нужному каналу.</p><div class="guide-photo-reveal" style="--guide-photo-position:50% 53%;--guide-photo-scale:1"><img src="assets/guide-wave.webp?v=cast2" alt="Пальцы на регуляторе частоты — вид спереди" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>5</span></div></article>
+<article class="guide-row guide-right"><div class="guide-card" tabindex="0"><h3>Начинаем диалог</h3><p>Произносим обращение. Если слышно эхо,<br>то резонанс состоялся.</p><div class="guide-photo-reveal" style="--guide-photo-position:65% 50%;--guide-photo-scale:1"><img src="assets/guide-dialogue.webp?v=cast2" alt="Посетительница обращается к приёмнику — общий план" loading="lazy" decoding="async" width="1536" height="1024"></div></div><div class="guide-number" aria-hidden="true"><span>6</span></div></article>
     </div>
   </div>
 </section>
 <div class="audience-preparation-flow">
 <section class="room-text service-scene audience-scene" id="room" aria-labelledby="service-title"><div class="audience-pinned">
   <div class="audience-gallery" aria-hidden="true"><div class="audience-photo audience-photo-1 media" data-src="assets/audience-private-room.webp"><span>Вход в&nbsp;кабинет</span></div>
-<div class="audience-photo audience-photo-2 media" data-src="assets/audience-visitor-window.webp"><span>Посетительница у&nbsp;окна</span></div>
-<div class="audience-photo audience-photo-3 media" data-src="assets/audience-mirror-labyrinth.webp"><span>Зеркальный шлюз</span></div>
-<div class="audience-photo audience-photo-4 media" data-src="assets/audience-lounge-conversation.webp"><span>Разговор в&nbsp;зале ожидания</span></div>
+<div class="audience-photo audience-photo-2 media" data-src="assets/audience-visitor-window.webp?v=cast2"><span>Посетительница у&nbsp;окна</span></div>
+<div class="audience-photo audience-photo-3 media" data-src="assets/audience-mirror-labyrinth.webp?v=portraits"><span>Зеркальный шлюз</span></div>
+<div class="audience-photo audience-photo-4 media" data-src="assets/audience-lounge-conversation.webp?v=portraits"><span>Разговор в&nbsp;зале ожидания</span></div>
 <div class="audience-photo audience-photo-5 media" data-src="assets/audience-receiver-detail.webp"><span>Деталь приёмника</span></div>
-<div class="audience-photo audience-photo-6 media" data-src="assets/audience-session-receiver.webp"><span>Настройка приёмника</span></div>
+<div class="audience-photo audience-photo-6 media" data-src="assets/audience-session-receiver.webp?v=cast2"><span>Настройка приёмника</span></div>
 <div class="audience-photo audience-photo-7 media" data-src="assets/audience-glass-detail.webp"><span>Деталь зоны ожидания</span></div>
-<div class="audience-photo audience-photo-8 media" data-src="assets/audience-reception.webp"><span>Стойка регистрации</span></div></div>
+<div class="audience-photo audience-photo-8 media" data-src="assets/audience-reception.webp?v=portraits"><span>Стойка регистрации</span></div></div>
   <div class="audience-content">
     <h2 id="service-title">Индивидуальный сеанс связи подойдёт<br>для&nbsp;тех, кто хочет</h2>
     <div class="audience-list">
@@ -2044,7 +2044,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
           ['--film-left-y',48-12*Math.sin(drift*.91)],
           ['--film-floor-x',30+11*Math.sin(drift*.57)],
           ['--film-floor-y',102-6*Math.sin(drift*.73)],
-          ['--film-frost-x',59+5*Math.sin(drift*.58)],
+          ['--film-frost-x',41+5*Math.sin(drift*.58)],
           ['--film-frost-y',79-4*Math.sin(drift*.83)]
         ];
         for(const [name,value] of photoLights)stage.style.setProperty(name,value.toFixed(2)+'%');
