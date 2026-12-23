@@ -67,7 +67,6 @@
 (() => {
   const mobile = matchMedia('(max-width:1100px), (max-width:1366px) and (pointer:coarse)');
   const header = document.querySelector('body > header');
-  const controls = [...header.querySelectorAll('.brand-link, .menu-toggle')];
   const theme = document.querySelector('meta[name=theme-color]');
   let frame = 0;
   function isDarkAt(x, y) {
@@ -82,11 +81,7 @@
   }
   function paint() {
     frame = 0;
-    if (!mobile.matches) { controls.forEach(control => control.removeAttribute('data-tone')); return; }
-    controls.forEach(control => {
-      const rect = control.getBoundingClientRect();
-      control.dataset.tone = isDarkAt(rect.left + rect.width / 2, rect.top + rect.height / 2) ? 'dark' : 'light';
-    });
+    if (!mobile.matches) return;
     theme.content = isDarkAt(innerWidth / 2, header.getBoundingClientRect().bottom / 2) ? '#232526' : '#edf4ff';
   }
   function queue() { if (!frame) frame = requestAnimationFrame(paint); }
