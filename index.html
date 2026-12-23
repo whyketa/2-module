@@ -2758,7 +2758,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
  const TAU=Math.PI*2;
  const normal=()=>Math.sqrt(-2*Math.log(Math.max(.000001,rand())))*Math.cos(TAU*rand());
  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
- let grains=null,frameId=0;
+ let grains=null,frameId=0,visible=false,lastPaint=0;
  // The last resonance is not a replay of the opening geometry: a five-fold,
  // rotating interference rosette, with grains clustered around warped rings.
  function mode(x,y,phase,strength){
@@ -2773,7 +2773,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
  }
  function init(){
    if(grains)return;
-   const N=innerWidth<=720?3200:innerWidth<=1100||matchMedia("(pointer:coarse)").matches?5200:12500;
+   const N=innerWidth<=720?2000:innerWidth<=1100||matchMedia("(pointer:coarse)").matches?3200:6000;
    grains=Array.from({length:N},()=>{
      const a=rand()*TAU,r=Math.sqrt(rand())*.96,theta=a+.065*Math.sin(3*a+1.1)*r;
      const x=Math.cos(theta)*r,y=Math.sin(theta)*r,strength=.15+.85*rand(),spread=.009+.018*(1-strength);
@@ -2793,26 +2793,24 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
  }
  function draw(now){
    frameId=0;
-   if(!document.body.classList.contains('resonance-journey')||document.hidden)return;
+   if(!active())return;
+   if(!reduce.matches&&lastPaint&&now-lastPaint<32){wake();return}
+   lastPaint=now;
    const still=reduce.matches,tr=tail.getBoundingClientRect(),br=target.getBoundingClientRect(),bookingRect=booking.getBoundingClientRect(),w=innerWidth,h=innerHeight;
    const dpr=Math.min(devicePixelRatio||1,innerWidth<=1100?1:1.4);
    if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-   const rising=matchMedia('(min-width:721px) and (min-height:800px) and (prefers-reduced-motion:no-preference)').matches;
-   const streamTop=tr.top;
+   const streamTop=Math.max(tr.top,bookingRect.top);
    if(streamTop>=h||bookingRect.bottom<=0)return;
    const R=w<720?Math.min(w*.49,h*.37):Math.min(w*.33,h*.48),cx=br.left+br.width*.55,cy=br.top+br.height*.52-(w<720?38:76);
-   const start=streamTop+tr.height*.15,finish=cy+R*.10,length=Math.max(h*.7,finish-start);
+   const start=tr.top+tr.height*.15,finish=cy+R*.10,length=Math.max(h*.7,finish-start);
    const arrival=still?1:smooth((h*.94-bookingRect.top)/(h*.74));
-   const currentVisible=!still&&start<h&&finish+R*.12>0;
+   const currentVisible=!still&&arrival>0&&start<h&&finish+R*.12>0;
    if(!currentVisible&&!arrival)return;
    init();
    const t=still?0:now/1000,change=.5+.5*Math.sin(t*.16),pulse=.2+.8*Math.abs(Math.sin(t*2.7)),span=h*1.24;
    const widthBase=Math.min(w*.146,h*.206);
-   const darkRects=[...document.querySelectorAll('#visit .terms-notes,#visit #faq')].map(e=>({r:e.getBoundingClientRect(),radius:parseFloat(getComputedStyle(e).borderTopLeftRadius)||0})).filter(({r})=>r.bottom>0&&r.top<h);
-   // Cut the opaque panel silhouettes out of the particle layer: the stream passes behind them.
    g.save();g.beginPath();g.rect(0,Math.max(0,streamTop),w,Math.max(0,Math.min(h,bookingRect.bottom)-Math.max(0,streamTop)));g.clip();
-   if(darkRects.length){g.beginPath();g.rect(0,0,w,h);for(const {r,radius} of darkRects)g.roundRect(r.left,r.top,r.width,r.height,radius);g.clip('evenodd')}
    for(let band=0;band<3;band++){
      g.fillStyle=['#12191e','#1b252c','#23364a'][band];
      const bandAlpha=[.86,.64,.41][band];
@@ -2830,7 +2828,7 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
          // the same soft-edged field continues through every screen.
          const fadeIntoRing=1-smooth((sy-finish+R*.22)/(R*.36));
          const fringe=Math.exp(-q.cross*q.cross*.13);
-         const alpha=fadeIn*fadeIntoRing*fringe*(.50+.50*q.weight)*(.74+.26*Math.sin(q.p+t*.39+u*12))*bandAlpha*.75;
+         const alpha=arrival*smooth((sy-streamTop)/(h*.12))*fadeIn*fadeIntoRing*fringe*(.50+.50*q.weight)*(.74+.26*Math.sin(q.p+t*.39+u*12))*bandAlpha*.75;
          if(alpha>.012&&sx>-4&&sx<w+4&&sy>=streamTop&&sy<h+4){g.globalAlpha=alpha;g.fillRect(sx,sy,q.s,q.s)}
        }
        if(arrival>0){
@@ -2855,9 +2853,20 @@ document.querySelectorAll('[data-book]').forEach(button=>button.addEventListener
    g.restore();g.globalAlpha=1;
    if(!still)frameId=requestAnimationFrame(draw);
  }
- function wake(){if(!frameId&&document.body.classList.contains('resonance-journey')&&!document.hidden)frameId=requestAnimationFrame(draw)}
- new MutationObserver(wake).observe(document.body,{attributes:true,attributeFilter:['class']});
- addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);document.addEventListener('visibilitychange',wake);reduce.addEventListener('change',wake);
+ // Only the final booking section needs the post-session canvas.
+ function active(){return visible&&!document.hidden&&document.body.classList.contains('resonance-journey')}
+ function wake(){if(!frameId&&active())frameId=requestAnimationFrame(draw)}
+ function sync(){
+   if(active()){c.style.display='block';wake();return}
+   cancelAnimationFrame(frameId);frameId=lastPaint=0;
+   c.style.display='none';
+   if(c.width)c.width=0;
+ }
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(booking);
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+ addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);
+ document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',wake);
+ sync();
 })();
 </script>
 <script>
